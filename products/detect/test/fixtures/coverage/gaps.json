@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "checked": 7, "total": 12,
+    "byEcosystem": [
+      { "key": "npm", "checked": 5, "total": 5 },
+      { "key": "pkg:github", "checked": 0, "total": 2 },
+      { "key": "Maven", "checked": 2, "total": 3 },
+      { "key": "nuget", "checked": 0, "total": 2 }
+    ]
+  },
+  "gaps": [
+    { "kind": "unread-manifest", "path": "services/acme-billing/conanfile.txt", "count": 1, "detail": "conanfile.txt in services/acme-billing was not read" },
+    { "kind": "unread-manifest", "path": "libs/acme-crypto/conanfile.txt", "count": 1, "detail": "conanfile.txt in libs/acme-crypto was not read" },
+    { "kind": "parse-error", "path": "apps\\web\\package-lock.json", "ecosystem": "npm", "count": 1, "detail": "Unexpected token in JSON at position 4711" },
+    { "kind": "unsupported-ecosystem", "purlType": "github", "count": 2, "detail": "2 github components (acme/secret-action) were not checked" },
+    { "kind": "unresolved-version", "ecosystem": "Maven", "path": "pom.xml", "count": 1, "detail": "com.acme:internal-sdk ${sdk.version}" },
+    { "kind": "unsupported-ecosystem", "count": 0, "detail": "components of an unrecognised type" }
+  ]
+}
