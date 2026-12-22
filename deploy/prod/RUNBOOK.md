@@ -37,7 +37,7 @@ About an hour, most of it waiting for DNS.
    # Docker Engine + compose plugin from Docker's apt repository: https://docs.docker.com/engine/install/ubuntu/
    ```
    Docker publishes ports past ufw; only Caddy publishes any (80, 443), which is what we want.
-6. **Get the code:** `git clone <repo> /opt/cvecatcher && cd /opt/cvecatcher/deploy/prod`.
+6. **Get the code:** `git clone https://github.com/harsh010ster/cvecatcher-oss /opt/cvecatcher && cd /opt/cvecatcher/deploy/prod`.
 7. **Configure:**
    ```sh
    ./scripts/init-env.sh      # writes .env with generated passwords and keys, and tenant-routing.json

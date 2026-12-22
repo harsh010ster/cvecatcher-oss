@@ -1,15 +1,17 @@
 # cvecatcher CLI
 
 `cvecatcher scan <path>` reports the known vulnerabilities in a project's open-source dependencies (or in a
-container image with `--image`), with the smallest fixing upgrade for each, as Markdown and JSON.
+container image with `--image`), with the smallest fixing upgrade for each, as HTML, Markdown and JSON.
 
 - **Using it** (requirements, install as one file or as a Docker image, first-run cost, network hosts, offline
   use, exit codes, what coverage and gaps mean): [INSTALL.md](INSTALL.md).
 - **Developing it** (scan pipeline, inventory modes, caching, images): [src/README.md](src/README.md).
 
-## Running from this repository
+## Running from the source
 
 ```sh
+git clone https://github.com/harsh010ster/cvecatcher-oss
+cd cvecatcher-oss
 pnpm install
 pnpm --filter @cvecatcher/cli scan .              # tsx, straight from src/main.ts (the package `bin`)
 pnpm --filter @cvecatcher/cli bundle              # -> dist/cvecatcher.mjs: what would be published

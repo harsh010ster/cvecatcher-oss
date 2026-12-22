@@ -7,6 +7,8 @@ import { SbomGenerationError } from '@cvecatcher/inventory';
 import { UploadCliError, runUploadCommand } from './upload.js';
 import { DEFAULT_MAX_ADVISORY_AGE_HOURS, cliExitCode, scan, type ScanResult } from './scan.js';
 import { scanImage } from './image.js';
+import { checkoutName } from './checkout-name.js';
+import { renderHtml } from './report-html.js';
 import { renderMarkdown } from './report.js';
 
 const USAGE = `Usage: cvecatcher scan <path> [--name owner/repo] [--db <dir>] [--out <file-prefix>]
@@ -18,6 +20,8 @@ const USAGE = `Usage: cvecatcher scan <path> [--name owner/repo] [--db <dir>] [-
                          [--internet-facing] [--env prod|staging|dev] [--no-fixes] [--refresh] [--sbom-out <file.cdx.json>]
                          [--max-advisory-age <hours>] [--offline] [--fail-on critical|high|medium|low|kev]
                          (syft on PATH, pinned version: see @cvecatcher/inventory SYFT_VERSION; pin the image by digest)
+
+Writes <file-prefix>.html (to read in a browser), .md and .json; the default prefix is cvecatcher-report.
 
 Advisory data: cached OSV dumps and KEV/EPSS older than --max-advisory-age (default ${DEFAULT_MAX_ADVISORY_AGE_HOURS} h) are refreshed
 (conditional GET); if that fails the cached data is used and reported stale. --refresh refreshes everything now.
@@ -148,9 +152,10 @@ async function main(): Promise<number> {
   }) : await scanPath(positionals[1]!, values, freshness);
   const out = values.out ?? 'cvecatcher-report';
   await writeFile(`${out}.json`, JSON.stringify(result, null, 2));
+  await writeFile(`${out}.html`, renderHtml(result, !image && !result.sourceRevision ? { note: NO_REVISION_NOTE } : {}));
   await writeFile(`${out}.md`, withRevisionNote(renderMarkdown(result), result, image));
   if (!image && !result.sourceRevision) console.error(`Note: ${NO_REVISION_NOTE}`);
-  console.error(`Wrote ${out}.md and ${out}.json: ${result.findings.length} findings`);
+  console.error(`Wrote ${out}.html, ${out}.md and ${out}.json: ${result.findings.length} findings. Open ${out}.html in a browser to read them.`);
   if (failOn) {
     const n = failOnMatches(result.findings, failOn);
     const what = failOn === 'kev' ? 'on the CISA KEV list' : `at ${failOn} priority or above`;
@@ -184,7 +189,7 @@ async function scanPath(dir: string, values: Values, freshness: { maxAdvisoryAge
   const inventory = values.inventory ? inventoryMode(values.inventory) : undefined;
   return scan({
     path,
-    name: values.name ?? basename(path),
+    name: values.name ?? await checkoutName(path) ?? basename(path),
     dbDir: resolve(values.db ?? '.cvecatcher/advisories'),
     internetFacing: !!values['internet-facing'],
     environment: env,

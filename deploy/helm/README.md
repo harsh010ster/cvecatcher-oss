@@ -3,6 +3,8 @@
 Hosting shape A (self-hosted, single-tenant) on Kubernetes >= 1.27.
 
 ```sh
+git clone https://github.com/harsh010ster/cvecatcher-oss
+cd cvecatcher-oss
 kubectl create ns cvecatcher
 kubectl label ns cvecatcher pod-security.kubernetes.io/enforce=restricted
 kubectl -n cvecatcher create secret generic cvecatcher-postgres --from-literal=url='postgres://...'

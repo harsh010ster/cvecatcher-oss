@@ -1,13 +1,15 @@
 # Contributing
 
 Bug reports, missing lockfile formats and small fixes are welcome. The project is maintained on a best-effort basis, so
-please open an issue before starting anything large.
+please [open an issue](https://github.com/harsh010ster/cvecatcher-oss/issues) before starting anything large.
 
 ## Set-up
 
 Node.js 22 or newer and pnpm 10 (`corepack enable`). No Docker is needed for the tests.
 
 ```sh
+git clone https://github.com/harsh010ster/cvecatcher-oss
+cd cvecatcher-oss
 pnpm install
 pnpm typecheck          # every package
 pnpm test               # only the suites your change affects

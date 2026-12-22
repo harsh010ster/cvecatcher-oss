@@ -55,8 +55,8 @@ describe('groupFindings', () => {
 describe('renderMarkdown (customer report)', () => {
   const md = renderMarkdown(result());
 
-  it('summary first: what was scanned, coverage, findings by priority, fixes; then findings, then gaps', () => {
-    const order = ['## Summary', '**Scanned**', '**Coverage**', '**Findings**', '## Findings', '## What was not checked'].map((h) => md.indexOf(h));
+  it('summary first: what was scanned, coverage, findings by priority, fixes; then what to do, gaps, and every finding', () => {
+    const order = ['## Summary', '**Scanned**', '**Coverage**', '**Findings**', '## What to do', '## What was not checked', '## Findings'].map((h) => md.indexOf(h));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(md).toContain('**Scanned**: acme/shop at revision `0123456789ab` on 2026-11-28 12:34 UTC in 12.3 s: 40 components found (npm 38, unknown 2).');
@@ -67,7 +67,7 @@ describe('renderMarkdown (customer report)', () => {
   });
 
   it('a vulnerability installed through many manifests is one row, manifests listed together', () => {
-    const tableRows = md.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| Priority'));
+    const tableRows = md.slice(md.indexOf('## Findings')).split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| Priority'));
     expect(tableRows).toHaveLength(3);
     const vitest = tableRows.filter((l) => l.includes('vitest@2.1.9'));
     expect(vitest).toHaveLength(1);

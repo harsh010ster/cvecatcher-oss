@@ -2,8 +2,8 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Use **Security > Report a vulnerability** on this repository (GitHub private
-vulnerability reporting). Say what you found, how to reproduce it and which version or commit you used.
+Please do not open a public issue. Use [Report a vulnerability](https://github.com/harsh010ster/cvecatcher-oss/security/advisories/new) (private: only
+the maintainers see it). Say what you found, how to reproduce it and which version or commit you used.
 
 This is a best-effort open-source project: there is no paid support and no guaranteed response time. If you hear nothing
 for 30 days, feel free to publish.

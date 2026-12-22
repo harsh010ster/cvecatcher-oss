@@ -1,80 +1,27 @@
 /**
- * The Markdown report a customer reads. Order: what was scanned and how much of it could be checked, the
- * findings by priority and how many have a fix; then one row per (advisory, package@version) with every manifest it
- * appears in listed together; then, in plain words, what was not checked. The JSON report (ScanResult) is the
+ * The Markdown report. Order: what was scanned and how much of it could be checked, the findings by priority and how
+ * many have a fix; the changes that fix most, first; what was not checked, in plain words; then, folded, one row per
+ * (advisory, package@version) with every manifest it appears in. The HTML report (report-html.ts) is easier to read. The JSON report (ScanResult) is the
  * machine-readable form and is not changed here: this is a pure view of it, deterministic for a given result.
  */
 import { formatCoverage } from '@cvecatcher/matching';
+import { planActions } from './actions.js';
+import { groupFindings, type ReportRow } from './report-rows.js';
 import type { ScanFinding, ScanResult } from './scan.js';
+
+export { groupFindings, type ReportRow } from './report-rows.js';
 
 const TIERS = ['critical', 'high', 'medium', 'low'] as const;
 /** Manifests named in a row before the rest are counted ("and 18 more"). The JSON lists every one. */
 const MAX_MANIFESTS = 6;
+/** Changes listed under "What to do"; the HTML report lists all. */
+const MAX_ACTIONS = 20;
 
 const esc = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+/** A Markdown code span inside a table cell. */
+const code = (s: string) => `\`${esc(s).replace(/`/g, "'")}\``;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
-/** One vulnerability in one package version, wherever it is installed. */
-export interface ReportRow {
-  advisoryId: string;
-  aliases: string[];
-  summary: string;
-  ecosystem?: string;
-  name: string;
-  version: string;
-  /** Highest-priority finding of the group (its tier and score are the row's). */
-  top: ScanFinding;
-  findings: ScanFinding[];
-  /** Sorted, unique; '' when a finding had no manifest path. */
-  manifests: string[];
-  direct: boolean;
-  kev: boolean;
-  malicious: boolean;
-  /** Every finding of the group is dev-only. */
-  devOnly: boolean;
-  uncertain?: string;
-  fixed: boolean;
-  noFixReleased: boolean;
-}
-
-/** Groups findings per (advisory, ecosystem, package, version), sorted by priority (score, then KEV, name, advisory). */
-export function groupFindings(findings: readonly ScanFinding[]): ReportRow[] {
-  const groups = new Map<string, ScanFinding[]>();
-  for (const f of findings) {
-    const key = [f.advisoryId, f.asset.ecosystem ?? '', f.asset.name, f.asset.version].join('\0');
-    const g = groups.get(key);
-    if (g) g.push(f); else groups.set(key, [f]);
-  }
-  const rows: ReportRow[] = [];
-  for (const unsorted of groups.values()) {
-    // Highest priority first, then by manifest: the row does not depend on the order of the findings.
-    const g = [...unsorted].sort((a, b) => b.priority.score - a.priority.score || cmp(a.asset.manifestPath ?? '', b.asset.manifestPath ?? ''));
-    const top = g[0]!;
-    const uncertain = g.find((f) => f.uncertain)?.uncertain;
-    rows.push({
-      advisoryId: top.advisoryId,
-      aliases: [...new Set(g.flatMap((f) => f.aliases))].sort(cmp),
-      summary: top.summary,
-      ...(top.asset.ecosystem ? { ecosystem: top.asset.ecosystem } : {}),
-      name: top.asset.name,
-      version: top.asset.version,
-      top,
-      findings: g,
-      manifests: [...new Set(g.map((f) => f.asset.manifestPath ?? ''))].sort(cmp),
-      direct: g.some((f) => f.asset.direct),
-      kev: g.some((f) => f.kev),
-      malicious: g.some((f) => f.malicious),
-      devOnly: g.every((f) => f.priority.factors.devOnly),
-      ...(uncertain ? { uncertain } : {}),
-      fixed: g.some((f) => f.fix),
-      noFixReleased: !g.some((f) => f.fix) && g.some((f) => f.fixStatus === 'not-released'),
-    });
-  }
-  return rows.sort((a, b) =>
-    b.top.priority.score - a.top.priority.score || Number(b.kev) - Number(a.kev) || Number(b.malicious) - Number(a.malicious)
-    || cmp(a.name, b.name) || cmp(a.version, b.version) || cmp(a.advisoryId, b.advisoryId));
-}
 
 function fixText(f: ScanFinding): string {
   if (f.fix) {
@@ -177,17 +124,21 @@ export function renderMarkdown(r: ScanResult): string {
       ...(uncertain ? [`${uncertain} uncertain (version not comparable exactly, see the Priority column)`] : []),
     ];
     lines.push(...facts.map((f) => `- ${f}`), '');
-    lines.push(
-      '## Findings',
-      '',
-      'One row per vulnerability and package version, highest priority first. "Found in" lists every manifest or lockfile that installs it.',
-      '',
-      '| Priority | Advisory | Package | Found in | Fix | Owner | Summary |',
-      '|---|---|---|---|---|---|---|',
-      ...rows.map((x) =>
-        `| ${priorityText(x)} | ${advisoryText(x)} | ${esc(x.name)}@${esc(x.version)}${x.direct ? '' : ' (transitive)'} | ${manifestsText(x)} | ${rowFix(x)} | ${ownerText(x)} | ${esc(x.summary).slice(0, 90)} |`),
-      '',
-    );
+    const { actions } = planActions(r.findings);
+    if (actions.length) {
+      lines.push(
+        '## What to do',
+        '',
+        `${plural(actions.length, 'change')} ${actions.length === 1 ? 'fixes' : 'fix'} ${fixed} of ${rows.length} problems. Most urgent first:`,
+        '',
+        '| Priority | Change | Fixes | Command |',
+        '|---|---|---|---|',
+        ...actions.slice(0, MAX_ACTIONS).map((x) =>
+          `| ${x.rows[0]!.top.priority.tier} | ${esc(x.title)}${x.major ? ' (major version)' : ''} | ${x.rows.length} | ${x.kind === 'pin' ? 'see the HTML report' : x.commands.length ? x.commands.map((c) => code(c.command)).join('<br>') : '-'} |`),
+        '',
+        ...(actions.length > MAX_ACTIONS ? [`And ${actions.length - MAX_ACTIONS} more: see the HTML report.`, ''] : []),
+      );
+    }
   }
   lines.push('## What was not checked', '');
   if (r.coverageGaps.length) {
@@ -201,6 +152,23 @@ export function renderMarkdown(r: ScanResult): string {
     );
   } else {
     lines.push('Nothing was skipped: every component found was checked against the advisory data.', '');
+  }
+  if (rows.length) {
+    lines.push(
+      '## Findings',
+      '',
+      'One row per vulnerability and package version, highest priority first. "Found in" lists every manifest or lockfile that installs it.',
+      '',
+      `<details><summary>Show ${plural(rows.length, 'finding')}</summary>`,
+      '',
+      '| Priority | Advisory | Package | Found in | Fix | Owner | Summary |',
+      '|---|---|---|---|---|---|---|',
+      ...rows.map((x) =>
+        `| ${priorityText(x)} | ${advisoryText(x)} | ${esc(x.name)}@${esc(x.version)}${x.direct ? '' : ' (transitive)'} | ${manifestsText(x)} | ${rowFix(x)} | ${ownerText(x)} | ${esc(x.summary).slice(0, 90)} |`),
+      '',
+      '</details>',
+      '',
+    );
   }
   lines.push(
     '## How to read this report',

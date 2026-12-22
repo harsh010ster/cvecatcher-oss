@@ -24,8 +24,8 @@ cd path/to/your/project
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/src" -v cvecatcher-cache:/cache cvecatcher scan /src
 ```
 
-**3. Open `cvecatcher-report.md`** in your project folder. It lists the problems, most urgent first, and anything that could
-not be checked.
+**3. Open `cvecatcher-report.html`** in your browser (it is in your project folder). It starts with what to do, most urgent
+first, then lists every problem and anything that could not be checked.
 
 The first scan takes a minute or two because it downloads the public list of known problems. Your code is not uploaded.
 

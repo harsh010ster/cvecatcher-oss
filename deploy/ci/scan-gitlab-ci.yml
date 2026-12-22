@@ -19,4 +19,4 @@ cvecatcher:
     - cvecatcher scan "$CI_PROJECT_DIR" --db .cvecatcher-cache/advisories --out cvecatcher-report --exclude '.cvecatcher-cache/**' --fail-on critical
   artifacts:
     when: always
-    paths: [cvecatcher-report.md, cvecatcher-report.json]
+    paths: [cvecatcher-report.html, cvecatcher-report.md, cvecatcher-report.json]

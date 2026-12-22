@@ -19,6 +19,8 @@ export interface MinimalSafeUpgradeInput {
  *  2. fixed = candidates not affected by any range of `advisory` for this package;
  *  3. target = lowest fixed version inside the constraint with no remaining advisories,
  *     else lowest fixed version with no remaining advisories, else lowest fixed version.
+ *     Stable versions first: a pre-release (4.0.0-alpha.2) is only the target when no stable version is fixed, or when the
+ *     project already runs a pre-release.
  * `samePackage` decides whether an AffectedRange belongs to the package (exact name for npm,
  * PEP 503-normalized for PyPI). Deterministic: output depends only on the inputs.
  * Range bounds the scheme rejects never fail the selection (WP-43, dogfood metabase/woocommerce: OSV `introduced: "13.0"`
@@ -45,7 +47,8 @@ export function computeMinimalSafeUpgrade(
       .map((a) => a.id);
   const inConstraint = fixed.filter((v) => !i.constraint || scheme.satisfies(v, i.constraint));
   const clean = (list: string[]) => list.find((v) => remainingFor(v).length === 0);
-  const target = clean(inConstraint) ?? clean(fixed) ?? fixed[0]!;
+  const pick = (keep: (v: string) => boolean) => clean(inConstraint.filter(keep)) ?? clean(fixed.filter(keep)) ?? fixed.find(keep);
+  const target = (isPreRelease(scheme.ecosystem, i.currentVersion) ? undefined : pick((v) => !isPreRelease(scheme.ecosystem, v))) ?? pick(() => true)!;
   return {
     currentVersion: i.currentVersion,
     targetVersion: target,
@@ -55,6 +58,12 @@ export function computeMinimalSafeUpgrade(
     withinConstraint: !i.constraint || scheme.satisfies(target, i.constraint),
     foundAt: i.now,
   };
+}
+
+/** npm "1.0.0-beta.1"; PyPI "1.0a1", "1.0rc1", "1.0.dev3" (there "1.0-1" is a post-release). Build metadata is ignored. */
+function isPreRelease(ecosystem: string, version: string): boolean {
+  const v = version.split('+', 1)[0]!;
+  return ecosystem === 'pypi' ? /\d[._-]?(?:a|b|c|rc|alpha|beta|pre|preview|dev)[._-]?\d*(?:$|[._-])/i.test(v) : v.includes('-');
 }
 
 /** "13.0" -> "13.0.0", "v2" -> "2.0.0": partial numeric versions as OSV sometimes publishes them for npm. */

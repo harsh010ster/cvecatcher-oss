@@ -1,14 +1,20 @@
 # Installing and running cvecatcher
 
 `cvecatcher scan` lists the known vulnerabilities in the open-source dependencies of a project (or a container
-image) and the smallest upgrade that fixes each one. It writes two reports into the current directory:
-`cvecatcher-report.md` to read and `cvecatcher-report.json` for tools.
+image) and the smallest upgrade that fixes each one. It writes three reports into the current directory:
+`cvecatcher-report.html` to read in a browser (one file, works offline), `cvecatcher-report.md` for places that show Markdown,
+and `cvecatcher-report.json` for tools.
 
 It runs entirely on your machine. Your source code is never uploaded: the only things that leave the machine are
 downloads of public advisory data and, for fix suggestions, requests to public package registries that name a
 package (see [Network](#network-hosts-contacted)).
 
-> The bundle and the image are built from this repository, one command each.
+Get the code first:
+
+```sh
+git clone https://github.com/harsh010ster/cvecatcher-oss
+cd cvecatcher-oss
+```
 
 ## Requirements
 
@@ -28,7 +34,7 @@ R and Haskell lockfiles without any extra tool. Everything else goes through cdx
 
 ### Single file
 
-Build it (from a clone of this repository, once):
+Build it in the `cvecatcher-oss` folder, once ([pnpm](https://pnpm.io/installation) 10 is needed for this step):
 
 ```sh
 pnpm install
@@ -48,7 +54,7 @@ if the home directory is not writable it uses the system temp directory).
 
 ### Docker
 
-Build it (from the repository root):
+Build it in the `cvecatcher-oss` folder:
 
 ```sh
 docker build -f deploy/docker/cli.Dockerfile -t cvecatcher .

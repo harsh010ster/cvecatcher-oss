@@ -21,9 +21,10 @@ Every page is on `localhost` and cannot be opened from another device. E-mails a
    *Intel* to match *Apple menu > About This Mac*). Open it once and wait until it says *Docker Desktop is running*.
 2. **Give Docker enough memory.** Docker Desktop > *Settings* > *Resources* > *Memory*: at least **6 GB** (4 GB
    works, but scans are slower). *Apply & restart*.
-3. **Get the code.** Open the *Terminal* app, clone this repository and go into its folder:
-   ```
-   git clone <the address of this repository> cvecatcher && cd cvecatcher
+3. **Get the code.** Open the *Terminal* app, download the code and go into its folder:
+   ```sh
+   git clone https://github.com/harsh010ster/cvecatcher-oss
+   cd cvecatcher-oss
    ```
    Every command below is typed in that folder.
 4. **A browser:** Chrome, Edge or Firefox. (Safari may refuse the sign-in cookie on `http://localhost`; see

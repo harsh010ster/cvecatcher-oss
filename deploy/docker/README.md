@@ -8,9 +8,11 @@
 | `cvecatcher-web` | `web.Dockerfile` | `@cvecatcher/web` | 8080 | web app |
 | `cvecatcher` | `cli.Dockerfile` | `@cvecatcher/cli` | none | the CLI, with syft and cdxgen ([INSTALL.md](../../apps/cli/INSTALL.md)) |
 
-Build from the **repository root** (the build context is the whole pnpm workspace):
+Build from the top folder of the code (the build context is the whole pnpm workspace):
 
 ```sh
+git clone https://github.com/harsh010ster/cvecatcher-oss
+cd cvecatcher-oss
 for c in worker api webhook-bridge web; do
   docker build -f deploy/docker/$c.Dockerfile -t ghcr.io/harsh010ster/cvecatcher-$c:0.1.0 .
 done
