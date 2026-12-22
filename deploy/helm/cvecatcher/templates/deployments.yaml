@@ -1,0 +1,163 @@
+{{- include "cvecatcher.validate" . -}}
+{{- $root := . -}}
+{{- range $key, $component := (include "cvecatcher.components" . | fromYaml) }}
+{{- $c := index $root.Values $key }}
+{{- if $c.enabled }}
+{{- $isWorker := eq $key "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "cvecatcher.fullname" $root }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" $component) | nindent 4 }}
+spec:
+  replicas: {{ $c.replicas }}
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" $component) | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" $component) | nindent 8 }}
+        {{- with $c.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        # Roll pods when non-secret config changes.
+        checksum/config: {{ include (print $root.Template.BasePath "/configmap.yaml") $root | sha256sum }}
+        {{- with $c.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "cvecatcher.serviceAccountName" $root }}
+      automountServiceAccountToken: {{ $root.Values.serviceAccount.automountServiceAccountToken }}
+      enableServiceLinks: false
+      {{- with $root.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml $root.Values.podSecurityContext | nindent 8 }}
+      {{- if $isWorker }}
+      terminationGracePeriodSeconds: {{ $c.terminationGracePeriodSeconds }}
+      {{- end }}
+      {{- with $c.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      containers:
+        - name: {{ $component }}
+          image: {{ include "cvecatcher.image" (dict "root" $root "key" $key "component" $component) | quote }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml $root.Values.containerSecurityContext | nindent 12 }}
+          env:
+            {{- include "cvecatcher.env" (dict "root" $root "key" $key "component" $component) | nindent 12 }}
+            {{- if $isWorker }}
+            - name: VC_WORKER_MAX_CONCURRENT_ACTIVITIES
+              value: {{ $c.maxConcurrentActivities | quote }}
+            {{- if $root.Values.airgap.enabled }}
+            - name: VC_FEED_MIRROR_DIR
+              value: {{ printf "%s/current" $root.Values.airgap.feeds.mountPath | quote }}
+            - name: OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY
+              value: {{ printf "%s/current" $root.Values.airgap.feeds.mountPath | quote }}
+            {{- end }}
+            {{- else }}
+            - name: PORT
+              value: {{ $c.port | quote }}
+            {{- end }}
+            {{- with $c.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "cvecatcher.fullname" $root }}-config
+            {{- with $root.Values.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- if not $isWorker }}
+          ports:
+            - name: http
+              containerPort: {{ $c.port }}
+              protocol: TCP
+          startupProbe:
+            httpGet: { path: {{ $c.probes.liveness }}, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: { path: {{ $c.probes.liveness }}, port: http }
+            periodSeconds: 15
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: {{ $c.probes.readiness }}, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          {{- end }}
+          resources:
+            {{- toYaml $c.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            {{- if $isWorker }}
+            - name: work
+              mountPath: /work
+            {{- if $root.Values.airgap.enabled }}
+            - name: feeds
+              mountPath: {{ $root.Values.airgap.feeds.mountPath }}
+              readOnly: true
+            {{- end }}
+            {{- end }}
+            {{- if $root.Values.temporal.tls.enabled }}
+            - name: temporal-tls
+              mountPath: /etc/cvecatcher/temporal-tls
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: {{ $c.tmpDir.sizeLimit }}
+        {{- if $isWorker }}
+        - name: work
+          emptyDir:
+            sizeLimit: {{ $c.workDir.sizeLimit }}
+            {{- with $c.workDir.medium }}
+            medium: {{ . }}
+            {{- end }}
+        {{- if $root.Values.airgap.enabled }}
+        - name: feeds
+          persistentVolumeClaim:
+            claimName: {{ $root.Values.airgap.feeds.existingClaim }}
+            readOnly: true
+        {{- end }}
+        {{- end }}
+        {{- if $root.Values.temporal.tls.enabled }}
+        - name: temporal-tls
+          secret:
+            secretName: {{ $root.Values.temporal.tls.secretName }}
+            defaultMode: 0440
+        {{- end }}
+      {{- with $c.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $c.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $c.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $c.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}
+{{- end }}

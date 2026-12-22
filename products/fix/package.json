@@ -1,0 +1,27 @@
+{
+  "name": "@cvecatcher/fix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*",
+    "yaml": "^2.6.0",
+    "@temporalio/workflow": "^1.11.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "@temporalio/worker": "^1.11.0",
+    "@temporalio/testing": "^1.11.0",
+    "@temporalio/common": "^1.11.0",
+    "@cvecatcher/testkit": "workspace:*"
+  }
+}

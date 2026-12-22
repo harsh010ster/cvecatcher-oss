@@ -1,0 +1,14 @@
+Subject: Your account was deleted
+
+Deletion completed
+
+We deleted your account. The receipt lists what was deleted and when.
+
+Receipt number: rcpt_1
+
+Download the receipt: https://api.cvecatcher.example/v1/data/receipts/rcpt_1?token=t
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You asked cvecatcher to delete your account. This is the receipt for that request; we send it whatever the e-mail settings were.
+Cvecatcher Ltd

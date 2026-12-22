@@ -1,0 +1,3 @@
+[submodule "plugins/obs-browser"]
+	path = plugins/obs-browser
+	url = https://github.com/obsproject/obs-browser.git

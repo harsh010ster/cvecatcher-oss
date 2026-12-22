@@ -1,0 +1,45 @@
+{
+  "name": "@cvecatcher/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --passWithNoTests",
+    "start": "node --experimental-strip-types src/main.ts",
+    "admin": "tsx src/admin.ts"
+  },
+  "dependencies": {
+    "@temporalio/activity": "^1.11.0",
+    "@temporalio/client": "^1.11.0",
+    "@temporalio/common": "^1.11.0",
+    "@temporalio/worker": "^1.11.0",
+    "@temporalio/workflow": "^1.11.0",
+    "@cvecatcher/accounts": "workspace:*",
+    "@cvecatcher/advisory-plane": "workspace:*",
+    "@cvecatcher/ai": "workspace:*",
+    "@cvecatcher/limits": "workspace:*",
+    "@cvecatcher/comply": "workspace:*",
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/detect": "workspace:*",
+    "@cvecatcher/ecosystems": "workspace:*",
+    "@cvecatcher/fix": "workspace:*",
+    "@cvecatcher/inventory": "workspace:*",
+    "@cvecatcher/matching": "workspace:*",
+    "@cvecatcher/notify": "workspace:*",
+    "@cvecatcher/ownership": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*",
+    "@cvecatcher/reachability": "workspace:*",
+    "@cvecatcher/telemetry": "workspace:*",
+    "@cvecatcher/watch": "workspace:*"
+  },
+  "devDependencies": {
+    "@cvecatcher/testkit": "workspace:*",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "tsx": "^4.19.0"
+  }
+}

@@ -1,0 +1,1078 @@
+/* ---------------------------------------------------------------- WP-127 app layout: left sidebar, icon rail,
+   drawer under 900 px, profile menu. Appended after static/styles.css by build.ts, so these rules win over the global
+   nav rules there (the old .topbar rules are deleted). Colours come from the tokens there (one dark theme, AA contrast). */
+
+.app-shell {
+  --sidebar-w: 15.5rem;
+  --rail-w: 3.75rem;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+.app-shell.sidebar-collapsed {
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+}
+.app-shell.signed-out {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app-shell.signed-out .sidebar-slot,
+.app-shell.signed-out .mobile-slot {
+  display: none;
+}
+.sidebar-slot {
+  grid-column: 1;
+  grid-row: 1;
+}
+.app-body {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+.app-shell.signed-out .app-body {
+  grid-column: 1;
+}
+
+/* Signed out: the logo only. */
+.public-bar:empty {
+  display: none;
+}
+.public-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem max(1rem, calc((100% - 1240px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ------------------------------------------------------------------------------------------------- the sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 0.6rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow: visible;
+  z-index: 20;
+}
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.15rem;
+}
+.sidebar .brand,
+.mobile-bar .brand {
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+.brand-name {
+  white-space: nowrap;
+}
+.sidebar-switcher .switcher,
+.sidebar-switcher .tenant {
+  display: block;
+}
+.sidebar-switcher select {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.sidebar-switcher .tenant {
+  color: var(--muted);
+  padding: 0 0.4rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.sidebar-nav ul {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sidebar .nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sidebar .nav-item .icon,
+.menu-item .icon,
+.sidebar-collapse .icon,
+.menu-button .icon,
+.drawer-close .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
+.sidebar .nav-item:hover {
+  background: var(--surface-2);
+}
+/* New assignments on "Assigned to me". */
+.sidebar .nav-badge {
+  margin-left: auto;
+  min-width: 1.35rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35rem;
+  text-align: center;
+}
+.assigned-cell .badge.assigned {
+  white-space: nowrap;
+}
+.action-cell .row-assign {
+  margin-left: 0.35rem;
+}
+.sidebar .nav-item[aria-current='page'] {
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 600;
+}
+.sidebar .nav-item:focus-visible,
+.profile-button:focus-visible,
+.menu-item:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* Profile button and menu */
+.sidebar-bottom {
+  position: relative;
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+}
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-button:hover,
+.profile-button[aria-expanded='true'] {
+  background: var(--surface-2);
+}
+.profile-button.has-current {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 650;
+  font-size: 0.85rem;
+}
+.profile-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+.profile-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 0.35rem);
+  min-width: 14rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 0.35rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 40;
+}
+.profile-menu[hidden] {
+  display: none;
+}
+.menu-account {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.25rem;
+}
+.menu-account-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu-account-sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu-heading {
+  padding: 0.5rem 0.6rem 0.2rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.menu-separator {
+  height: 1px;
+  margin: 0.35rem 0;
+  background: var(--border);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.93rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-item:hover,
+.menu-item:focus {
+  background: var(--surface-2);
+}
+.menu-item[aria-current='page'] {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ------------------------------------------------------------------------------ collapsed: the icon rail (wide) */
+.drawer-close,
+.mobile-slot {
+  display: none;
+}
+@media (min-width: 901px) {
+  .sidebar-collapsed .sidebar {
+    padding-inline: 0.45rem;
+    align-items: stretch;
+  }
+  .sidebar-collapsed .sidebar-top {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0;
+  }
+  /* The tooltips reach outside the rail: no clipping there (the rail's few icons never need to scroll). */
+  .sidebar-collapsed .sidebar-nav {
+    overflow: visible;
+  }
+  .sidebar-collapsed .brand-name,
+  .sidebar-collapsed .sidebar-switcher,
+  .sidebar-collapsed .profile-name {
+    display: none;
+  }
+  .sidebar-collapsed .nav-item {
+    justify-content: center;
+    padding: 0.55rem 0;
+  }
+  .sidebar-collapsed .nav-badge {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    min-width: 1.1rem;
+    line-height: 1.1rem;
+    font-size: 0.65rem;
+    padding: 0 0.25rem;
+  }
+  .sidebar-collapsed .nav-label {
+    /* Hidden visually, still the link's accessible name. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .sidebar-collapsed .profile-button {
+    justify-content: center;
+    padding: 0.4rem 0;
+  }
+  .sidebar-collapsed .profile-menu {
+    left: calc(100% + 0.6rem);
+    right: auto;
+    bottom: 0;
+    width: 15rem;
+  }
+  /* Tooltips: the label beside the icon on hover and keyboard focus. */
+  .sidebar-collapsed [data-tip] {
+    position: relative;
+  }
+  .sidebar-collapsed .nav-item[data-tip]:hover::after,
+  .sidebar-collapsed .nav-item[data-tip]:focus-visible::after,
+  .sidebar-collapsed .sidebar-collapse[data-tip]:hover::after,
+  .sidebar-collapsed .sidebar-collapse[data-tip]:focus-visible::after,
+  .sidebar-collapsed .profile-button[data-tip][aria-expanded='false']:hover::after,
+  .sidebar-collapsed .profile-button[data-tip][aria-expanded='false']:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 0.6rem);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.3rem 0.55rem;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 50;
+  }
+}
+
+/* --------------------------------------------------------------------------- narrow: a drawer behind a menu button */
+@media (max-width: 900px) {
+  .app-shell,
+  .app-shell.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-body {
+    grid-column: 1;
+  }
+  .mobile-slot {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 15;
+  }
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.75rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(18rem, 85vw);
+    height: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    z-index: 60;
+    box-shadow: var(--shadow);
+  }
+  .drawer-open .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+  .sidebar-collapse {
+    display: none;
+  }
+  .drawer-close {
+    display: inline-grid;
+  }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+    z-index: 55;
+  }
+  .drawer-open .sidebar-backdrop {
+    display: block;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .sidebar {
+    transition: transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .drawer-open .sidebar {
+    transition: transform 0.18s ease, visibility 0s;
+  }
+}
+
+.icon-button.sidebar-collapse,
+.icon-button.menu-button,
+.icon-button.drawer-close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  flex: none;
+}
+@media (min-width: 901px) {
+  .icon-button.drawer-close,
+  .icon-button.menu-button {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .icon-button.sidebar-collapse {
+    display: none;
+  }
+}
+
+/* Main column: the page fills the space next to the sidebar. */
+.app-body main,
+.app-body .banners,
+.app-body .footer {
+  max-width: 1240px;
+}
+
+@media print {
+  .sidebar-slot,
+  .mobile-slot,
+  .public-bar {
+    display: none !important;
+  }
+  .app-shell {
+    display: block;
+  }
+}
+
+/* The per-repository "Include test fixtures" toggle next to Remove on the Repos page. */
+.repo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.fixtures-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+/* One-time cards above a page (the e-mail opt-in). */
+.feedback-slot:empty { display: none; }
+.feedback-slot { padding: 0 var(--space-4, 16px); }
+.feedback-card {
+  max-width: 72rem;
+  margin: 16px auto 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.feedback-card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.feedback-card p { margin: 0 0 8px; }
+.feedback-card .actions { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.feedback-form fieldset.choices { border: 0; padding: 0; margin: 0 0 14px; }
+.feedback-form fieldset.choices legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.feedback-form .choice { display: flex; gap: 8px; align-items: center; min-height: 32px; }
+.feedback-form textarea { width: 100%; box-sizing: border-box; }
+@media print { .feedback-slot { display: none !important; } }
+
+/* ---------------------------------------------------------------- Vault look: dark
+   green-black surfaces, gold accent #e3c36f, Sora. One dark theme; the tokens live at the top of static/styles.css.
+   Calm and spacious: larger text, more room, one gold primary button per screen. */
+
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/assets/fonts/sora-latin-wght-normal.woff2') format('woff2-variations'), url('/assets/fonts/sora-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html,
+body {
+  font: 17px/1.6 var(--font);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2px;
+}
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+main {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* Buttons: primary is a gold fill with dark text (radius 10px; the big call to action is a pill); the others are a
+   thin outline. No offset shadows. */
+.button {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 0.55rem 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.button.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.button.primary:hover {
+  background: #ecd38f;
+  border-color: #ecd38f;
+  color: var(--accent-fg);
+}
+.button.primary.big {
+  font-size: 1.1rem;
+  padding: 0.8rem 1.6rem;
+  min-height: 3.25rem;
+  border-radius: 999px;
+}
+.button:not(.primary):not(.subtle):not(.danger) {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.button:not(.primary):not(.subtle):not(.danger):hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.button.subtle {
+  background: transparent;
+  color: var(--accent);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.button.subtle:hover {
+  color: var(--link-hover);
+  border-color: var(--border);
+}
+.button.small {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+}
+.button.danger-outline {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+:root .nav-item[aria-current='page'],
+:root .menu-item[aria-current='page'] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* The logo: a gold ring before the name. */
+.logo {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 14px !important;
+  height: 14px !important;
+  background: transparent !important;
+  border: 2px solid var(--accent) !important;
+  border-radius: 50% !important;
+}
+
+/* Panels and sections: calm, roomy. */
+.panel,
+.settings-section,
+.install-panel,
+.connect-host,
+.paste-panel,
+.remote-repos,
+.add-progress,
+.scan-progress {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  max-width: 52rem;
+}
+section + section {
+  margin-top: 1.5rem;
+}
+.limit-line {
+  font-weight: 600;
+  margin: 0 0 1.25rem;
+}
+.empty-state {
+  max-width: 40rem;
+  padding: clamp(1.5rem, 5vw, 3rem) 0;
+}
+.empty-state h1,
+.empty-state h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+.empty-state p {
+  font-size: 1.1rem;
+}
+
+/* Add repositories */
+.install-panel {
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.install-panel .access-note {
+  margin: 1rem 0 0;
+}
+.add-list,
+.repo-rows,
+.scan-cards,
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.add-row,
+.repo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.add-row:first-child,
+.repo-row:first-child {
+  border-top: 0;
+}
+.add-row .repo-name,
+.repo-row .repo-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.add-row .repo-name {
+  flex: 1 1 14rem;
+}
+.add-row .added-mark {
+  font-weight: 700;
+  color: var(--ok);
+}
+.repo-rows {
+  max-width: 52rem;
+}
+.repo-row-main {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
+.repo-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.paste-form label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.inline-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.inline-field input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+.more-access {
+  margin: 1rem 0 0;
+}
+.pill {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.pill.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.pill.warn,
+.pill.bad {
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+
+/* Scan progress cards */
+.scan-card {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+.scan-card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.scan-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+.scan-steps {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.scan-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.scan-step-dot {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  color: var(--muted);
+}
+.scan-step.done .scan-step-dot {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.scan-step.now .scan-step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.scan-step.fail .scan-step-dot {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--danger-fg);
+}
+.scan-step-text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  min-width: 0;
+}
+.scan-step-label {
+  font-weight: 600;
+}
+.scan-step.todo .scan-step-label {
+  color: var(--muted);
+  font-weight: 400;
+}
+.scan-step-note {
+  color: var(--muted);
+}
+.scan-step.now .scan-step-note {
+  color: var(--text);
+}
+.scan-final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.scan-final p {
+  margin: 0;
+}
+.scan-final-line {
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex: 1 1 18rem;
+}
+.scan-final.failed,
+.scan-final.slow {
+  display: block;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.scan-final.failed {
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
+.scan-final.failed p + p,
+.scan-final.slow p + p {
+  margin-top: 0.25rem;
+}
+.scan-final .muted {
+  color: inherit;
+  opacity: 0.9;
+}
+.scan-final .form-actions {
+  margin-top: 0.75rem;
+  justify-content: flex-start;
+}
+.scan-steps-done summary {
+  cursor: pointer;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Settings */
+.account-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.account-facts > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
+  gap: 1rem;
+}
+.account-facts dt {
+  font-weight: 700;
+}
+.account-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.plain-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.email-choice fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.email-choice legend {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.big-radio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+}
+.big-radio input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+}
+.form-actions.start {
+  justify-content: flex-start;
+}
+
+/* Admin tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+.tab {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+.tab[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+/* QA S7: wide tables scroll inside their own box on a phone, never the whole page. */
+.table-wrap,
+.audit-table,
+.trend-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+main,
+.app-body {
+  min-width: 0;
+}
+td .button,
+.button.small {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  html,
+  body {
+    font-size: 16px;
+  }
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 1.25rem;
+  }
+  .account-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .button {
+    white-space: normal;
+  }
+}
+/* QA S7: the audit page's small tables and its text cards stay inside the screen on a phone. */
+.audit-t,
+.audit-ref {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+pre.audit-cards {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Vault: the e-mail opt-in and "Help us shape this" cards are one line plus their buttons. */
+.feedback-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.feedback-card h2,
+.feedback-card .choice,
+.feedback-card p {
+  margin: 0;
+}
+.feedback-card .choice {
+  flex: 1 1 20rem;
+}
+.feedback-card .actions {
+  flex: none;
+}
+.feedback-card > :not(h2):not(.choice):not(.actions) {
+  flex-basis: 100%;
+}
+.feedback-card > .error-slot:empty {
+  display: none;
+}
+/* The feedback card keeps the trial sentence (once, next to its buttons). */
+.feedback-card > .feedback-line {
+  flex: 1 1 24rem;
+  order: 1;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.feedback-card > h2 {
+  flex-basis: 100%;
+}
+.feedback-card > .actions {
+  order: 2;
+}
+/* Dense tables use 15px so the findings table fits beside the sidebar at 1280 px. */
+.findings-table {
+  font-size: 15px;
+}
+.findings-table th,
+.findings-table td {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+/* One row per advisory + package version + repo; "in N files" opens the list of files. */
+.findings-table .files-note summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.findings-table .files-note .files {
+  margin: 0.25rem 0 0;
+  padding-left: 1rem;
+  font-size: 13px;
+}
+
+/* Settings > Due dates, one short number field per priority. */
+.due-form fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0 1rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.due-form input[type='number'] {
+  width: 100%;
+  max-width: 9rem;
+}

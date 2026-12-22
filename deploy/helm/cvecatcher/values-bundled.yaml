@@ -1,0 +1,95 @@
+# Evaluation install with Temporal and Postgres bundled into the release.
+# NOT for production: use a managed Postgres and an existing Temporal cluster instead.
+#
+#   kubectl create ns cvecatcher
+#   kubectl -n cvecatcher create secret generic cvecatcher-bundled-db \
+#     --from-literal=postgres-password="$(openssl rand -hex 24)" --from-literal=password="$(openssl rand -hex 24)"
+#   kubectl -n cvecatcher create secret generic cvecatcher-postgres \
+#     --from-literal=url="postgres://postgres:<postgres-password>@cvecatcher-postgresql:5432/cvecatcher"
+#   kubectl -n cvecatcher create secret generic cvecatcher-kms --from-literal=master-key="$(openssl rand -base64 32)"
+#   helm dependency build deploy/helm/cvecatcher
+#   helm install cvecatcher deploy/helm/cvecatcher -n cvecatcher -f deploy/helm/cvecatcher/values-bundled.yaml
+#
+# The fullnameOverrides keep service names independent of the release name.
+
+temporal:
+  address: cvecatcher-temporal-frontend:7233
+  namespace: cvecatcher-default
+
+networkPolicy:
+  # Keep the bundled backends reachable only from this namespace.
+  temporalPeers:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: temporal
+  postgresPeers:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: postgresql
+
+bundledPostgresql:
+  enabled: true
+  fullnameOverride: cvecatcher-postgresql
+  # Bitnami moved most public images to bitnamilegacy/ (no updates) in 2025; for anything beyond
+  # a quick evaluation, mirror a maintained Postgres image and set image.registry/repository/tag.
+  auth:
+    existingSecret: cvecatcher-bundled-db
+    database: cvecatcher
+  primary:
+    initdb:
+      scripts:
+        temporal.sql: |
+          CREATE DATABASE temporal;
+          CREATE DATABASE temporal_visibility;
+    persistence:
+      size: 20Gi
+
+bundledTemporal:
+  enabled: true
+  fullnameOverride: cvecatcher-temporal
+  server:
+    config:
+      persistence:
+        defaultStore: default
+        visibilityStore: visibility
+        numHistoryShards: 512
+        datastores:
+          default:
+            sql:
+              pluginName: postgres12
+              driverName: postgres12
+              databaseName: temporal
+              connectAddr: "cvecatcher-postgresql:5432"
+              connectProtocol: tcp
+              user: postgres
+              existingSecret: cvecatcher-bundled-db
+              secretKey: postgres-password
+              createDatabase: false
+              manageSchema: true
+              maxConns: 20
+              maxIdleConns: 20
+              maxConnLifetime: "1h"
+          visibility:
+            sql:
+              pluginName: postgres12
+              driverName: postgres12
+              databaseName: temporal_visibility
+              connectAddr: "cvecatcher-postgresql:5432"
+              connectProtocol: tcp
+              user: postgres
+              existingSecret: cvecatcher-bundled-db
+              secretKey: postgres-password
+              createDatabase: false
+              manageSchema: true
+              maxConns: 20
+              maxIdleConns: 20
+              maxConnLifetime: "1h"
+      namespaces:
+        create: true
+        namespace:
+          - name: cvecatcher-default
+            # Architecture: Temporal histories are kept 30 days.
+            retention: 30d
+  # Temporal Web UI doubles as the audit trail; point its codec endpoint at the api (/codec).
+  web:
+    enabled: true

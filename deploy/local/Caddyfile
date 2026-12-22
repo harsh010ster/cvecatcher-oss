@@ -1,0 +1,61 @@
+# Local edge (deploy/local): the routing of deploy/prod/Caddyfile, one port per subdomain, plain http, 127.0.0.1 only.
+#   app.<domain>   -> http://localhost:3000   (web app; /email/* to the API, as in prod)
+#   api.<domain>   -> http://localhost:3001
+#   hooks.<domain> -> http://localhost:3004   (Git host webhooks; smee.io forwards here)
+{
+	auto_https off
+	admin 127.0.0.1:2019
+	servers {
+		timeouts {
+			read_header 10s
+			idle 2m
+		}
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	log {
+		output stdout
+		# As in prod: never log query strings or cookies (magic-link and report tokens travel in URLs).
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp \?.* ?redacted
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				resp_headers>Set-Cookie delete
+			}
+		}
+	}
+}
+
+:3000 {
+	import common
+	handle /email/* {
+		reverse_proxy api:8080
+	}
+	handle {
+		reverse_proxy web:8080
+	}
+}
+
+:3001 {
+	import common
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy api:8080
+}
+
+:3004 {
+	import common
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy webhook-bridge:8080
+}

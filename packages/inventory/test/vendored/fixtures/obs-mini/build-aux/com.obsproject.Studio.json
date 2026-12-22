@@ -1,0 +1,24 @@
+{
+    "id": "com.obsproject.Studio",
+    "runtime": "org.freedesktop.Platform",
+    "runtime-version": "26.08",
+    "sdk": "org.freedesktop.Sdk",
+    /* json-glib accepts comments in Flatpak manifests */
+    "modules": [
+        {
+            "name": "obs-deps-buildstream-base",
+            "buildsystem": "simple",
+            "sources": [
+                { "type": "file", "url": "https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-base-x86_64-2026-09-24.tar.xz", "sha256": "480a98e55b51566603b6ea0ee28dbeddaefc1e172d18fb72f16ab9d941794c79" }
+            ]
+        },
+        "modules/extra.json",
+        {
+            "name": "obs",
+            "sources": [ { "type": "dir", "path": "../" } ],
+            "modules": [
+                { "name": "libvpl", "sources": [ { "type": "git", "url": "https://github.com/intel/libvpl.git", "tag": "v2.15.0", "commit": "0000000000000000000000000000000000000000" } ] }
+            ]
+        }
+    ]
+}

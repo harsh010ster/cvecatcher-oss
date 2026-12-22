@@ -1,0 +1,16 @@
+Subject: Fixes now available in acme/web: 2 vulnerabilities
+
+Fixes now available in acme/web: 2 vulnerabilities
+
+Our latest check of acme/web found fixed versions for vulnerabilities that had none before.
+
+- GHSA-aaaa-bbbb-cccc: lodash 4.17.20, fixed in 4.17.21
+- CVE-2026-1234: express 4.18.1, fixed in 4.21.2
+
+Open the findings: https://app.cvecatcher.example/repos/repo-0000000000a1
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You get this because you are a member of the team that owns acme/web and asked for e-mail alerts. One click below turns off e-mails about new fixes.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd

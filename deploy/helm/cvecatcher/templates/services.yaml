@@ -1,0 +1,23 @@
+{{- $root := . -}}
+{{- range $key, $component := (include "cvecatcher.components" . | fromYaml) }}
+{{- $c := index $root.Values $key }}
+{{- if and $c.enabled (ne $key "worker") }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "cvecatcher.fullname" $root }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" $component) | nindent 4 }}
+spec:
+  type: {{ $c.service.type }}
+  selector:
+    {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" $component) | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ $c.service.port }}
+      targetPort: http
+      protocol: TCP
+{{- end }}
+{{- end }}

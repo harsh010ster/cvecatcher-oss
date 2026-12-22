@@ -1,0 +1,5 @@
+.env
+.env.tmp
+tenant-routing.json
+github-app.pem
+*.pem

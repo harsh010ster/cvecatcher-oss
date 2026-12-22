@@ -1,0 +1,19 @@
+{{- $root := . -}}
+{{- range $key, $component := (include "cvecatcher.components" . | fromYaml) }}
+{{- $c := index $root.Values $key }}
+{{- if and $c.enabled $c.pdb.enabled (gt (int $c.replicas) 1) }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "cvecatcher.fullname" $root }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" $component) | nindent 4 }}
+spec:
+  maxUnavailable: {{ $c.pdb.maxUnavailable }}
+  selector:
+    matchLabels:
+      {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" $component) | nindent 6 }}
+{{- end }}
+{{- end }}

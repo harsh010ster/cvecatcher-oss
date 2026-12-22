@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "vc-test-backup",
+      "credentials": [{ "accessKey": "vc-test-backup", "secretKey": "vc-test-backup-secret" }],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

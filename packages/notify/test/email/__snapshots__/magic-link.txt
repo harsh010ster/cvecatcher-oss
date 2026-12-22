@@ -1,0 +1,12 @@
+Subject: Your sign-in link for cvecatcher
+
+Sign in to cvecatcher
+
+Open this link to sign in. It works once and expires in 15 minutes.
+
+https://app.cvecatcher.example/auth/magic?token=abc123
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+Someone asked to sign in to cvecatcher with this address. If it was not you, ignore this email.
+Cvecatcher Ltd

@@ -1,0 +1,16 @@
+{
+  "name": "@acme/checkout-mailer",
+  "version": "1.4.2",
+  "private": true,
+  "description": "Renders checkout confirmation emails from lodash templates",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "lodash": "^4.17.20",
+    "uuid": "^9.0.1"
+  }
+}

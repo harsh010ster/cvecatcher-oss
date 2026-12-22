@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  No parent bump exists: org.apache.velocity:velocity 1.7 (2010) is the last release under these coordinates (the
+  project moved to velocity-engine-core) and pulls commons-collections 3.2.1 (CVE-2015-7501 / GHSA-fjq5-5j5f-mvxh).
+  Only the dependencyManagement override of commons-collections fixes it.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>templates</artifactId>
+  <version>1.0.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.velocity</groupId>
+      <artifactId>velocity</artifactId>
+      <version>1.7</version>
+    </dependency>
+  </dependencies>
+</project>

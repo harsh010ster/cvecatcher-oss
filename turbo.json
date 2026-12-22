@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["tsconfig.base.json", "vitest.shared.ts", "pnpm-workspace.yaml"],
+  "tasks": {
+    "typecheck": { "dependsOn": ["^typecheck"], "outputs": [] },
+    "transit": { "dependsOn": ["^transit"], "outputs": [] },
+    "test": {
+      "dependsOn": ["^transit"],
+      "outputs": [],
+      "env": ["VC_TEMPORAL_DOWNLOAD", "VC_GOLDEN_ALL", "FUZZ_*", "GOLDEN_*"],
+      "passThroughEnv": ["TEMPORAL_TEST_SERVER_DOWNLOAD_DIR", "NODE_PATH", "PLAYWRIGHT_BROWSERS_PATH"]
+    },
+    "lint": { "outputs": [] }
+  }
+}

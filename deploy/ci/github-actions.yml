@@ -1,0 +1,47 @@
+# cvecatcher CI upload: copy to .github/workflows/cvecatcher-upload.yml in each repository.
+# Sends ONLY dependency files (manifests, lockfiles, build files) of the default branch; never source code.
+# Nothing uploaded is executed on our side.
+#
+# Repository / organisation settings:
+#   secrets.CVECATCHER_TOKEN      API token allowed to upload (never echo it)
+#   vars.CVECATCHER_API           e.g. https://cvecatcher.example.com
+#   vars.CVECATCHER_TARGET        the target id of this repository in cvecatcher
+#   vars.CVECATCHER_CLI_IMAGE     the cvecatcher CLI image, pinned by digest
+name: cvecatcher upload
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    # Pushes to the default branch only.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Upload dependency files to cvecatcher
+        env:
+          CVECATCHER_TOKEN: ${{ secrets.CVECATCHER_TOKEN }}
+          CVECATCHER_API: ${{ vars.CVECATCHER_API }}
+          CVECATCHER_TARGET: ${{ vars.CVECATCHER_TARGET }}
+          CVECATCHER_CLI_IMAGE: ${{ vars.CVECATCHER_CLI_IMAGE }}
+        # The token is passed by name (-e CVECATCHER_TOKEN), never on the command line.
+        # Add --dry-run to see what would be sent.
+        run: |
+          docker run --rm -e CVECATCHER_TOKEN \
+            -v "$GITHUB_WORKSPACE:/work:ro" -w /work \
+            "$CVECATCHER_CLI_IMAGE" \
+            upload --target "$CVECATCHER_TARGET" --api "$CVECATCHER_API" --source-revision "$GITHUB_SHA" .
+
+      # Alternative: you already build an SBOM (CycloneDX 1.4-1.6 JSON or SPDX 2.3 JSON) in this workflow:
+      # - name: Upload SBOM to cvecatcher
+      #   env: { CVECATCHER_TOKEN: "${{ secrets.CVECATCHER_TOKEN }}", CVECATCHER_API: "${{ vars.CVECATCHER_API }}", CVECATCHER_TARGET: "${{ vars.CVECATCHER_TARGET }}" }
+      #   run: |
+      #     curl --fail-with-body -sS -X POST \
+      #       -H "Authorization: Bearer $CVECATCHER_TOKEN" -H "Content-Type: application/vnd.cyclonedx+json" \
+      #       --data-binary @bom.cdx.json \
+      #       "$CVECATCHER_API/v1/targets/$CVECATCHER_TARGET/uploads?sourceRevision=$GITHUB_SHA&basePath=$GITHUB_WORKSPACE"

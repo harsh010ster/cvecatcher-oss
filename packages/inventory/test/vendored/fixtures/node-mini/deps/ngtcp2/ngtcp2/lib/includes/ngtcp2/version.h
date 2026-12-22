@@ -1,0 +1,1 @@
+#define NGTCP2_VERSION "1.26.0"

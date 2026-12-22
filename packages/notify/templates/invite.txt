@@ -1,0 +1,7 @@
+Join {{workspaceName}} on {{product}}
+
+{{inviterName}} invited you to the {{workspaceName}} workspace as {{role}}.
+
+Accept the invitation: {{url}}
+
+The invitation expires on {{expires}}. If you did not expect it, ignore this email.

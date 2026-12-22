@@ -1,0 +1,7 @@
+# Migrations in a hook Job as the owner, one least-privilege login per app.
+postgres:
+  migrations: { mode: job, ownerSecret: vc-pg-owner, rolePasswordsSecret: vc-pg-roles }
+  logins:
+    worker: { existingSecret: vc-pg-worker }
+    api: { existingSecret: vc-pg-api }
+    webhookBridge: { existingSecret: vc-pg-bridge }

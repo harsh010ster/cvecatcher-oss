@@ -1,0 +1,25 @@
+Subject: [Exploited] CVE-2021-23337 in lodash 4.17.15 (acme/shop)
+
+Known exploited: CVE-2021-23337 in lodash 4.17.15
+
+acme/shop uses lodash 4.17.15 (npm), which is affected by CVE-2021-23337.
+
+Priority: High (80/100), exploited in the wild
+Fix:      Upgrade to 4.17.21
+Team:     Payments
+
+WHAT TO DO
+
+Fix now · fixes 1 vulnerability (1 exploited) · acme/shop
+Upgrade lodash 4.17.15 → 4.17.21 (patch, within your version range)
+  Where: services/payments/package.json, line 23 (lodash)
+  Run:   npm install lodash@4.17.21   (in services/payments)
+  Then commit package.json and package-lock.json. We re-check on your next push.
+  Why: CVE-2021-23337 (exploited, KEV)
+
+Open the finding: https://app.cvecatcher.example/findings/f-d
+
+--
+You are a member of the Payments team, which owns acme/shop.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd, 1 Example Street, 10115 Berlin, Germany

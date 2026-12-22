@@ -1,0 +1,27 @@
+Subject: Payments weekly digest: 1 open finding, 1 thing to do
+
+Payments: your week in vulnerabilities
+23 November 2026 to 29 November 2026
+
+1 open (0 critical, 0 high, 0 medium, 1 low). 0 new and 0 fixed this week.
+
+Quiet week: 0 new.
+
+DO THESE FIRST
+
+Plan · fixes 1 vulnerability · acme/payments
+Upgrade qs 6.5.2 → 6.5.3 (patch, within your version range)
+  Where: package.json (qs)
+  Run:   npm install qs@6.5.3   (in the repository root)
+  Then commit package.json and package-lock.json. We re-check on your next push.
+  Why: GHSA-xxxx-yyyy-zzzz
+
+COVERAGE
+Scanning 0 targets.
+
+Open your findings: https://app.cvecatcher.example/reports
+
+--
+You are a member of the Payments team in Acme.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd, 1 Example Street, 10115 Berlin, Germany

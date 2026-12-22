@@ -1,0 +1,63 @@
+{
+ "feed": {
+  "id": "siemens-security-advisories-csaf-feed-tlp-white",
+  "title": "Siemens Security Advisories CSAF feed (TLP:WHITE)",
+  "link": [
+   {
+    "rel": "self",
+    "href": "https://cert-portal.siemens.com/productcert/csaf/ssa-feed-tlp-white.json"
+   }
+  ],
+  "category": [
+   {
+    "scheme": "urn:ietf:params:rolie:category:information-type",
+    "term": "csaf"
+   }
+  ],
+  "updated": "2026-11-27T00:00:00Z",
+  "entry": [
+   {
+    "id": "SSA-443410",
+    "title": "Node2Shell Vulnerability in Industrial Edge Management Applications",
+    "link": [
+     {
+      "rel": "self",
+      "href": "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json"
+     },
+     {
+      "rel": "hash",
+      "href": "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json.sha512"
+     },
+     {
+      "rel": "signature",
+      "href": "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json.asc"
+     }
+    ],
+    "published": "2026-10-30T00:00:00Z",
+    "updated": "2026-11-27T00:00:00Z",
+    "summary": {
+     "content": "Siemens is currently assessing the impact of Node2Shell (CVE-2026-111497) on Industrial Edge. Please check your Industrial Edge Management (IEM) setup:   \r\n\r\n- No Management Applications installed: No action is required. Although the affected Brotli library is included in the IEM software stack, the affected functionality is not used or exposed. The same applies to IEDK.\r\n- Management Applications installed: Follow the specific mitigations until a fix is available.\r\n\r\nFor Siemens-managed services, Industrial Edge Hub and Industrial Edge Management Cloud, appropriate Firewall/WAF protection has already been implemented.\r\n\r\nSiemens has released new versions for several affected products and recommends to update to the latest versions. Siemens is preparing further fixes and recommends specific mitigations for products where fixes are not or not yet available."
+    },
+    "content": {
+     "type": "application/json",
+     "src": "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json"
+    },
+    "format": {
+     "schema": "https://docs.oasis-open.org/csaf/csaf/v2.0/csaf_json_schema.json",
+     "version": "2.0"
+    }
+   },
+   {
+    "id": "SSA-000000",
+    "title": "entry without https link",
+    "link": [
+     {
+      "rel": "self",
+      "href": "http://example.invalid/x.json"
+     }
+    ],
+    "updated": "2026-11-27T00:00:00Z"
+   }
+  ]
+ }
+}

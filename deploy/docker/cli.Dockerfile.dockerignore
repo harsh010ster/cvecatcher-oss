@@ -1,0 +1,16 @@
+# BuildKit picks this up for cli.Dockerfile (context = repo root). Only sources the bundle needs.
+**/node_modules
+**/.turbo
+**/coverage
+**/dist
+**/*.log
+**/.env
+**/.env.*
+**/.cvecatcher
+**/test
+**/tests
+.git
+.github
+deploy
+docs
+tools

@@ -1,0 +1,16 @@
+%{
+  "bamboo_postmark": {:git, "https://github.com/example/bamboo_postmark.git", "c6a773d1b7a4e5c9ec802ace64b5bb526504c25a", [branch: "main"]},
+  "chatterbox": {:hex, :ts_chatterbox, "0.16.0", "9d062f566235b6deb5ff94c4a4eb332b7cff28d9ccf281b91de10fe74e1f59fe", [:rebar3], [{:hpack, "~> 0.3.0", [hex: :hpack_erl, repo: "hexpm", optional: false]}], "hexpm", "34c145c702f3a8d22f49a189eb34579ef3db68f9a98a82d19b5cf6e390aad54f"},
+  "cloak": {:hex, :cloak, "1.1.4", "aba387b22ea4d80d92d38ab1890cc528b06e0e7ef2a4581d71c3fdad59e997e7", [:mix], [{:jason, "~> 1.0", [hex: :jason, repo: "hexpm", optional: true]}], "hexpm", "92b20527b9aba3d939fab0dd32ce592ff86361547cfdc87d74edce6f980eb3d7"},
+  "cowlib": {:hex, :cowlib, "2.21.0", "cb46a9e3a4b6a7d5a2b3f2c0b7e3a1d8c9f0e1d2c3b4a5968778695a4b3c2d1e", [:make, :rebar3], [], "hexpm", "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0"},
+  "credo": {:hex, :credo, "1.7.19", "6a2d0b1a3c5e7f9d8b6a4c2e0f1d3b5a7c9e8f6d4b2a0c1e3f5d7b9a8c6e4f2d", [:mix], [{:jason, "~> 1.0", [hex: :jason, repo: "hexpm", optional: false]}], "hexpm", "1d3f5b7a9c8e6d4f2b0a1c3e5d7f9b8a6c4e2d0f1b3a5c7e9d8f6b4a2c0e1d3f"},
+  "ex_aws": {:hex, :ex_aws, "2.5.1", "7418917974ea42e9e84b25e88b9f3d21a861d5f953ad453e212f48e593d8d39f", [:mix], [{:hackney, "~> 1.16", [hex: :hackney, repo: "hexpm", optional: true]}, {:jason, "~> 1.0", [hex: :jason, repo: "hexpm", optional: true]}, {:mime, "~> 1.2 or ~> 2.0", [hex: :mime, repo: "hexpm", optional: false]}], "hexpm", "1b95431f70c446fa1871f0eb9b183043c5a625f75f9948a42d25f43ae2eff12b"},
+  "hpack": {:hex, :hpack_erl, "0.3.0", "2461899cc4ab6a0ef8e970c1661c5fc6a52d3c25580bc6dd204f84ce94669926", [:rebar3], [], "hexpm", "d6137d7079169d8c485c6962dfe261af5b9ef60fbc557344511c1e65e3d95fb0"},
+  "internal_auth": {:hex, :internal_auth, "0.4.2", "aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44", [:mix], [], "hexpm:acme", "bb22cc33dd44ee55ff66aa11bb22cc33dd44ee55ff66aa11bb22cc33dd44ee55"},
+  "jason": {:hex, :jason, "1.4.4", "b9226785a9aa77b6857ca22832cffa5d5011a667207eb2a0ad56adb5db443b8a", [:mix], [{:decimal, "~> 1.0 or ~> 2.0", [hex: :decimal, repo: "hexpm", optional: true]}], "hexpm", "c5eb0cab91f094599f94d55bc63409236a8ec69a21a67814529e8d5f6cc90b3b"},
+  "mime": {:hex, :mime, "2.0.7", "b8d739037be7cd402aee1ba0306edfdef982687ee7e9859bee6198c1e7e2f128", [:mix], [], "hexpm", "6171188e399ee16023ffc5b76ce445eb6d9672e2e241d2df6050f3c771e80ccd"},
+  "old_style": {:hex, :old_style, "1.0.0", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", [:mix], []},
+  "phoenix": {:hex, :phoenix, "1.8.9", "bb3ae8eb7a1f2ec3ee4b4c3a95ef4e6bb4b1e4ac4f4e1e9cbd7a3e3b7a2b1c0d", [:mix], [{:jason, "~> 1.0", [hex: :jason, repo: "hexpm", optional: true]}, {:plug, "~> 1.14", [hex: :plug, repo: "hexpm", optional: false]}], "hexpm", "aa2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"},
+  "plug": {:hex, :plug, "1.20.3", "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90", [:mix], [{:mime, "~> 1.0 or ~> 2.0", [hex: :mime, repo: "hexpm", optional: false]}], "hexpm", "0918273645abcdef0918273645abcdef0918273645abcdef0918273645abcdef"},
+  "shared_lib": {:path, "../shared_lib", []},
+}

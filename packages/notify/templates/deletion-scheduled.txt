@@ -1,0 +1,7 @@
+Deletion scheduled
+
+We will delete {{what}} on {{when}}. Until then you can undo it in Settings.
+
+After that date the deletion cannot be undone, and you get a receipt by e-mail.
+
+Undo the deletion: {{undoUrl}}

@@ -1,0 +1,64 @@
+# Reverse proxy with automatic TLS (Let's Encrypt, ZeroSSL fallback). Certificates live in the caddy-data volume.
+# DNS: A/AAAA records for app., api. and hooks.<VC_DOMAIN> point at this server before the first start.
+{
+	email {$ACME_EMAIL}
+	# Uncomment to test against the Let's Encrypt staging CA (no rate limits, untrusted certificates):
+	# acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+	servers {
+		# One client address per request, taken from the socket: Caddy replaces any X-Forwarded-For sent by the client,
+		# which is why api and web run with VC_TRUST_PROXY=true.
+		timeouts {
+			read_header 10s
+			idle 2m
+		}
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	log {
+		output stdout
+		# Never log query strings or cookies (magic-link and report tokens travel in URLs).
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp \?.* ?redacted
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				resp_headers>Set-Cookie delete
+			}
+		}
+	}
+}
+
+app.{$VC_DOMAIN} {
+	import common
+	# The status page (deploy/prod/status), fed by every service's health check.
+	handle /status* {
+		reverse_proxy status:8080
+	}
+	handle {
+		reverse_proxy web:8080
+	}
+}
+
+api.{$VC_DOMAIN} {
+	import common
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy api:8080
+}
+
+hooks.{$VC_DOMAIN} {
+	import common
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy webhook-bridge:8080
+}

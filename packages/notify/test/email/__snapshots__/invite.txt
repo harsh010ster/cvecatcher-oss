@@ -1,0 +1,14 @@
+Subject: Dana Ruiz invited you to Acme on cvecatcher
+
+Join Acme on cvecatcher
+
+Dana Ruiz invited you to the Acme workspace as member.
+
+Accept the invitation: https://app.cvecatcher.example/invites/inv_1?token=xyz
+
+The invitation expires on 6 December 2026. If you did not expect it, ignore this email.
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+Dana Ruiz invited this address to a cvecatcher workspace.
+Cvecatcher Ltd

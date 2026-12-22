@@ -1,0 +1,25 @@
+Subject: [Medium] GHSA-jjjj-kkkk-llll in tar 6.1.0 (acme/payments)
+
+GHSA-jjjj-kkkk-llll in tar 6.1.0
+
+acme/payments uses tar 6.1.0 (npm), which is affected by GHSA-jjjj-kkkk-llll.
+
+Priority: Medium (40/100)
+Fix:      No fixed version yet
+Team:     Payments
+
+WHAT TO DO
+
+No fix yet · 1 vulnerability, no fix released yet · acme/payments
+No fix released for tar 6.1.0
+  No fixed version is published yet.
+  Where: package.json, line 12
+  Nothing to install yet. Snooze it or accept the risk until a fix ships.
+  Why: GHSA-jjjj-kkkk-llll
+
+Open the finding: https://app.cvecatcher.example/findings/f-n
+
+--
+You are a member of the Payments team, which owns acme/payments.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd, 1 Example Street, 10115 Berlin, Germany

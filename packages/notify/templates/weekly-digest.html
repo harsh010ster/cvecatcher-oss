@@ -1,0 +1,34 @@
+<h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-0.03em;color:#0a1210;">{{teamName}}: your week in vulnerabilities</h1>
+<p style="margin:0 0 12px;font-size:14px;color:#3d4a44;">{{week}}</p>
+<p style="margin:0 0 12px;"><strong>{{counts.open}}</strong> open ({{byTier}}). {{counts.newThisWeek}} new and {{counts.fixedThisWeek}} fixed this week{{#counts.exploited}}, <strong>{{counts.exploited}} known exploited</strong>{{/counts.exploited}}{{#counts.suppressed}}; {{counts.suppressed}} snoozed or accepted{{/counts.suppressed}}.</p>
+{{#quietWeek}}<p style="margin:0 0 12px;"><strong>Quiet week:</strong> 0 new.{{#quiet}} Nothing needs you this week.{{/quiet}}</p>
+{{/quietWeek}}{{^quietWeek}}{{#quiet}}<p style="margin:0 0 12px;">Nothing needs you this week.</p>
+{{/quiet}}{{/quietWeek}}{{#hasCards}}<h2 style="margin:24px 0 8px;font-size:16px;">Do these first</h2>
+{{#cards}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;border:1px solid #c9d1cb;border-radius:8px;border-collapse:separate;"><tr><td style="padding:12px 14px;font-size:15px;line-height:1.45;color:#0a1210;">
+<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#3d4a44;">{{label}} · {{headline}} · {{repo}}{{#exploitedCard}} <span style="display:inline-block;padding:1px 6px;border-radius:4px;background-color:#0a1210;color:#e3c36f;font-size:12px;">Exploited</span>{{/exploitedCard}}</p>
+<p style="margin:0 0 6px;font-size:16px;font-weight:700;">{{title}}{{^noFix}} <span style="font-weight:400;color:#3d4a44;">({{detail}})</span>{{/noFix}}</p>
+{{#noFix}}<p style="margin:0 0 6px;font-size:14px;">{{detail}}</p>
+{{/noFix}}
+{{#whereText}}<p style="margin:0 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">{{whereText}}</p>
+{{/whereText}}{{#via}}<p style="margin:0 0 6px;font-size:14px;">{{via}}</p>
+{{/via}}{{#commands}}<p style="margin:0 0 6px;font-size:14px;">Run: <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background-color:#f1f3ef;padding:1px 4px;">{{cmd}}</code> <span style="color:#3d4a44;">({{runIn}})</span></p>
+{{/commands}}{{#snippetText}}<p style="margin:0 0 4px;font-size:14px;">Add to <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">{{snippetFile}}</code>:</p>
+<pre style="margin:0 0 6px;padding:8px;background-color:#f1f3ef;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;">{{snippetText}}</pre>
+{{/snippetText}}{{#workaround}}<p style="margin:0 0 6px;font-size:14px;"><strong>Workaround:</strong> {{workaround}}</p>
+{{/workaround}}<p style="margin:0 0 6px;font-size:14px;">{{then}}</p>
+<p style="margin:0;font-size:13px;color:#3d4a44;">Why: {{why}}</p>
+</td></tr></table>
+{{/cards}}{{#moreCards}}<p style="margin:0 0 12px;font-size:14px;color:#3d4a44;">And {{moreCards}} in the app.</p>
+{{/moreCards}}{{/hasCards}}{{#hasListOnly}}<h2 style="margin:24px 0 8px;font-size:16px;">Do these first</h2>
+<ol style="margin:0 0 12px;padding-left:20px;">
+{{#actions}}<li style="margin:0 0 6px;">{{#exploited}}<strong>Exploited:</strong> {{/exploited}}{{text}} <span style="color:#3d4a44;">({{tierLabel}})</span></li>
+{{/actions}}</ol>
+{{#more}}<p style="margin:0 0 12px;font-size:14px;color:#3d4a44;">And {{more}} in the app.</p>
+{{/more}}{{/hasListOnly}}{{#hasFixes}}<h2 style="margin:24px 0 8px;font-size:16px;">Fixes released this week</h2>
+<ul style="margin:0 0 12px;padding-left:20px;">
+{{#fixes}}<li style="margin:0 0 6px;">{{text}}</li>
+{{/fixes}}</ul>
+{{/hasFixes}}<h2 style="margin:24px 0 8px;font-size:16px;">Coverage</h2>
+<p style="margin:0 0 12px;">Scanning {{targetsNow}}.</p>
+{{#coverageLines}}<p style="margin:0 0 12px;">{{text}}</p>
+{{/coverageLines}}<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;"><tr><td bgcolor="#e3c36f" style="border-radius:10px;background-color:#e3c36f;"><a href="{{url}}" style="display:inline-block;padding:13px 24px;font-family:Sora,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:#0a1210;text-decoration:none;border-radius:10px;">Open your findings</a></td></tr></table>

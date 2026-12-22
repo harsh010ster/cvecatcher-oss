@@ -1,0 +1,65 @@
+GIT
+  remote: https://github.com/example/webpush.git
+  revision: 9631ac63045cfabddacc69fc06e919b4c13eb913
+  ref: 9631ac63045cfabddacc69fc06e919b4c13eb913
+  specs:
+    webpush (1.1.0)
+      hkdf (~> 0.2)
+      jwt (~> 2.0)
+
+PATH
+  remote: vendor/gems/local_tool
+  specs:
+    local_tool (0.1.0)
+      rack (>= 2)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    actionpack (6.1.4.1)
+      rack (~> 2.0, >= 2.0.9)
+      rack-test (>= 0.6.3)
+    hkdf (0.3.0)
+    jwt (2.3.0)
+    mini_portile2 (2.8.0)
+    nokogiri (1.13.4)
+      mini_portile2 (~> 2.8.0)
+      racc (~> 1.4)
+    nokogiri (1.13.4-arm64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.13.4-x86_64-linux-gnu)
+      racc (~> 1.4)
+    pg (1.3.5)
+    racc (1.6.0)
+    racc (1.6.0-java)
+    rack (2.2.3)
+    rack-test (1.1.0)
+      rack (>= 1.0, < 3)
+    rspec-core (3.11.0.pre.1)
+    sidekiq (6.4.1)
+      rack (~> 2.0)
+
+PLATFORMS
+  arm64-darwin
+  ruby
+  x86_64-linux-gnu
+
+DEPENDENCIES
+  actionpack (~> 6.1.4)
+  local_tool!
+  nokogiri (~> 1.13, >= 1.13.4)
+  pg (~> 1.3)
+  rspec-core
+  sidekiq (~> 6.4)
+  tzinfo-data
+  webpush!
+
+CHECKSUMS
+  actionpack (6.1.4.1) sha256=0000000000000000000000000000000000000000000000000000000000000001
+  nokogiri (1.13.4-x86_64-linux-gnu) sha256=0000000000000000000000000000000000000000000000000000000000000002
+
+RUBY VERSION
+  ruby 3.3.6p108
+
+BUNDLED WITH
+  4.1.1

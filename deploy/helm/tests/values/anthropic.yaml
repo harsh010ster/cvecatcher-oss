@@ -1,0 +1,4 @@
+ai:
+  provider: anthropic-api
+  existingSecret: cvecatcher-ai
+  tokenBudget: 1000000

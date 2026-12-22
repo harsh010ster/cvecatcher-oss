@@ -1,0 +1,17 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/cli/test/golden/**",
+        "$TURBO_ROOT$/packages/matching/src/**",
+        "$TURBO_ROOT$/packages/matching/test/schemes/**",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ]
+    }
+  }
+}

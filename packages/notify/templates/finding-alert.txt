@@ -1,0 +1,13 @@
+{{#exploited}}Known exploited: {{/exploited}}{{advisoryId}} in {{packageName}} {{packageVersion}}
+
+{{targetRef}} uses {{packageName}} {{packageVersion}}{{ecosystemSuffix}}, which is affected by {{advisoryId}}.
+
+Priority: {{tierLabel}} ({{score}}/100){{#exploited}}, exploited in the wild{{/exploited}}
+Fix:      {{#fixVersion}}Upgrade to {{fixVersion}}{{/fixVersion}}{{^fixVersion}}No fixed version yet{{/fixVersion}}
+Team:     {{teamName}}
+
+{{#hasCard}}WHAT TO DO
+{{#cards}}
+{{#lines}}{{text}}
+{{/lines}}{{/cards}}
+{{/hasCard}}Open the finding: {{url}}

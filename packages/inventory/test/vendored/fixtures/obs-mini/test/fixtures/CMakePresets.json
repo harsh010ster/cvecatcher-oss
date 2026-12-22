@@ -1,0 +1,27 @@
+{
+  "version": 8,
+  "configurePresets": [
+    {
+      "name": "dependencies",
+      "hidden": true,
+      "vendor": {
+        "obsproject.com/obs-studio": {
+          "dependencies": {
+            "prebuilt": {
+              "version": "2026-10-23",
+              "baseUrl": "https://github.com/obsproject/obs-deps/releases/download",
+              "label": "Pre-Built obs-deps",
+              "hashes": { "windows-x64": "7508972a867a0ef68c26cd8bdba61fd999edd0a92fa9eb9585774de9bf51bfbe" }
+            },
+            "cef": {
+              "version": "7871",
+              "baseUrl": "https://cdn-fastly.obsproject.com/downloads",
+              "label": "Chromium Embedded Framework"
+            }
+          }
+        }
+      }
+    },
+    { "name": "macos", "inherits": ["dependencies"], "vendor": { "obsproject.com/obs-studio": { "dependencies": { "cef": { "version": "7871", "baseUrl": "https://cdn-fastly.obsproject.com/downloads", "label": "Chromium Embedded Framework" } } } } }
+  ]
+}

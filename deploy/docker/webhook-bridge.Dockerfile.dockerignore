@@ -1,0 +1,13 @@
+# BuildKit picks this up for webhook-bridge.Dockerfile (context = repo root).
+**/node_modules
+**/.turbo
+**/coverage
+**/dist
+**/*.log
+**/.env
+**/.env.*
+.git
+.github
+deploy
+docs
+tools

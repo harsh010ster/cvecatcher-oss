@@ -1,0 +1,6 @@
+[
+  { "tag_name": "2.9.1", "name": "2.9.1", "draft": false, "body": "Fixed a security issue in the lexer." },
+  { "tag_name": "2.9.0", "name": "2.9.0", "draft": false, "body": "Dropped PHP 7.1." },
+  { "tag_name": "2.8.0", "name": "2.8.0", "draft": false, "body": "Added PHP 8.3 support." },
+  { "tag_name": "2.7.0", "name": "2.7.0", "draft": false, "body": "Older release." }
+]

@@ -1,0 +1,59 @@
+// WP-131: Gradle init script for the resolver sandbox. Adds one task, cvcDependencies, to every project; it only
+// resolves the compile/runtime classpaths and writes their graph as JSON (one file per project) to $CVC_GRADLE_OUT.
+// It builds, tests and publishes nothing. Run with --no-configuration-cache (it reads `project` at execution time).
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedComponentResult
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+def outDir = new File(System.getenv('CVC_GRADLE_OUT') ?: '/work/tmp/gradle-out')
+
+allprojects { p ->
+  p.tasks.register('cvcDependencies') {
+    doLast {
+      def proj = p
+      def confs = [:]
+      proj.configurations.findAll { c ->
+        c.canBeResolved && (c.name ==~ /(?i)(.*CompileClasspath|.*RuntimeClasspath|compileClasspath|runtimeClasspath)/)
+      }.sort { it.name }.each { c ->
+        def nodes = new TreeSet<String>()
+        def edges = new TreeSet<String>()
+        def direct = new TreeSet<String>()
+        int unresolved = 0
+        try {
+          def root = c.incoming.resolutionResult.root
+          def seen = new HashSet<Object>()
+          // parentGav: null for the root project and for project dependencies (whose deps count as direct)
+          def walk
+          walk = { ResolvedComponentResult comp, String parentGav ->
+            if (!seen.add([comp.id.displayName, parentGav])) return
+            comp.dependencies.each { d ->
+              if (d instanceof UnresolvedDependencyResult) { unresolved++; return }
+              if (!(d instanceof ResolvedDependencyResult)) return
+              def sel = ((ResolvedDependencyResult) d).selected
+              def id = sel.id
+              if (id instanceof ModuleComponentIdentifier) {
+                def gav = "${id.group}:${id.module}:${id.version}".toString()
+                nodes.add(gav)
+                if (parentGav == null) direct.add(gav) else edges.add(parentGav + '|' + gav)
+                walk(sel, gav)
+              } else if (id instanceof ProjectComponentIdentifier) {
+                walk(sel, parentGav)
+              }
+            }
+          }
+          walk(root, null)
+          confs[c.name] = [nodes: nodes as List, direct: direct as List, edges: edges.collect { it.split('\\|') as List }, unresolved: unresolved]
+        } catch (Throwable t) {
+          confs[c.name] = [failed: true]
+        }
+      }
+      def rel = proj.rootDir.toPath().relativize(proj.buildFile.toPath()).toString().replace('\\', '/')
+      def name = (proj.path == ':' ? 'root' : proj.path.substring(1).replace(':', '__')).replaceAll('[^A-Za-z0-9_.-]', '_')
+      outDir.mkdirs()
+      new File(outDir, "${name}.json").text = JsonOutput.toJson([path: proj.path, buildFile: proj.buildFile.exists() ? rel : '', configurations: confs])
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Name: zlib
+Short Name: zlib
+URL: https://github.com/madler/zlib
+Version: 1.4
+Revision: 99623ef7097352da7993ba614161fd6a311e046e
+CPEPrefix: cpe:/a:zlib:zlib:1.4
+Security Critical: yes
+
+Description:
+Version: 9.9 must be ignored

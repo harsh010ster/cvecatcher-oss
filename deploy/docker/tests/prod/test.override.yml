@@ -1,0 +1,25 @@
+# Test-only overlay for deploy/prod/docker-compose.yml (deploy/docker/tests/prod-stack.sh): SeaweedFS as the
+# S3-compatible backup target (test credentials only), Caddy with its local CA instead of Let's Encrypt, no host ports.
+services:
+  s3:
+    image: chrislusf/seaweedfs:3.80
+    command: ["server", "-dir=/data", "-s3", "-s3.port=9000", "-s3.config=/etc/s3.json", "-volume.max=5"]
+    volumes:
+      - s3-data:/data
+      - ./s3.json:/etc/s3.json:ro
+    networks: [egress]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9000/status || wget -S -q -O /dev/null http://127.0.0.1:9000/ 2>&1 | grep -q 'HTTP/'"]
+      interval: 3s
+      retries: 40
+  backup:
+    depends_on:
+      s3: { condition: service_healthy }
+  caddy:
+    ports: !reset []
+    volumes:
+      - ${CADDYFILE_TEST:?}:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  s3-data: {}

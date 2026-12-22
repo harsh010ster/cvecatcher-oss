@@ -1,0 +1,8 @@
+{{headline}}
+
+{{intro}}
+
+{{#rows}}- {{advisoryId}}: {{packageName}} {{currentVersion}}, fixed in {{fixVersion}}
+{{/rows}}{{#more}}{{more}}
+{{/more}}
+Open the findings: {{url}}

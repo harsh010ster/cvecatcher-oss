@@ -1,0 +1,607 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "cvecatcher chart values",
+  "type": "object",
+  "required": [
+    "image",
+    "tenant",
+    "region",
+    "entitlements",
+    "temporal",
+    "postgres",
+    "kms",
+    "ai",
+    "airgap",
+    "worker",
+    "api",
+    "webhookBridge",
+    "web"
+  ],
+  "definitions": {
+    "product": {
+      "type": "string",
+      "enum": [
+        "detect",
+        "watch",
+        "fix",
+        "comply",
+        "vendor"
+      ]
+    },
+    "quantity": {
+      "type": [
+        "string",
+        "integer",
+        "number"
+      ]
+    },
+    "resources": {
+      "type": "object",
+      "required": [
+        "requests",
+        "limits"
+      ],
+      "properties": {
+        "requests": {
+          "type": "object",
+          "required": [
+            "cpu",
+            "memory"
+          ],
+          "additionalProperties": {
+            "$ref": "#/definitions/quantity"
+          }
+        },
+        "limits": {
+          "type": "object",
+          "required": [
+            "cpu",
+            "memory"
+          ],
+          "additionalProperties": {
+            "$ref": "#/definitions/quantity"
+          }
+        }
+      }
+    },
+    "pdb": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxUnavailable": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      }
+    },
+    "httpComponent": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "replicas",
+        "port",
+        "resources",
+        "tmpDir",
+        "probes",
+        "service"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 65535
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        },
+        "tmpDir": {
+          "type": "object",
+          "required": [
+            "sizeLimit"
+          ]
+        },
+        "probes": {
+          "type": "object",
+          "required": [
+            "liveness",
+            "readiness"
+          ],
+          "properties": {
+            "liveness": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "readiness": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          }
+        },
+        "service": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "ClusterIP",
+                "NodePort",
+                "LoadBalancer"
+              ]
+            },
+            "port": {
+              "type": "integer"
+            }
+          }
+        },
+        "env": {
+          "type": "array"
+        },
+        "pdb": {
+          "$ref": "#/definitions/pdb"
+        }
+      }
+    }
+  },
+  "properties": {
+    "image": {
+      "type": "object",
+      "required": [
+        "registry",
+        "prefix",
+        "pullPolicy"
+      ],
+      "properties": {
+        "registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "digests": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(worker|api|webhookBridge|web)$": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "pullPolicy": {
+          "type": "string",
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ]
+        }
+      }
+    },
+    "tenant": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "eu",
+        "us"
+      ]
+    },
+    "awsRegion": {
+      "type": "string"
+    },
+    "entitlements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "product"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "product": {
+            "$ref": "#/definitions/product"
+          },
+          "trial": {
+            "type": "boolean"
+          },
+          "expiresAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+          }
+        }
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "required": [
+        "address",
+        "namespace",
+        "taskQueue",
+        "tls",
+        "port"
+      ],
+      "properties": {
+        "address": {
+          "type": "string",
+          "pattern": "^[^\\s:]+:\\d+$"
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taskQueue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tls": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "secretName": {
+              "type": "string"
+            },
+            "serverName": {
+              "type": "string"
+            }
+          }
+        },
+        "codecEndpoint": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer"
+        }
+      }
+    },
+    "postgres": {
+      "type": "object",
+      "required": [
+        "existingSecret",
+        "secretKey"
+      ],
+      "properties": {
+        "existingSecret": {
+          "type": "string"
+        },
+        "secretKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer"
+        },
+        "migrations": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "start",
+                "job"
+              ]
+            },
+            "ownerSecret": {
+              "type": "string"
+            },
+            "ownerSecretKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rolePasswordsSecret": {
+              "type": "string"
+            },
+            "resources": {
+              "type": "object"
+            },
+            "backoffLimit": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "activeDeadlineSeconds": {
+              "type": "integer",
+              "minimum": 60
+            }
+          }
+        },
+        "logins": {
+          "type": "object",
+          "properties": {
+            "worker": {
+              "type": "object",
+              "properties": {
+                "existingSecret": {
+                  "type": "string"
+                },
+                "secretKey": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "api": {
+              "type": "object",
+              "properties": {
+                "existingSecret": {
+                  "type": "string"
+                },
+                "secretKey": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "webhookBridge": {
+              "type": "object",
+              "properties": {
+                "existingSecret": {
+                  "type": "string"
+                },
+                "secretKey": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kms": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "local",
+            "aws"
+          ]
+        },
+        "local": {
+          "type": "object",
+          "properties": {
+            "existingSecret": {
+              "type": "string"
+            },
+            "secretKey": {
+              "type": "string"
+            }
+          }
+        },
+        "aws": {
+          "type": "object",
+          "properties": {
+            "keyArn": {
+              "type": "string",
+              "pattern": "^$|^arn:aws[a-z-]*:kms:[a-z0-9-]+:\\d{12}:(key|alias)/.+$"
+            },
+            "region": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "anthropic-api",
+            "bedrock-eu",
+            "vertex-eu",
+            "disabled"
+          ]
+        },
+        "existingSecret": {
+          "type": "string"
+        },
+        "secretKey": {
+          "type": "string"
+        },
+        "bedrock": {
+          "type": "object"
+        },
+        "vertex": {
+          "type": "object"
+        },
+        "tokenBudget": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "airgap": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "feeds": {
+          "type": "object",
+          "properties": {
+            "existingClaim": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mountPath": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          }
+        }
+      }
+    },
+    "logLevel": {
+      "type": "string",
+      "enum": [
+        "debug",
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "podSecurityContext": {
+      "type": "object",
+      "properties": {
+        "runAsNonRoot": {
+          "const": true
+        }
+      }
+    },
+    "containerSecurityContext": {
+      "type": "object",
+      "properties": {
+        "allowPrivilegeEscalation": {
+          "const": false
+        },
+        "privileged": {
+          "const": false
+        },
+        "runAsNonRoot": {
+          "const": true
+        }
+      }
+    },
+    "worker": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "replicas",
+        "resources",
+        "workDir",
+        "tmpDir"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resources": {
+          "$ref": "#/definitions/resources"
+        },
+        "workDir": {
+          "type": "object",
+          "required": [
+            "sizeLimit"
+          ]
+        },
+        "tmpDir": {
+          "type": "object",
+          "required": [
+            "sizeLimit"
+          ]
+        },
+        "maxConcurrentActivities": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "terminationGracePeriodSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pdb": {
+          "$ref": "#/definitions/pdb"
+        }
+      }
+    },
+    "api": {
+      "$ref": "#/definitions/httpComponent"
+    },
+    "webhookBridge": {
+      "$ref": "#/definitions/httpComponent"
+    },
+    "web": {
+      "$ref": "#/definitions/httpComponent"
+    },
+    "networkPolicy": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "temporalPeers": {
+          "type": "array"
+        },
+        "postgresPeers": {
+          "type": "array"
+        },
+        "extraEgress": {
+          "type": "array"
+        },
+        "internetEgress": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "ports": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "bundledTemporal": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "bundledPostgresql": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

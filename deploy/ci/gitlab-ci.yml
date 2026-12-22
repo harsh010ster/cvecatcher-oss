@@ -1,0 +1,33 @@
+# cvecatcher CI upload: add to .gitlab-ci.yml (or `include:` this file).
+# Sends ONLY dependency files (manifests, lockfiles, build files) of the default branch; never source code.
+#
+# CI/CD variables (Settings > CI/CD > Variables):
+#   CVECATCHER_TOKEN      masked + protected
+#   CVECATCHER_API        e.g. https://cvecatcher.example.com
+#   CVECATCHER_TARGET     the target id of this project in cvecatcher
+#   CVECATCHER_CLI_IMAGE  the cvecatcher CLI image, pinned by digest
+cvecatcher-upload:
+  stage: test
+  image:
+    name: $CVECATCHER_CLI_IMAGE
+    entrypoint: [""]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+  variables:
+    GIT_DEPTH: "1"
+  # Add --dry-run to see what would be sent. The token is read from the environment, never passed as an argument.
+  script:
+    - cvecatcher upload --target "$CVECATCHER_TARGET" --api "$CVECATCHER_API" --source-revision "$CI_COMMIT_SHA" "$CI_PROJECT_DIR"
+
+# Alternative: upload an SBOM you already build (CycloneDX 1.4-1.6 JSON or SPDX 2.3 JSON):
+# cvecatcher-upload-sbom:
+#   stage: test
+#   image: curlimages/curl:8.11.1
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+#   script:
+#     - >
+#       curl --fail-with-body -sS -X POST
+#       -H "Authorization: Bearer $CVECATCHER_TOKEN" -H "Content-Type: application/spdx+json"
+#       --data-binary @sbom.spdx.json
+#       "$CVECATCHER_API/v1/targets/$CVECATCHER_TARGET/uploads?sourceRevision=$CI_COMMIT_SHA&basePath=$CI_PROJECT_DIR"

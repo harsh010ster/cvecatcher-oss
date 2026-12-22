@@ -1,0 +1,17 @@
+Subject: [Exploited] CVE-2026-1234 in log4j-core 2.14.1 (acme/billing)
+
+Known exploited: CVE-2026-1234 in log4j-core 2.14.1
+
+acme/billing uses log4j-core 2.14.1 (maven), which is affected by CVE-2026-1234.
+
+Priority: Critical (97/100), exploited in the wild
+Fix:      Upgrade to 2.17.1
+Team:     Payments
+
+Open the finding: https://app.cvecatcher.example/findings/f-3
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You are a member of the Payments team, which owns acme/billing.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd

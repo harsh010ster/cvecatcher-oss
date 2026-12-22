@@ -1,0 +1,35 @@
+{
+  "name": "@cvecatcher/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@temporalio/client": "^1.11.0",
+    "@temporalio/common": "^1.11.0",
+    "@temporalio/workflow": "^1.11.0",
+    "@cvecatcher/accounts": "workspace:*",
+    "@cvecatcher/advisory-plane": "workspace:*",
+    "@cvecatcher/limits": "workspace:*",
+    "@cvecatcher/comply": "workspace:*",
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/detect": "workspace:*",
+    "@cvecatcher/ecosystems": "workspace:*",
+    "@cvecatcher/inventory": "workspace:*",
+    "@cvecatcher/matching": "workspace:*",
+    "@cvecatcher/notify": "workspace:*",
+    "@cvecatcher/ownership": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*",
+    "@cvecatcher/telemetry": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

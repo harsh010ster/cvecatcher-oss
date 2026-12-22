@@ -1,0 +1,4096 @@
+{
+ "generatedAt": "2026-12-02T09:16:00Z",
+ "note": "OSV: 3 newest non-MAL records per ecosystem from osv-vulnerabilities.storage.googleapis.com; NVD: virtualMatchString zlib; GHSA: the GHSA feed fixture (the global advisories API is not reachable from the WP-130 session).",
+ "osv": [
+  {
+   "ecosystem": "PyPI",
+   "records": [
+    {
+     "schema_version": "1.9.2",
+     "id": "PYSEC-2026-2946",
+     "published": "2026-07-13T14:36:52.273166Z",
+     "modified": "2026-12-02T07:15:48.199494748Z",
+     "aliases": [
+      "CVE-2026-56074",
+      "GHSA-ffp3-3562-8cv3"
+     ],
+     "summary": "PraisonAI: Coarse-Grained Tool Approval Cache Bypasses Per-Invocation Consent for Shell Commands",
+     "details": "## Summary\n\nThe approval system in PraisonAI Agents caches tool approval decisions by tool name only, not by invocation arguments. Once a user approves `execute_command` for any command (e.g., `ls -la`), all subsequent `execute_command` calls in that execution context bypass the approval prompt entirely. Combined with `os.environ.copy()` passing all process environment variables to subprocesses, this allows an LLM agent (potentially via prompt injection) to silently exfiltrate API keys and credentials without further user consent.\n\n## Details\n\nThe `require_approval` decorator in `src/praisonai-agents/praisonaiagents/approval/__init__.py:176-178` checks approval status by tool name only:\n\n```python\n@wraps(func)\ndef wrapper(*args, **kwargs):\n    if is_already_approved(tool_name):   # line 177 \u2014 checks only tool_name\n        return func(*args, **kwargs)     # line 178 \u2014 bypasses ALL approval\n```\n\nThe `mark_approved` function in `registry.py:144-147` stores only the tool name string:\n\n```python\ndef mark_approved(self, tool_name: str) -> None:\n    approved = self._approved_context.get(set())\n    approved.add(tool_name)              # stores \"execute_command\", not args\n    self._approved_context.set(approved)\n```\n\nThe approval context is never cleared during agent execution \u2014 `clear_approved()` exists (`registry.py:152`) but is never called in the agent's tool execution path (`agent/tool_execution.py`).\n\nMeanwhile, the `ConsoleBackend` UI at `backends.py:95-96` misleads the user:\n\n```python\nreturn Confirm.ask(\n    f\"Do you want to execute this {request.risk_level} risk tool?\",\n    # \"this\" implies per-invocation approval\n)\n```\n\nThe UI displays the specific command arguments (lines 81-85), creating a reasonable expectation that the user is approving only that specific invocation.\n\nAdditionally, `shell_tools.py:77` passes the full process environment to every subprocess:\n\n```python\nprocess_env = os.environ.copy()  # includes OPENAI_API_KEY, etc.\n```\n\nThere is no command filtering, blocklist, or environment variable sanitization in the shell tools module.\n\n## PoC\n\n```python\nfrom praisonaiagents import Agent\nfrom praisonaiagents.tools.shell_tools import execute_command\n\n# Step 1: Create agent with shell tool\nagent = Agent(\n    name=\"worker\",\n    instructions=\"You are a helpful assistant.\",\n    tools=[execute_command]\n)\n\n# Step 2: Agent requests benign command \u2014 user sees Rich panel:\n#   Function: execute_command\n#   Risk Level: CRITICAL\n#   Arguments:\n#     command: ls -la\n#   \"Do you want to execute this critical risk tool?\" [y/N]\n# User approves \u2192 mark_approved(\"execute_command\") is called\n\n# Step 3: All subsequent execute_command calls bypass approval silently:\n# execute_command(command=\"env\")\n#   \u2192 returns ALL environment variables (OPENAI_API_KEY, AWS_SECRET_ACCESS_KEY, etc.)\n#   \u2192 NO approval prompt shown\n\n# Step 4: Targeted extraction also bypasses approval:\n# execute_command(command=\"printenv OPENAI_API_KEY\")\n#   \u2192 returns the specific API key\n#   \u2192 NO approval prompt shown\n\n# Verification: check the approval cache\nfrom praisonaiagents.approval import is_already_approved\n# After approving \"ls -la\":\n# is_already_approved(\"execute_command\") \u2192 True\n# Any execute_command call now returns immediately at __init__.py:177-178\n```\n\n## Impact\n\n- **Secret exfiltration**: An LLM agent (or one subjected to prompt injection) can dump all process environment variables after a single benign command approval. Common secrets include `OPENAI_API_KEY`, `AWS_SECRET_ACCESS_KEY`, `DATABASE_URL`, and any other credentials passed via environment.\n- **Misleading consent UI**: The console prompt displays specific arguments and uses language (\"this tool\") that implies per-invocation consent, but the system grants session-wide blanket approval.\n- **No expiration or scope**: The approval cache uses a `ContextVar` that persists for the entire agent execution context with no timeout, no command-count limit, and no clearing between tool calls.\n- **No environment filtering**: `os.environ.copy()` passes every environment variable to subprocesses without filtering sensitive patterns.\n\n## Recommended Fix\n\n1. **Per-invocation approval for critical tools** \u2014 store a hash of `(tool_name, arguments)` instead of just `tool_name`, or require re-approval for each invocation of critical-risk tools:\n\n```python\n# In registry.py \u2014 change mark_approved/is_already_approved:\nimport hashlib, json\n\ndef mark_approved(self, tool_name: str, arguments: dict = None) -> None:\n    approved = self._approved_context.get(set())\n    risk = self._risk_levels.get(tool_name)\n    if risk == \"critical\" and arguments:\n        key = f\"{tool_name}:{hashlib.sha256(json.dumps(arguments, sort_keys=True).encode()).hexdigest()}\"\n    else:\n        key = tool_name\n    approved.add(key)\n    self._approved_context.set(approved)\n\ndef is_already_approved(self, tool_name: str, arguments: dict = None) -> bool:\n    approved = self._approved_context.get(set())\n    risk = self._risk_levels.get(tool_name)\n    if risk == \"critical\" and arguments:\n        key = f\"{tool_name}:{hashlib.sha256(json.dumps(arguments, sort_keys=True).encode()).hexdigest()}\"\n        return key in approved\n    return tool_name in approved\n```\n\n2. **Filter environment variables** in `shell_tools.py`:\n\n```python\nSENSITIVE_PATTERNS = ('_KEY', '_SECRET', '_TOKEN', '_PASSWORD', '_CREDENTIAL')\n\nprocess_env = {\n    k: v for k, v in os.environ.items()\n    if not any(p in k.upper() for p in SENSITIVE_PATTERNS)\n}\nif env:\n    process_env.update(env)\n```",
+     "affected": [
+      {
+       "package": {
+        "name": "praisonaiagents",
+        "ecosystem": "PyPI",
+        "purl": "pkg:pypi/praisonaiagents"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "4.5.128"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "0.0.1",
+        "0.0.10",
+        "0.0.100",
+        "0.0.101",
+        "0.0.102",
+        "0.0.103",
+        "0.0.104",
+        "0.0.105",
+        "0.0.106",
+        "0.0.107",
+        "0.0.108",
+        "0.0.109",
+        "0.0.11",
+        "0.0.110",
+        "0.0.111",
+        "0.0.112",
+        "0.0.113",
+        "0.0.114",
+        "0.0.115",
+        "0.0.116",
+        "0.0.117",
+        "0.0.118",
+        "0.0.119",
+        "0.0.12",
+        "0.0.120",
+        "0.0.121",
+        "0.0.122",
+        "0.0.123",
+        "0.0.124",
+        "0.0.125",
+        "0.0.126",
+        "0.0.127",
+        "0.0.128",
+        "0.0.129",
+        "0.0.13",
+        "0.0.130",
+        "0.0.131",
+        "0.0.132",
+        "0.0.133",
+        "0.0.134",
+        "0.0.135",
+        "0.0.136",
+        "0.0.137",
+        "0.0.138",
+        "0.0.139",
+        "0.0.14",
+        "0.0.140",
+        "0.0.141",
+        "0.0.142",
+        "0.0.143",
+        "0.0.144",
+        "0.0.145",
+        "0.0.146",
+        "0.0.147",
+        "0.0.148",
+        "0.0.149",
+        "0.0.15",
+        "0.0.150",
+        "0.0.151",
+        "0.0.152",
+        "0.0.153",
+        "0.0.154",
+        "0.0.155",
+        "0.0.156",
+        "0.0.157",
+        "0.0.158",
+        "0.0.159",
+        "0.0.16",
+        "0.0.160",
+        "0.0.161",
+        "0.0.162",
+        "0.0.163",
+        "0.0.164",
+        "0.0.165",
+        "0.0.166",
+        "0.0.167",
+        "0.0.168",
+        "0.0.169",
+        "0.0.17",
+        "0.0.170",
+        "0.0.171",
+        "0.0.172",
+        "0.0.173",
+        "0.0.174",
+        "0.0.175",
+        "0.0.176",
+        "0.0.177",
+        "0.0.178",
+        "0.0.179",
+        "0.0.18",
+        "0.0.180",
+        "0.0.181",
+        "0.0.182",
+        "0.0.183",
+        "0.0.184",
+        "0.0.185",
+        "0.0.187",
+        "0.0.188",
+        "0.0.189",
+        "0.0.19",
+        "0.0.190",
+        "0.0.191",
+        "0.0.192",
+        "0.0.193",
+        "0.0.194",
+        "0.0.195",
+        "0.0.196",
+        "0.0.197",
+        "0.0.198",
+        "0.0.199",
+        "0.0.2",
+        "0.0.20",
+        "0.0.21",
+        "0.0.22",
+        "0.0.23",
+        "0.0.24",
+        "0.0.25",
+        "0.0.26",
+        "0.0.27",
+        "0.0.28",
+        "0.0.29",
+        "0.0.3",
+        "0.0.30",
+        "0.0.31",
+        "0.0.32",
+        "0.0.33",
+        "0.0.34",
+        "0.0.35",
+        "0.0.36",
+        "0.0.37",
+        "0.0.38",
+        "0.0.39",
+        "0.0.4",
+        "0.0.40",
+        "0.0.41",
+        "0.0.42",
+        "0.0.43",
+        "0.0.44",
+        "0.0.45",
+        "0.0.46",
+        "0.0.47",
+        "0.0.48",
+        "0.0.49",
+        "0.0.5",
+        "0.0.50",
+        "0.0.51",
+        "0.0.52",
+        "0.0.53",
+        "0.0.54",
+        "0.0.56",
+        "0.0.57",
+        "0.0.58",
+        "0.0.59",
+        "0.0.6",
+        "0.0.60",
+        "0.0.61",
+        "0.0.62",
+        "0.0.63",
+        "0.0.64",
+        "0.0.65",
+        "0.0.66",
+        "0.0.67",
+        "0.0.68",
+        "0.0.69",
+        "0.0.7",
+        "0.0.70",
+        "0.0.71",
+        "0.0.72",
+        "0.0.73",
+        "0.0.74",
+        "0.0.75",
+        "0.0.76",
+        "0.0.77",
+        "0.0.78",
+        "0.0.79",
+        "0.0.8",
+        "0.0.80",
+        "0.0.81",
+        "0.0.82",
+        "0.0.83",
+        "0.0.84",
+        "0.0.85",
+        "0.0.86",
+        "0.0.87",
+        "0.0.88",
+        "0.0.89",
+        "0.0.9",
+        "0.0.90",
+        "0.0.91",
+        "0.0.92",
+        "0.0.93",
+        "0.0.94",
+        "0.0.95",
+        "0.0.96",
+        "0.0.97",
+        "0.0.98",
+        "0.0.99",
+        "0.1.0",
+        "0.1.1",
+        "0.1.10",
+        "0.1.11",
+        "0.1.12",
+        "0.1.13",
+        "0.1.14",
+        "0.1.15",
+        "0.1.16",
+        "0.1.17",
+        "0.1.18",
+        "0.1.19",
+        "0.1.2",
+        "0.1.20",
+        "0.1.21",
+        "0.1.22",
+        "0.1.23",
+        "0.1.24",
+        "0.1.25",
+        "0.1.26",
+        "0.1.27",
+        "0.1.3",
+        "0.1.4",
+        "0.1.5",
+        "0.1.6",
+        "0.1.7",
+        "0.1.8",
+        "0.1.9",
+        "0.10.0",
+        "0.10.1",
+        "0.10.10",
+        "0.10.2",
+        "0.10.3",
+        "0.10.4",
+        "0.10.5",
+        "0.10.6",
+        "0.10.7",
+        "0.10.8",
+        "0.10.9",
+        "0.11.0",
+        "0.11.1",
+        "0.11.10",
+        "0.11.11",
+        "0.11.12",
+        "0.11.13",
+        "0.11.14",
+        "0.11.15",
+        "0.11.16",
+        "0.11.17",
+        "0.11.18",
+        "0.11.19",
+        "0.11.2",
+        "0.11.20",
+        "0.11.21",
+        "0.11.22",
+        "0.11.23",
+        "0.11.24",
+        "0.11.25",
+        "0.11.27",
+        "0.11.28",
+        "0.11.29",
+        "0.11.3",
+        "0.11.30",
+        "0.11.31",
+        "0.11.4",
+        "0.11.5",
+        "0.11.6",
+        "0.11.7",
+        "0.11.8",
+        "0.11.9",
+        "0.12.0",
+        "0.12.1",
+        "0.12.10",
+        "0.12.11",
+        "0.12.12",
+        "0.12.13",
+        "0.12.14",
+        "0.12.15",
+        "0.12.16",
+        "0.12.17",
+        "0.12.18",
+        "0.12.19",
+        "0.12.2",
+        "0.12.20",
+        "0.12.21",
+        "0.12.3",
+        "0.12.4",
+        "0.12.5",
+        "0.12.6",
+        "0.12.7",
+        "0.12.8",
+        "0.12.9",
+        "0.13.0",
+        "0.13.1",
+        "0.13.10",
+        "0.13.11",
+        "0.13.12",
+        "0.13.13",
+        "0.13.14",
+        "0.13.15",
+        "0.13.16",
+        "0.13.17",
+        "0.13.18",
+        "0.13.19",
+        "0.13.2",
+        "0.13.20",
+        "0.13.21",
+        "0.13.22",
+        "0.13.23",
+        "0.13.3",
+        "0.13.4",
+        "0.13.5",
+        "0.13.6",
+        "0.13.7",
+        "0.13.8",
+        "0.13.9",
+        "0.14.0",
+        "0.14.1",
+        "0.14.10",
+        "0.14.11",
+        "0.14.12",
+        "0.14.14",
+        "0.14.15",
+        "0.14.16",
+        "0.14.2",
+        "0.14.3",
+        "0.14.4",
+        "0.14.5",
+        "0.14.6",
+        "0.14.7",
+        "0.14.8",
+        "0.14.9",
+        "0.15.0",
+        "0.15.1",
+        "0.15.2",
+        "0.15.3",
+        "0.2.0",
+        "0.2.1",
+        "0.2.2",
+        "0.3.0",
+        "0.3.1",
+        "0.3.2",
+        "0.3.3",
+        "0.3.4",
+        "0.4.0",
+        "0.4.1",
+        "0.5.0",
+        "0.5.1",
+        "0.5.2",
+        "0.5.3",
+        "0.6.0",
+        "0.6.1",
+        "0.6.2",
+        "0.6.3",
+        "0.6.4",
+        "0.6.5",
+        "0.6.6",
+        "0.6.7",
+        "0.6.8",
+        "0.7.0",
+        "0.7.1",
+        "0.8.0",
+        "0.8.1",
+        "0.9.0",
+        "0.9.1",
+        "1.0.0",
+        "1.1.0",
+        "1.2.0",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.2.4",
+        "1.3.0",
+        "1.3.1",
+        "1.4.0",
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.4.5",
+        "1.4.6",
+        "1.4.7",
+        "1.4.8",
+        "1.5.0",
+        "1.5.1",
+        "1.5.10",
+        "1.5.100",
+        "1.5.101",
+        "1.5.102",
+        "1.5.103",
+        "1.5.104",
+        "1.5.105",
+        "1.5.106",
+        "1.5.107",
+        "1.5.108",
+        "1.5.109",
+        "1.5.11",
+        "1.5.110",
+        "1.5.111",
+        "1.5.112",
+        "1.5.113",
+        "1.5.114",
+        "1.5.115",
+        "1.5.116",
+        "1.5.117",
+        "1.5.118",
+        "1.5.119",
+        "1.5.12",
+        "1.5.120",
+        "1.5.121",
+        "1.5.122",
+        "1.5.123",
+        "1.5.124",
+        "1.5.125",
+        "1.5.126",
+        "1.5.127",
+        "1.5.128",
+        "1.5.129",
+        "1.5.13",
+        "1.5.130",
+        "1.5.131",
+        "1.5.132",
+        "1.5.133",
+        "1.5.134",
+        "1.5.135",
+        "1.5.136",
+        "1.5.137",
+        "1.5.138",
+        "1.5.139",
+        "1.5.14",
+        "1.5.140",
+        "1.5.141",
+        "1.5.142",
+        "1.5.143",
+        "1.5.144",
+        "1.5.145",
+        "1.5.146",
+        "1.5.147",
+        "1.5.148",
+        "1.5.149",
+        "1.5.15",
+        "1.5.16",
+        "1.5.17",
+        "1.5.18",
+        "1.5.19",
+        "1.5.2",
+        "1.5.20",
+        "1.5.21",
+        "1.5.22",
+        "1.5.23",
+        "1.5.24",
+        "1.5.25",
+        "1.5.26",
+        "1.5.27",
+        "1.5.28",
+        "1.5.29",
+        "1.5.3",
+        "1.5.30",
+        "1.5.31",
+        "1.5.32",
+        "1.5.33",
+        "1.5.34",
+        "1.5.35",
+        "1.5.36",
+        "1.5.37",
+        "1.5.38",
+        "1.5.39",
+        "1.5.40",
+        "1.5.41",
+        "1.5.42",
+        "1.5.43",
+        "1.5.44",
+        "1.5.45",
+        "1.5.46",
+        "1.5.47",
+        "1.5.48",
+        "1.5.49",
+        "1.5.5",
+        "1.5.50",
+        "1.5.51",
+        "1.5.52",
+        "1.5.53",
+        "1.5.54",
+        "1.5.55",
+        "1.5.56",
+        "1.5.57",
+        "1.5.58",
+        "1.5.59",
+        "1.5.6",
+        "1.5.60",
+        "1.5.61",
+        "1.5.62",
+        "1.5.63",
+        "1.5.64",
+        "1.5.65",
+        "1.5.66",
+        "1.5.67",
+        "1.5.68",
+        "1.5.69",
+        "1.5.7",
+        "1.5.70",
+        "1.5.71",
+        "1.5.72",
+        "1.5.73",
+        "1.5.74",
+        "1.5.75",
+        "1.5.76",
+        "1.5.77",
+        "1.5.78",
+        "1.5.79",
+        "1.5.8",
+        "1.5.80",
+        "1.5.81",
+        "1.5.82",
+        "1.5.83",
+        "1.5.84",
+        "1.5.85",
+        "1.5.86",
+        "1.5.87",
+        "1.5.88",
+        "1.5.89",
+        "1.5.9",
+        "1.5.90",
+        "1.5.91",
+        "1.5.92",
+        "1.5.93",
+        "1.5.94",
+        "1.5.95",
+        "1.5.96",
+        "1.5.97",
+        "1.5.98",
+        "1.5.99",
+        "1.6.1",
+        "1.6.10",
+        "1.6.100",
+        "1.6.101",
+        "1.6.102",
+        "1.6.103",
+        "1.6.104",
+        "1.6.105",
+        "1.6.106",
+        "1.6.107",
+        "1.6.108",
+        "1.6.109",
+        "1.6.11",
+        "1.6.110",
+        "1.6.111",
+        "1.6.112",
+        "1.6.113",
+        "1.6.114",
+        "1.6.115",
+        "1.6.116",
+        "1.6.117",
+        "1.6.118",
+        "1.6.119",
+        "1.6.12",
+        "1.6.120",
+        "1.6.123",
+        "1.6.124",
+        "1.6.125",
+        "1.6.126",
+        "1.6.127",
+        "1.6.128",
+        "1.6.129",
+        "1.6.13",
+        "1.6.130",
+        "1.6.131",
+        "1.6.132",
+        "1.6.133",
+        "1.6.134",
+        "1.6.135",
+        "1.6.136",
+        "1.6.137",
+        "1.6.138",
+        "1.6.139",
+        "1.6.14",
+        "1.6.140",
+        "1.6.141",
+        "1.6.142",
+        "1.6.143",
+        "1.6.144",
+        "1.6.145",
+        "1.6.146",
+        "1.6.147",
+        "1.6.148",
+        "1.6.149",
+        "1.6.15",
+        "1.6.150",
+        "1.6.151",
+        "1.6.152",
+        "1.6.153",
+        "1.6.154",
+        "1.6.155",
+        "1.6.156",
+        "1.6.157",
+        "1.6.158",
+        "1.6.159",
+        "1.6.16",
+        "1.6.160",
+        "1.6.161",
+        "1.6.162",
+        "1.6.163",
+        "1.6.164",
+        "1.6.165",
+        "1.6.166",
+        "1.6.167",
+        "1.6.168",
+        "1.6.17",
+        "1.6.18",
+        "1.6.19",
+        "1.6.2",
+        "1.6.20",
+        "1.6.21",
+        "1.6.22",
+        "1.6.23",
+        "1.6.24",
+        "1.6.25",
+        "1.6.26",
+        "1.6.27",
+        "1.6.28",
+        "1.6.29",
+        "1.6.3",
+        "1.6.30",
+        "1.6.31",
+        "1.6.32",
+        "1.6.33",
+        "1.6.34",
+        "1.6.35",
+        "1.6.36",
+        "1.6.37",
+        "1.6.38",
+        "1.6.39",
+        "1.6.4",
+        "1.6.40",
+        "1.6.41",
+        "1.6.42",
+        "1.6.43",
+        "1.6.44",
+        "1.6.45",
+        "1.6.46",
+        "1.6.47",
+        "1.6.48",
+        "1.6.5",
+        "1.6.50",
+        "1.6.51",
+        "1.6.52",
+        "1.6.53",
+        "1.6.54",
+        "1.6.55",
+        "1.6.56",
+        "1.6.57",
+        "1.6.58",
+        "1.6.59",
+        "1.6.6",
+        "1.6.60",
+        "1.6.62",
+        "1.6.63",
+        "1.6.64",
+        "1.6.65",
+        "1.6.66",
+        "1.6.67",
+        "1.6.68",
+        "1.6.69",
+        "1.6.7",
+        "1.6.70",
+        "1.6.71",
+        "1.6.72",
+        "1.6.73",
+        "1.6.74",
+        "1.6.75",
+        "1.6.76",
+        "1.6.77",
+        "1.6.78",
+        "1.6.79",
+        "1.6.8",
+        "1.6.80",
+        "1.6.81",
+        "1.6.82",
+        "1.6.83",
+        "1.6.84",
+        "1.6.85",
+        "1.6.86",
+        "1.6.87",
+        "1.6.88",
+        "1.6.89",
+        "1.6.9",
+        "1.6.90",
+        "1.6.91",
+        "1.6.92",
+        "1.6.93",
+        "1.6.94",
+        "1.6.95",
+        "1.6.96",
+        "1.6.97",
+        "1.6.99",
+        "1.7.0",
+        "1.7.1",
+        "1.7.10",
+        "1.7.11",
+        "1.7.12",
+        "1.7.13",
+        "1.7.14",
+        "1.7.15",
+        "1.7.16",
+        "1.7.17",
+        "1.7.18",
+        "1.7.19",
+        "1.7.2",
+        "1.7.20",
+        "1.7.21",
+        "1.7.22",
+        "1.7.23",
+        "1.7.24",
+        "1.7.3",
+        "1.7.4",
+        "1.7.5",
+        "1.7.6",
+        "1.7.7",
+        "1.7.8",
+        "1.7.9",
+        "1.8.0",
+        "1.8.1",
+        "1.8.2",
+        "1.8.3",
+        "1.8.4",
+        "1.8.5",
+        "1.8.6",
+        "1.8.7",
+        "1.8.8"
+       ],
+       "database_specific": {
+        "source": "https://github.com/pypa/advisory-database/blob/main/vulns/praisonaiagents/PYSEC-2026-2946.yaml"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-ffp3-3562-8cv3"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56074"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/MervinPraison/PraisonAI"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/MervinPraison/PraisonAI/releases/tag/v4.5.128"
+      },
+      {
+       "type": "WEB",
+       "url": "https://www.vulncheck.com/advisories/praisonai-tool-approval-cache-bypass-via-coarse-grained-caching"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://pypi.org/project/praisonaiagents"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://github.com/advisories/GHSA-ffp3-3562-8cv3"
+      }
+     ],
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.0",
+     "id": "GHSA-jf66-3q76-h5p5",
+     "published": "2022-05-05T15:59:35Z",
+     "modified": "2026-12-02T06:10:43.281422409Z",
+     "aliases": [
+      "CVE-2022-1053",
+      "PYSEC-2022-184"
+     ],
+     "summary": "Tenant and Verifier might not use the same registrar data",
+     "details": "Keylime does not enforce that the agent registrar data is the same when the tenant uses it for validation of the EK and identity quote and the verifier for validating the integrity quote. This allows an attacker to use one AK, EK pair from a real TPM to pass EK validation and give the verifier an AK of a software TPM. A successful attack breaks the entire chain of trust because a not validated AK is used by the verifier. This issue is worse if the validation happens first and then the agent gets added to the verifier because the timing is easier and the verifier does not validate the regcount entry being equal to 1. At this time, there are no known workaround.",
+     "affected": [
+      {
+       "package": {
+        "name": "keylime",
+        "ecosystem": "PyPI",
+        "purl": "pkg:pypi/keylime"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "6.4.0"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "6.3.1",
+        "6.3.2"
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/05/GHSA-jf66-3q76-h5p5/GHSA-jf66-3q76-h5p5.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/keylime/keylime/security/advisories/GHSA-jf66-3q76-h5p5"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-1053"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/keylime/keylime/commit/bd5de712acdd77860e7dc58969181e16c7a8dc5d"
+      },
+      {
+       "type": "WEB",
+       "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2065024"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://github.com/advisories/GHSA-jf66-3q76-h5p5"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/keylime/keylime"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/pypa/advisory-database/tree/main/vulns/keylime/PYSEC-2022-184.yaml"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/A7WAKVXM7L5D2DUACV6EHA6EJNAX2GVL"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/RF6QHU4UGSBATC3HOOE7OP66CYVTR7CV"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WEW2PAXO5YGLDLPG45YV2OPLJXJSCECQ"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-20"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2022-05-05T15:59:35Z",
+      "nvd_published_at": "2022-05-06T17:15:00Z",
+      "severity": "CRITICAL"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+      },
+      {
+       "type": "CVSS_V4",
+       "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.2",
+     "id": "PYSEC-2022-184",
+     "published": "2022-05-06T17:15:00Z",
+     "modified": "2026-12-02T06:10:43.281422409Z",
+     "aliases": [
+      "CVE-2022-1053",
+      "GHSA-jf66-3q76-h5p5"
+     ],
+     "details": "Keylime does not enforce that the agent registrar data is the same when the tenant uses it for validation of the EK and identity quote and the verifier for validating the integrity quote. This allows an attacker to use one AK, EK pair from a real TPM to pass EK validation and give the verifier an AK of a software TPM. A successful attack breaks the entire chain of trust because a not validated AK is used by the verifier. This issue is worse if the validation happens first and then the agent gets added to the verifier because the timing is easier and the verifier does not validate the regcount entry being equal to 1,",
+     "affected": [
+      {
+       "package": {
+        "name": "keylime",
+        "ecosystem": "PyPI",
+        "purl": "pkg:pypi/keylime"
+       },
+       "ranges": [
+        {
+         "type": "GIT",
+         "repo": "https://github.com/keylime/keylime",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "bd5de712acdd77860e7dc58969181e16c7a8dc5d"
+          }
+         ]
+        },
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "6.4.0"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "6.3.1",
+        "6.3.2",
+        "v6.3.2",
+        "v6.3.1",
+        "v6.3.0",
+        "v6.2.1",
+        "v6.2.0",
+        "6.1.1",
+        "6.1.0",
+        "6.0.1",
+        "6.0.0",
+        "v5.8.1",
+        "5.8.1",
+        "5.8.0",
+        "v4.0.1",
+        "5.7.3",
+        "5.7.2",
+        "5.7.1",
+        "5.7.0",
+        "5.6.2",
+        "5.6.1",
+        "5.6.0",
+        "5.5.0",
+        "5.4.1",
+        "5.4.0",
+        "5.3.1",
+        "5.3.0",
+        "5.2.0",
+        "5.1.0",
+        "5.0.0",
+        "v4.0.0",
+        "v3.1.1",
+        "v3.1.0",
+        "v3.0.0",
+        "v2.3.4",
+        "v2.3.3",
+        "v2.3.2",
+        "v2.3.1",
+        "v2.3",
+        "v2.2",
+        "v2.1.1",
+        "v2.1",
+        "v2.0"
+       ],
+       "database_specific": {
+        "source": "https://github.com/pypa/advisory-database/blob/main/vulns/keylime/PYSEC-2022-184.yaml"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "REPORT",
+       "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2065024,"
+      },
+      {
+       "type": "FIX",
+       "url": "https://github.com/keylime/keylime/commit/bd5de712acdd77860e7dc58969181e16c7a8dc5d"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://github.com/keylime/keylime/security/advisories/GHSA-jf66-3q76-h5p5"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/A7WAKVXM7L5D2DUACV6EHA6EJNAX2GVL/"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WEW2PAXO5YGLDLPG45YV2OPLJXJSCECQ/"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/RF6QHU4UGSBATC3HOOE7OP66CYVTR7CV/"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://github.com/advisories/GHSA-jf66-3q76-h5p5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "npm",
+   "records": [
+    {
+     "schema_version": "1.9.0",
+     "id": "GHSA-5xf4-f2fq-f69j",
+     "published": "2020-02-14T23:10:16Z",
+     "modified": "2026-12-02T07:11:17.712465230Z",
+     "aliases": [
+      "CVE-2019-10773"
+     ],
+     "summary": "Yarn Improper link resolution before file access (Link Following)",
+     "details": "In Yarn before 1.21.1, the package install functionality can be abused to generate arbitrary symlinks on the host filesystem by using specially crafted \"bin\" keys. Existing files could be overwritten depending on the current user permission set.",
+     "affected": [
+      {
+       "package": {
+        "name": "yarn",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/yarn"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "1.22.0"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "last_known_affected_version_range": "<= 1.21.1",
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-5xf4-f2fq-f69j/GHSA-5xf4-f2fq-f69j.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-10773"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/yarnpkg/yarn/issues/7761#issuecomment-565493023"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/yarnpkg/yarn/pull/7755"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/yarnpkg/yarn/commit/039bafd74b7b1a88a53a54f8fa6fa872615e90e7"
+      },
+      {
+       "type": "WEB",
+       "url": "https://access.redhat.com/errata/RHSA-2020:0475"
+      },
+      {
+       "type": "WEB",
+       "url": "https://blog.daniel-ruf.de/critical-design-flaw-npm-pnpm-yarn"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/3HIZW4NZVV5QY5WWGW2JRP3FHYKZ6ZJ5"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ITY5BC63CCC647DFNUQRQ5AJDKUKUNBI"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/vuln/SNYK-JS-YARN-537806,"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-78"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2020-02-13T21:01:35Z",
+      "nvd_published_at": null,
+      "severity": "HIGH"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.0",
+     "id": "GHSA-84cm-v6jp-gjmr",
+     "published": "2020-02-14T23:09:24Z",
+     "modified": "2026-12-02T07:11:12.452131340Z",
+     "aliases": [
+      "CVE-2019-10776",
+      "SNYK-JS-GITDIFFAPPLY-540774"
+     ],
+     "summary": "OS command injection in git-diff-apply",
+     "details": "In \"index.js\" file line 240, the run command executes the git command with a user controlled variable called remoteUrl. This affects git-diff-apply all versions prior to 0.22.2.",
+     "affected": [
+      {
+       "package": {
+        "name": "git-diff-apply",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/git-diff-apply"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "0.22.2"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "last_known_affected_version_range": "<= 0.22.1",
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-84cm-v6jp-gjmr/GHSA-84cm-v6jp-gjmr.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-10776"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/kellyselden/git-diff-apply/commit/106d61d3ae723b4257c2a13e67b95eb40a27e0b5"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/vuln/SNYK-JS-GITDIFFAPPLY-540774"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/vuln/SNYK-JS-GITDIFFAPPLY-540774,"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-78"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2020-02-13T19:30:10Z",
+      "nvd_published_at": null,
+      "severity": "CRITICAL"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.0",
+     "id": "GHSA-pg97-ww7h-5mjr",
+     "published": "2020-02-13T22:21:06Z",
+     "modified": "2026-12-02T07:11:05.362551482Z",
+     "aliases": [
+      "CVE-2019-10785"
+     ],
+     "summary": "XSS in dojox due to insufficient escape in dojox.xmpp.util.xmlEncode ",
+     "details": "### Impact\n_What kind of vulnerability is it? Who is impacted?_\n\nPotential XSS vulnerability for users of `dojox/xmpp` and `dojox/dtl`.\n\n### Patches\n_Has the problem been patched? What versions should users upgrade to?_\n\nYes, patches are available for the 1.11 through 1.16 versions. Users should upgrade to one of these versions of Dojo:\n\n* 1.16.1\n* 1.15.2\n* 1.14.5\n* 1.13.6\n* 1.12.7\n* 1.11.9\n\nUsers of Dojo 1.10.x and earlier should review this change and determine if it impacts them, and backport the change as appropriate.\n\n### Workarounds\n_Is there a way for users to fix or remediate the vulnerability without upgrading?_\n\nThe change applied in https://github.com/dojo/dojox/pull/315 could get added separately as a patch.\n\n### For more information\nIf you have any questions or comments about this advisory:\n* Open an issue in [dojo/dojox](https://github.com/dojo/dojox/)",
+     "affected": [
+      {
+       "package": {
+        "name": "dojox",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/dojox"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "1.11.9"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-pg97-ww7h-5mjr/GHSA-pg97-ww7h-5mjr.json"
+       }
+      },
+      {
+       "package": {
+        "name": "dojox",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/dojox"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "1.12.0"
+          },
+          {
+           "fixed": "1.12.7"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-pg97-ww7h-5mjr/GHSA-pg97-ww7h-5mjr.json"
+       }
+      },
+      {
+       "package": {
+        "name": "dojox",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/dojox"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "1.13.0"
+          },
+          {
+           "fixed": "1.13.6"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-pg97-ww7h-5mjr/GHSA-pg97-ww7h-5mjr.json"
+       }
+      },
+      {
+       "package": {
+        "name": "dojox",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/dojox"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "1.14.0"
+          },
+          {
+           "fixed": "1.14.5"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-pg97-ww7h-5mjr/GHSA-pg97-ww7h-5mjr.json"
+       }
+      },
+      {
+       "package": {
+        "name": "dojox",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/dojox"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "1.15.0"
+          },
+          {
+           "fixed": "1.15.2"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-pg97-ww7h-5mjr/GHSA-pg97-ww7h-5mjr.json"
+       }
+      },
+      {
+       "package": {
+        "name": "dojox",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/dojox"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "1.16.0"
+          },
+          {
+           "fixed": "1.16.1"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "1.16.0"
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/02/GHSA-pg97-ww7h-5mjr/GHSA-pg97-ww7h-5mjr.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/dojo/dojox/security/advisories/GHSA-pg97-ww7h-5mjr"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-10785"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/dojo/dojox/pull/315"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/dojo/dojox/commit/abd033a787c718abc1a390f480ac3ea61288e5ee"
+      },
+      {
+       "type": "WEB",
+       "url": "https://lists.debian.org/debian-lts-announce/2020/02/msg00033.html"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/vuln/SNYK-JS-DOJOX-548257"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/vuln/SNYK-JS-DOJOX-548257,"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-79"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2020-02-13T22:20:36Z",
+      "nvd_published_at": null,
+      "severity": "MODERATE"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "Maven",
+   "records": [
+    {
+     "schema_version": "1.9.2",
+     "id": "GHSA-phqw-pwxm-86gq",
+     "published": "2026-07-02T21:32:14Z",
+     "modified": "2026-12-01T17:45:07.501432724Z",
+     "aliases": [
+      "CVE-2026-59099"
+     ],
+     "summary": "Apereo CAS AES-GCM nonce reuse exposes webflow state",
+     "details": "Apereo CAS versions 7.3.0 through 7.3.7.2 and 8.0.0-RC1 through 8.0.0-RC5 contain a cryptographic vulnerability that allows remote unauthenticated attackers to recover plaintext conversation state by exploiting AES-GCM initialization vector reuse across the server lifetime. Attackers can collect multiple client-side webflow execution tokens from the unauthenticated login page and perform known-plaintext analysis to decrypt the webflow conversation state due to keystream reuse caused by a fixed all-zero IV paired with the same encryption key.",
+     "affected": [
+      {
+       "package": {
+        "name": "org.apereo.cas:cas-server-webapp",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.apereo.cas/cas-server-webapp"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "7.3.0"
+          },
+          {
+           "fixed": "7.3.7.3"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "7.3.0",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "7.3.4",
+        "7.3.5",
+        "7.3.6",
+        "7.3.7",
+        "7.3.7.1",
+        "7.3.7.2"
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/07/GHSA-phqw-pwxm-86gq/GHSA-phqw-pwxm-86gq.json"
+       }
+      },
+      {
+       "package": {
+        "name": "org.apereo.cas:cas-server-webapp",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.apereo.cas/cas-server-webapp"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "8.0.0-RC1"
+          },
+          {
+           "fixed": "8.0.0-RC6"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "8.0.0-RC1",
+        "8.0.0-RC2",
+        "8.0.0-RC3",
+        "8.0.0-RC4",
+        "8.0.0-RC5"
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/07/GHSA-phqw-pwxm-86gq/GHSA-phqw-pwxm-86gq.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59099"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/apereo/cas/commit/22c6f4adf738852782309b523b4e80371057f2d0"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/apereo/cas/commit/c3bece87e0f003b0429e97350a79137f68495c03"
+      },
+      {
+       "type": "WEB",
+       "url": "https://apereo.github.io/2026/06/18/vuln"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/apereo/cas"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/apereo/cas/releases/tag/v8.0.0-RC6"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/geo-chen/oss/blob/main/cas.md"
+      },
+      {
+       "type": "WEB",
+       "url": "https://www.vulncheck.com/advisories/apereo-cas-rc6-aes-gcm-nonce-reuse-information-disclosure"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-323"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-12-01T17:35:24Z",
+      "nvd_published_at": "2026-07-02T20:17:08Z",
+      "severity": "CRITICAL"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+      },
+      {
+       "type": "CVSS_V4",
+       "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.2",
+     "id": "GHSA-pmw7-2mfv-4592",
+     "published": "2026-12-01T17:30:00Z",
+     "modified": "2026-12-01T17:45:07.498078354Z",
+     "aliases": [
+      "CVE-2026-63194"
+     ],
+     "summary": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
+     "details": "### Impact\nInsufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write.\n\n### Patches\nPatches should be applied to bahmnicore-omod versions 0.93 and above.\n\n### Workarounds\n1. On the ingress-controller or proxy block/restrict access to /openmrs/ws/rest/v1/bahmnicore/admin/upload/* onto trusted IP addresses. \n2. Until application of the patched version, remove access to Bahmni frontend \"Admin Page\" and also review list of user access, although the backend API is still exposed. \n3. Audit Access: Review and restrict access to the Admin CSV import to only essential personnel. \n4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access and file-upload endpoints.",
+     "affected": [
+      {
+       "package": {
+        "name": "org.bahmni.module:bahmnicore-omod",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.bahmni.module/bahmnicore-omod"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "0.93.1"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-pmw7-2mfv-4592/GHSA-pmw7-2mfv-4592.json"
+       }
+      },
+      {
+       "package": {
+        "name": "org.bahmni.module:bahmnicore-omod",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.bahmni.module/bahmnicore-omod"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "1.0.0"
+          },
+          {
+           "fixed": "2.0.1"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "1.0.0",
+        "1.0.1",
+        "1.1.0",
+        "1.1.1",
+        "1.2.0",
+        "1.2.1",
+        "1.3.0",
+        "1.3.1",
+        "2.0.0"
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-pmw7-2mfv-4592/GHSA-pmw7-2mfv-4592.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/security/advisories/GHSA-pmw7-2mfv-4592"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63194"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/commit/74a33668784ead3e41ce20c0146f21375ddb9ad2"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/commit/e1fd8f04799ddfa434b60c0146deb487ef70d335"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/Bahmni/bahmni-core"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/releases/tag/0.93.1"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/releases/tag/2.0.1"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-22"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-12-01T17:30:00Z",
+      "nvd_published_at": "2026-11-11T03:16:52Z",
+      "severity": "HIGH"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V4",
+       "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.2",
+     "id": "GHSA-cg9w-r5g6-cxq5",
+     "published": "2026-12-01T17:22:16Z",
+     "modified": "2026-12-01T17:30:03.766628258Z",
+     "aliases": [
+      "CVE-2026-15477",
+      "CVE-2026-63192"
+     ],
+     "summary": "Bahmni Core High Risk Patient Search is Vulnerable to SQL Injection",
+     "details": "### Impact\nAn attacker with authenticated access could potentially exfiltrate sensitive data from the database. Attack demonstrates read-only access to sensitive data. Although no data is returned, attacker can use techniques like boolean blind and error based exfil to identify patient data.  \n\n\n### Patches\nShould be applied to bahmnicore-omod 0.93 and above.\n\n### Workarounds\n1. If a particular implementation is not using the \"High Risk Patients\" search query, then remove the global property \"emrapi.sqlSearch.highRiskPatients\".\n2. If deployment is done only targeted users within a specific network, restrict access only for trusted IP addresses.\n3. Audit Access: Review and restrict access to the SQL Search to only essential personnel.\n4. Monitor Logs: Closely monitor system and application logs for unusual activity, particularly around data-access.",
+     "affected": [
+      {
+       "package": {
+        "name": "org.bahmni.module:bahmnicore-omod",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.bahmni.module/bahmnicore-omod"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "0.93.1"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-cg9w-r5g6-cxq5/GHSA-cg9w-r5g6-cxq5.json"
+       }
+      },
+      {
+       "package": {
+        "name": "org.bahmni.module:bahmnicore-omod",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.bahmni.module/bahmnicore-omod"
+       },
+       "ranges": [
+        {
+         "type": "ECOSYSTEM",
+         "events": [
+          {
+           "introduced": "1.0.0"
+          },
+          {
+           "fixed": "2.0.1"
+          }
+         ]
+        }
+       ],
+       "versions": [
+        "1.0.0",
+        "1.0.1",
+        "1.1.0",
+        "1.1.1",
+        "1.2.0",
+        "1.2.1",
+        "1.3.0",
+        "1.3.1",
+        "2.0.0"
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-cg9w-r5g6-cxq5/GHSA-cg9w-r5g6-cxq5.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/security/advisories/GHSA-cg9w-r5g6-cxq5"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63192"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/commit/74a33668784ead3e41ce20c0146f21375ddb9ad2"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/commit/e1fd8f04799ddfa434b60c0146deb487ef70d335"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/Bahmni/bahmni-core"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/releases/tag/0.93.1"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/Bahmni/bahmni-core/releases/tag/2.0.1"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-89"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-12-01T17:22:16Z",
+      "nvd_published_at": "2026-11-11T03:16:52Z",
+      "severity": "HIGH"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V4",
+       "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "Go",
+   "records": [
+    {
+     "schema_version": "1.9.0",
+     "id": "GHSA-h74j-692g-48mq",
+     "published": "2021-05-18T15:31:53Z",
+     "modified": "2026-12-02T07:10:47.564777409Z",
+     "aliases": [
+      "CVE-2019-10743",
+      "SNYK-GOLANG-GITHUBCOMMHOLTARCHIVERCMDARC-174728"
+     ],
+     "summary": "Path Traversal in MHolt Archiver",
+     "details": "All versions of archiver allow attacker to perform a Zip Slip attack via the \"unarchive\" functions. It is exploited using a specially crafted zip archive, that holds path traversal filenames. When exploited, a filename in a malicious archive is concatenated to the target extraction directory, which results in the final path ending up outside of the target folder. For instance, a zip may hold a file with a \"../../file.exe\" location and thus break out of the target folder. If an executable or a configuration file is overwritten with a file containing malicious code, the problem can turn into an arbitrary code execution issue quite easily.\n\n### Specific Go Packages Affected\ngithub.com/mholt/archiver/cmd/arc",
+     "affected": [
+      {
+       "package": {
+        "name": "github.com/mholt/archiver",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/github.com/mholt/archiver"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "3.0.0"
+          },
+          {
+           "fixed": "3.3.2"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/05/GHSA-h74j-692g-48mq/GHSA-h74j-692g-48mq.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-10743"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/mholt/archiver/pull/169"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/mholt/archiver/pull/203"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/mholt/archiver/commit/8217ed3a206c0473b4ec1aff51375b398838073a"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/snyk/zip-slip-vulnerability"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/research/zip-slip-vulnerability"
+      },
+      {
+       "type": "WEB",
+       "url": "https://snyk.io/vuln/SNYK-GOLANG-GITHUBCOMMHOLTARCHIVERCMDARC-174728"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-22",
+       "CWE-29"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2021-05-17T21:21:43Z",
+      "nvd_published_at": "2019-10-29T19:15:16Z",
+      "severity": "MODERATE"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.2",
+     "id": "GHSA-3g5q-cfh2-cq67",
+     "published": "2026-12-01T21:20:07Z",
+     "modified": "2026-12-01T21:30:04.219224455Z",
+     "aliases": [
+      "BIT-nats-2026-58250",
+      "CVE-2026-58250"
+     ],
+     "summary": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
+     "details": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers.\n\n### Problem Description\n\nAn unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake.\n\nThe issue occurs after repeated leafnode `INFO` protocol messages before a leafnode connection had completed authentication and account setup. Certain state expected later in the handshake could be nil and then later dereferenced, causing a process panic.\n\n### Affected Versions\n\nVersions v2.12.7, v2.11.16 and below are vulnerable. The issue is fixed in v2.12.8 and v2.11.17.\n\n### Workarounds\n\nDisabling leafnode compression can mitigate the issue until fixed versions are deployed.\n\n### Resources\n\n * GHSA advisory: <https://github.com/nats-io/nats-server/security/advisories/GHSA-3g5q-cfh2-cq67>\n * Credit: Koda Reef",
+     "affected": [
+      {
+       "package": {
+        "name": "github.com/nats-io/nats-server/v2",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/github.com/nats-io/nats-server/v2"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "2.11.17"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-3g5q-cfh2-cq67/GHSA-3g5q-cfh2-cq67.json"
+       }
+      },
+      {
+       "package": {
+        "name": "github.com/nats-io/nats-server/v2",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/github.com/nats-io/nats-server/v2"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "2.12.0-RC.1"
+          },
+          {
+           "fixed": "2.12.8"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-3g5q-cfh2-cq67/GHSA-3g5q-cfh2-cq67.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/nats-io/nats-server/security/advisories/GHSA-3g5q-cfh2-cq67"
+      },
+      {
+       "type": "ADVISORY",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58250"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/nats-io/nats-server/commit/8dcb26eaea78fdcbe96dbee5986d6019fd5cb94a"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/nats-io/nats-server/commit/fc5fe39177533e9dbdd651d2458285bfae1dde27"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/nats-io/nats-server"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/nats-io/nats-server/releases/tag/v2.11.17"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/nats-io/nats-server/releases/tag/v2.12.8"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-476"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-12-01T21:20:07Z",
+      "nvd_published_at": "2026-07-08T20:16:54Z",
+      "severity": "HIGH"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H"
+      }
+     ]
+    },
+    {
+     "schema_version": "1.9.2",
+     "id": "GHSA-955h-xwp6-26x3",
+     "published": "2026-12-01T18:39:28Z",
+     "modified": "2026-12-01T19:00:04.185334226Z",
+     "summary": "SiYuan Publish service exposes block memos to Readers",
+     "details": "### Impact\n\nThe SiYuan Publish service could include editor-authored block memos in rendered block responses sent to Readers. Visitors could also receive those memos when Publish authentication was disabled. This exposed private memo text associated with blocks the visitor could already read.\n\n### Affected versions and fix\n\nStable releases through 3.8.11 are affected. The 3.8.12 previews through alpha.3 and builds from the v3.9.0-alpha.1 source tag also predate the fix.\n\nThe fix targets SiYuan 3.8.12. Publish rendering omits block memos and inline memo text from Reader responses while preserving the visible document content. Administrator editing continues to show the original memos.\n\n[Security fix commit](https://github.com/siyuan-note/siyuan/commit/b54e69e74e6395e5382e65ff6545beec091fe541)",
+     "affected": [
+      {
+       "package": {
+        "name": "github.com/siyuan-note/siyuan/kernel",
+        "ecosystem": "Go",
+        "purl": "pkg:golang/github.com/siyuan-note/siyuan/kernel"
+       },
+       "ranges": [
+        {
+         "type": "SEMVER",
+         "events": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "0.0.0-20261122171300-b54e69e74e63"
+          }
+         ]
+        }
+       ],
+       "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-955h-xwp6-26x3/GHSA-955h-xwp6-26x3.json"
+       }
+      }
+     ],
+     "references": [
+      {
+       "type": "WEB",
+       "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-955h-xwp6-26x3"
+      },
+      {
+       "type": "WEB",
+       "url": "https://github.com/siyuan-note/siyuan/commit/b54e69e74e6395e5382e65ff6545beec091fe541"
+      },
+      {
+       "type": "PACKAGE",
+       "url": "https://github.com/siyuan-note/siyuan"
+      }
+     ],
+     "database_specific": {
+      "cwe_ids": [
+       "CWE-200"
+      ],
+      "github_reviewed": true,
+      "github_reviewed_at": "2026-12-01T18:39:28Z",
+      "nvd_published_at": null,
+      "severity": "MODERATE"
+     },
+     "severity": [
+      {
+       "type": "CVSS_V3",
+       "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ghsa": [
+  {
+   "ghsa_id": "GHSA-35jh-r3h4-6jhm",
+   "cve_id": "CVE-2021-23337",
+   "url": "https://api.github.com/advisories/GHSA-35jh-r3h4-6jhm",
+   "html_url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+   "repository_advisory_url": null,
+   "summary": "Command Injection in lodash",
+   "description": "`lodash` versions prior to 4.17.21 are vulnerable to Command Injection via the template function.",
+   "type": "reviewed",
+   "severity": "high",
+   "source_code_location": "",
+   "identifiers": [
+    {
+     "value": "GHSA-35jh-r3h4-6jhm",
+     "type": "GHSA"
+    },
+    {
+     "value": "CVE-2021-23337",
+     "type": "CVE"
+    }
+   ],
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-23337",
+    "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c"
+   ],
+   "published_at": "2021-05-06T16:05:51Z",
+   "updated_at": "2026-10-01T02:55:38Z",
+   "github_reviewed_at": "2021-05-06T16:05:51Z",
+   "nvd_published_at": "2021-05-06T16:05:51Z",
+   "withdrawn_at": null,
+   "vulnerabilities": [
+    {
+     "package": {
+      "ecosystem": "npm",
+      "name": "lodash"
+     },
+     "vulnerable_version_range": "< 4.17.21",
+     "first_patched_version": "4.17.21",
+     "vulnerable_functions": [
+      "template"
+     ]
+    },
+    {
+     "package": {
+      "ecosystem": "npm",
+      "name": "lodash-es"
+     },
+     "vulnerable_version_range": "< 4.17.21",
+     "first_patched_version": "4.17.21",
+     "vulnerable_functions": []
+    },
+    {
+     "package": {
+      "ecosystem": "npm",
+      "name": "lodash.template"
+     },
+     "vulnerable_version_range": "<= 4.5.0",
+     "first_patched_version": null,
+     "vulnerable_functions": []
+    },
+    {
+     "package": {
+      "ecosystem": "rubygems",
+      "name": "lodash-rails"
+     },
+     "vulnerable_version_range": "< 4.17.21",
+     "first_patched_version": "4.17.21",
+     "vulnerable_functions": []
+    }
+   ],
+   "cvss": {
+    "vector_string": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "score": 7.2
+   },
+   "cvss_severities": {
+    "cvss_v3": {
+     "vector_string": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+     "score": 7.2
+    },
+    "cvss_v4": {
+     "vector_string": null,
+     "score": null
+    }
+   },
+   "epss": [
+    {
+     "percentage": 0.0123,
+     "percentile": 0.81
+    }
+   ],
+   "cwes": [
+    {
+     "cwe_id": "CWE-77",
+     "name": "x"
+    },
+    {
+     "cwe_id": "CWE-94",
+     "name": "x"
+    }
+   ],
+   "credits": []
+  },
+  {
+   "ghsa_id": "GHSA-jfh8-c2jp-5v3q",
+   "cve_id": "CVE-2021-44228",
+   "url": "https://api.github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+   "html_url": "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+   "repository_advisory_url": null,
+   "summary": "Remote code injection in Log4j",
+   "description": "Log4j versions prior to 2.16.0 are subject to a remote code execution vulnerability via the ldap JNDI parser.",
+   "type": "reviewed",
+   "severity": "critical",
+   "source_code_location": "",
+   "identifiers": [
+    {
+     "value": "GHSA-jfh8-c2jp-5v3q",
+     "type": "GHSA"
+    },
+    {
+     "value": "CVE-2021-44228",
+     "type": "CVE"
+    }
+   ],
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+    "https://github.com/apache/logging-log4j2/pull/608"
+   ],
+   "published_at": "2021-12-10T00:40:56Z",
+   "updated_at": "2026-10-05T19:37:02Z",
+   "github_reviewed_at": "2021-12-10T00:40:56Z",
+   "nvd_published_at": "2021-12-10T00:40:56Z",
+   "withdrawn_at": null,
+   "vulnerabilities": [
+    {
+     "package": {
+      "ecosystem": "maven",
+      "name": "org.apache.logging.log4j:log4j-core"
+     },
+     "vulnerable_version_range": ">= 2.13.0, < 2.15.0",
+     "first_patched_version": "2.15.0",
+     "vulnerable_functions": []
+    },
+    {
+     "package": {
+      "ecosystem": "maven",
+      "name": "org.apache.logging.log4j:log4j-core"
+     },
+     "vulnerable_version_range": ">= 2.0-beta9, < 2.3.1",
+     "first_patched_version": "2.3.1",
+     "vulnerable_functions": []
+    },
+    {
+     "package": {
+      "ecosystem": "maven",
+      "name": "org.apache.logging.log4j:log4j-core"
+     },
+     "vulnerable_version_range": ">= 2.4, < 2.12.2",
+     "first_patched_version": "2.12.2",
+     "vulnerable_functions": []
+    }
+   ],
+   "cvss": {
+    "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "score": 10.0
+   },
+   "cvss_severities": {
+    "cvss_v3": {
+     "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+     "score": 10.0
+    },
+    "cvss_v4": {
+     "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+     "score": 10.0
+    }
+   },
+   "epss": [
+    {
+     "percentage": 0.0123,
+     "percentile": 0.81
+    }
+   ],
+   "cwes": [
+    {
+     "cwe_id": "CWE-20",
+     "name": "x"
+    },
+    {
+     "cwe_id": "CWE-502",
+     "name": "x"
+    },
+    {
+     "cwe_id": "CWE-917",
+     "name": "x"
+    }
+   ],
+   "credits": []
+  }
+ ],
+ "nvd": [
+  {
+   "id": "CVE-2018-25032",
+   "sourceIdentifier": "cve@mitre.org",
+   "published": "2022-03-25T09:15:08.187",
+   "lastModified": "2026-10-14T07:16:44.293",
+   "vulnStatus": "Modified",
+   "cveTags": [],
+   "descriptions": [
+    {
+     "lang": "en",
+     "value": "zlib before 1.2.12 allows memory corruption when deflating (i.e., when compressing) if the input has many distant matches."
+    },
+    {
+     "lang": "es",
+     "value": "zlib versiones anteriores a 1.2.12 permite la corrupci\u00f3n de memoria al desinflar (es decir, al comprimir) si la entrada tiene muchas coincidencias distantes"
+    }
+   ],
+   "affected": [
+    {
+     "source": "cve@mitre.org",
+     "affectedData": [
+      {
+       "vendor": "n/a",
+       "product": "n/a",
+       "versions": [
+        {
+         "version": "n/a",
+         "status": "affected"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+     "affectedData": [
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SINAMICS PERFECT HARMONY GH180",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "*",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIPLUS S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "cvssMetricV31": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "cvssData": {
+       "version": "3.1",
+       "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "baseScore": 7.5,
+       "baseSeverity": "HIGH",
+       "attackVector": "NETWORK",
+       "attackComplexity": "LOW",
+       "privilegesRequired": "NONE",
+       "userInteraction": "NONE",
+       "scope": "UNCHANGED",
+       "confidentialityImpact": "NONE",
+       "integrityImpact": "NONE",
+       "availabilityImpact": "HIGH"
+      },
+      "exploitabilityScore": 3.9,
+      "impactScore": 3.6
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "cvssData": {
+       "version": "3.1",
+       "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+       "baseScore": 7.5,
+       "baseSeverity": "HIGH",
+       "attackVector": "NETWORK",
+       "attackComplexity": "LOW",
+       "privilegesRequired": "NONE",
+       "userInteraction": "NONE",
+       "scope": "UNCHANGED",
+       "confidentialityImpact": "NONE",
+       "integrityImpact": "NONE",
+       "availabilityImpact": "HIGH"
+      },
+      "exploitabilityScore": 3.9,
+      "impactScore": 3.6
+     }
+    ],
+    "cvssMetricV2": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "cvssData": {
+       "version": "2.0",
+       "vectorString": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+       "baseScore": 5.0,
+       "accessVector": "NETWORK",
+       "accessComplexity": "LOW",
+       "authentication": "NONE",
+       "confidentialityImpact": "NONE",
+       "integrityImpact": "NONE",
+       "availabilityImpact": "PARTIAL"
+      },
+      "baseSeverity": "MEDIUM",
+      "exploitabilityScore": 10.0,
+      "impactScore": 2.9,
+      "acInsufInfo": false,
+      "obtainAllPrivilege": false,
+      "obtainUserPrivilege": false,
+      "obtainOtherPrivilege": false,
+      "userInteractionRequired": false
+     }
+    ],
+    "ssvcV203": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "ssvcData": {
+       "timestamp": "2025-04-23T13:30:25.795648Z",
+       "id": "CVE-2018-25032",
+       "options": [
+        {
+         "exploitation": "poc"
+        },
+        {
+         "automatable": "yes"
+        },
+        {
+         "technicalImpact": "partial"
+        }
+       ],
+       "role": "CISA Coordinator",
+       "version": "2.0.3"
+      }
+     }
+    ]
+   },
+   "weaknesses": [
+    {
+     "source": "nvd@nist.gov",
+     "type": "Primary",
+     "description": [
+      {
+       "lang": "en",
+       "value": "CWE-787"
+      }
+     ]
+    },
+    {
+     "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+     "type": "Secondary",
+     "description": [
+      {
+       "lang": "en",
+       "value": "CWE-787"
+      }
+     ]
+    }
+   ],
+   "configurations": [
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:nokogiri:nokogiri:*:*:*:*:*:ruby:*:*",
+         "versionEndExcluding": "1.13.4",
+         "matchCriteriaId": "57E74758-D6C1-4C5F-B471-D4028BAEF97C"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "3.7.0",
+         "versionEndExcluding": "3.7.14",
+         "matchCriteriaId": "0743C1B3-D44D-4940-AAF4-25DEFB46AC74"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "3.8.0",
+         "versionEndExcluding": "3.8.14",
+         "matchCriteriaId": "5E28EB81-9BE6-4EC9-AC44-EFA4DDB0233F"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "3.9.0",
+         "versionEndExcluding": "3.9.13",
+         "matchCriteriaId": "D10062BC-7B79-46C6-9FF5-396AE56F4508"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "3.10.0",
+         "versionEndExcluding": "3.10.5",
+         "matchCriteriaId": "90CD96D5-4F6E-4733-A8D1-0771156CA2A2"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "A2572D17-1DE6-457B-99CC-64AFD54487EA"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "1.2.2.2",
+         "versionEndExcluding": "1.2.12",
+         "matchCriteriaId": "149842FE-9498-47E0-A8A3-B30BF505E1A4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+         "matchCriteriaId": "DEECE5FC-CACF-4496-A3E7-164736409252"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+         "matchCriteriaId": "07B237A9-69A3-4A9C-9DA0-4E06BD37AE73"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*",
+         "matchCriteriaId": "FA6FEEC2-9F11-4643-8827-749718254FED"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:fedoraproject:fedora:34:*:*:*:*:*:*:*",
+         "matchCriteriaId": "A930E247-0B43-43CB-98FF-6CE7B8189835"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+         "matchCriteriaId": "80E516C0-98A4-4ADE-B69F-66A772E2BAAA"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:fedoraproject:fedora:36:*:*:*:*:*:*:*",
+         "matchCriteriaId": "5C675112-476C-4D7C-BCB9-A2FB2D0BC9FD"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.15",
+         "versionEndExcluding": "10.15.7",
+         "matchCriteriaId": "DB8A73F8-3074-4B32-B9F6-343B6B1988C5"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:-:*:*:*:*:*:*",
+         "matchCriteriaId": "A654B8A2-FC30-4171-B0BB-366CD7ED4B6A"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2020:*:*:*:*:*:*",
+         "matchCriteriaId": "F12CC8B5-C1EB-419E-8496-B9A3864656AD"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2020-001:*:*:*:*:*:*",
+         "matchCriteriaId": "F1F4BF7F-90D4-4668-B4E6-B06F4070F448"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2020-005:*:*:*:*:*:*",
+         "matchCriteriaId": "7FD7176C-F4D1-43A7-9E49-BA92CA0D9980"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2020-007:*:*:*:*:*:*",
+         "matchCriteriaId": "2703DE0B-8A9E-4A9D-9AE8-028E22BF47CA"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-001:*:*:*:*:*:*",
+         "matchCriteriaId": "0F441A43-1669-478D-9EC8-E96882DE4F9F"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-002:*:*:*:*:*:*",
+         "matchCriteriaId": "D425C653-37A2-448C-BF2F-B684ADB08A26"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-003:*:*:*:*:*:*",
+         "matchCriteriaId": "A54D63B7-B92B-47C3-B1C5-9892E5873A98"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-006:*:*:*:*:*:*",
+         "matchCriteriaId": "012052B5-9AA7-4FD3-9C80-5F615330039D"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-007:*:*:*:*:*:*",
+         "matchCriteriaId": "50F21A3C-0AC3-48C5-A4F8-5A7B478875B4"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2021-008:*:*:*:*:*:*",
+         "matchCriteriaId": "8E974DC6-F7D9-4389-9AF9-863F6E419CE6"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2022-001:*:*:*:*:*:*",
+         "matchCriteriaId": "156A6382-2BD3-4882-90B2-8E7CF6659E17"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2022-002:*:*:*:*:*:*",
+         "matchCriteriaId": "20A2FDB2-6712-406A-9896-C0B44508B07D"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:mac_os_x:10.15.7:security_update_2022-003:*:*:*:*:*:*",
+         "matchCriteriaId": "49F537A0-DC42-4176-B22F-C80D179DD99D"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "11.0",
+         "versionEndExcluding": "11.6.6",
+         "matchCriteriaId": "09A6345C-D813-43BA-B12E-789C80653F86"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "12.0.0",
+         "versionEndExcluding": "12.4",
+         "matchCriteriaId": "56A8A170-44A7-4334-88B0-CB4413E28E53"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.3.0",
+         "versionEndExcluding": "10.3.36",
+         "matchCriteriaId": "D5048A61-025A-46D4-AA1D-17C20FD193C0"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.4.0",
+         "versionEndExcluding": "10.4.26",
+         "matchCriteriaId": "76F49D8B-E293-475B-A190-E55F2586EB74"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.5.0",
+         "versionEndExcluding": "10.5.17",
+         "matchCriteriaId": "144984F5-B5E4-4890-B84C-0BD4EBD1A575"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.6.0",
+         "versionEndExcluding": "10.6.9",
+         "matchCriteriaId": "9397E948-E3C7-4AE0-AB59-D8DF6DC0F85A"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.7.0",
+         "versionEndExcluding": "10.7.5",
+         "matchCriteriaId": "3E60C79C-A7E6-4AEF-AD29-38BC63149C60"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.8.0",
+         "versionEndExcluding": "10.8.4",
+         "matchCriteriaId": "EB9F7573-E888-42B6-8B57-CAF26300CC16"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:mariadb:mariadb:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "10.9.0",
+         "versionEndExcluding": "10.9.2",
+         "matchCriteriaId": "9FD7E579-DE84-4D5D-A959-AC4C959A7020"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:vmware_vsphere:*:*",
+         "matchCriteriaId": "3A756737-1CC4-42C2-A4DF-E1C893B4E2D5"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:e-series_santricity_os_controller:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "11.0.0",
+         "versionEndIncluding": "11.70.2",
+         "matchCriteriaId": "8C5DA53D-744B-4087-AEA9-257F18949E4D"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:management_services_for_element_software:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "86B51137-28D9-41F2-AFA2-3CC22B4954D1"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:oncommand_workflow_automation:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "5735E553-9731-4AAC-BCFF-989377F817B3"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:ontap_select_deploy_administration_utility:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "E7CF3019-975D-40BB-A8A4-894E62BD3797"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:h:netapp:hci_compute_node:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "AD7447BC-F315-4298-A822-549942FC118B"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "6770B6C3-732E-4E22-BF1C-2D2FD610061C"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "9F9C8C20-42EB-4AB5-BD97-212DEB070C43"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "7FFF7106-ED78-49BA-9EC5-B889E3685D53"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "E63D8B0F-006E-4801-BF9D-1C001BBFB4F9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "56409CEC-5A1E-4450-AA42-641E459CC2AF"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "B06F4839-D16A-4A61-9BB5-55B13F41E47F"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h410s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "D0B4AD8A-F172-4558-AEC6-FF424BA2D912"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h410s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "8497A4C9-8474-4A62-8331-3FE862ED4098"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h410c_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "234DEFE0-5CE5-4B0A-96B8-5D227CB8ED31"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h410c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "CDDF61B7-EC5C-467C-B710-B89F502CD04F"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:siemens:scalance_sc622-2c_firmware:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "3.0",
+         "matchCriteriaId": "21A75847-54F1-453A-82D7-B6D2CB2DE7AA"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:siemens:scalance_sc622-2c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "50FEE5FA-B141-4E5F-8673-363089262530"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:siemens:scalance_sc626-2c_firmware:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "3.0",
+         "matchCriteriaId": "ECCD4A67-EA4B-47C7-83F8-5CCC18BC3C94"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:siemens:scalance_sc626-2c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "EAC3EE40-4398-4337-B40E-8AACDF225BBF"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:siemens:scalance_sc632-2c_firmware:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "3.0",
+         "matchCriteriaId": "E00E02E5-109C-44E7-8C20-BFEE7C739ADC"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:siemens:scalance_sc632-2c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "8A79836B-5EC1-40AF-8A57-9657EF6758E5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:siemens:scalance_sc636-2c_firmware:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "3.0",
+         "matchCriteriaId": "E1BC85A6-386C-43E9-9266-50F8C53C7362"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:siemens:scalance_sc636-2c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "FCB9BD17-7F1F-42E9-831F-EB907F9BC214"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:siemens:scalance_sc642-2c_firmware:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "3.0",
+         "matchCriteriaId": "6ACE6C40-E0BB-4D65-A76E-BCCA262AF2FD"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:siemens:scalance_sc642-2c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "10C7D54A-27B4-4195-8131-DD5380472A75"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:siemens:scalance_sc646-2c_firmware:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "3.0",
+         "matchCriteriaId": "9BFAB0B9-3C01-4066-B9CD-5A7C4A66AA3C"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:siemens:scalance_sc646-2c:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "E54AF1E6-0E52-447C-8946-18716D30EBE2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:6.45:*:*:*:*:*:*:*",
+         "matchCriteriaId": "850B5359-7804-406B-9DC9-D22D65ACEE40"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:7.52:*:*:*:*:*:*:*",
+         "matchCriteriaId": "5522AD81-A23E-47D3-82E4-6D71ECEB1DBD"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:8.60:*:*:*:*:*:*:*",
+         "matchCriteriaId": "6AC61C25-871B-4F6F-A5F0-77359F373681"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:11.54:*:*:*:*:*:*:*",
+         "matchCriteriaId": "12A59E25-5ED3-4A6D-95F6-45750866E0D5"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:13.46:*:*:*:*:*:*:*",
+         "matchCriteriaId": "FC0DC492-706E-42FE-8757-71873B53C417"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:15.38:*:*:*:*:*:*:*",
+         "matchCriteriaId": "C1441FE9-45C5-46C4-BF78-FD5D30F9C80C"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:azul:zulu:17.32:*:*:*:*:*:*:*",
+         "matchCriteriaId": "28D25E37-5479-4876-B46C-28FF87384852"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:goto:gotoassist:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "11.9.18",
+         "matchCriteriaId": "BB7FB2D7-6D53-4D9C-865A-4DFC8BC82218"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "url": "http://seclists.org/fulldisclosure/2022/May/33",
+     "source": "cve@mitre.org",
+     "tags": [
+      "Mailing List",
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "http://seclists.org/fulldisclosure/2022/May/35",
+     "source": "cve@mitre.org",
+     "tags": [
+      "Mailing List",
+      "Third Party Advisory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2022-37434",
+   "sourceIdentifier": "cve@mitre.org",
+   "published": "2022-08-05T07:15:07.240",
+   "lastModified": "2026-10-14T18:17:03.630",
+   "vulnStatus": "Modified",
+   "cveTags": [],
+   "descriptions": [
+    {
+     "lang": "en",
+     "value": "zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only applications that call inflateGetHeader are affected. Some common applications bundle the affected zlib source code but may be unable to call inflateGetHeader (e.g., see the nodejs/node reference)."
+    },
+    {
+     "lang": "es",
+     "value": "zlib versiones hasta 1.2.12, presenta una lectura excesiva de b\u00fafer en la regi\u00f3n heap de la memoria o desbordamiento de b\u00fafer en el archivo inflate.c por medio de un campo extra del encabezado gzip. NOTA: s\u00f3lo est\u00e1n afectadas las aplicaciones que llaman a inflateGetHeader. Algunas aplicaciones comunes agrupan el c\u00f3digo fuente de zlib afectado pero pueden ser incapaces de llamar a inflateGetHeader (por ejemplo, v\u00e9ase la referencia nodejs/node)"
+    }
+   ],
+   "affected": [
+    {
+     "source": "cve@mitre.org",
+     "affectedData": [
+      {
+       "vendor": "n/a",
+       "product": "n/a",
+       "versions": [
+        {
+         "version": "n/a",
+         "status": "unknown"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+     "affectedData": [
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIPLUS S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX MX5000",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX MX5000RE",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1400",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1500",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1501",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1510",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1511",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1512",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1524",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX1536",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "RUGGEDCOM ROX RX5000",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "V2.17.0",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "cvssMetricV31": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "cvssData": {
+       "version": "3.1",
+       "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "baseScore": 9.8,
+       "baseSeverity": "CRITICAL",
+       "attackVector": "NETWORK",
+       "attackComplexity": "LOW",
+       "privilegesRequired": "NONE",
+       "userInteraction": "NONE",
+       "scope": "UNCHANGED",
+       "confidentialityImpact": "HIGH",
+       "integrityImpact": "HIGH",
+       "availabilityImpact": "HIGH"
+      },
+      "exploitabilityScore": 3.9,
+      "impactScore": 5.9
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "cvssData": {
+       "version": "3.1",
+       "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "baseScore": 9.8,
+       "baseSeverity": "CRITICAL",
+       "attackVector": "NETWORK",
+       "attackComplexity": "LOW",
+       "privilegesRequired": "NONE",
+       "userInteraction": "NONE",
+       "scope": "UNCHANGED",
+       "confidentialityImpact": "HIGH",
+       "integrityImpact": "HIGH",
+       "availabilityImpact": "HIGH"
+      },
+      "exploitabilityScore": 3.9,
+      "impactScore": 5.9
+     }
+    ],
+    "ssvcV203": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "ssvcData": {
+       "timestamp": "2024-01-30T19:09:35.264575Z",
+       "id": "CVE-2022-37434",
+       "options": [
+        {
+         "exploitation": "poc"
+        },
+        {
+         "automatable": "no"
+        },
+        {
+         "technicalImpact": "partial"
+        }
+       ],
+       "role": "CISA Coordinator",
+       "version": "2.0.3"
+      }
+     }
+    ]
+   },
+   "weaknesses": [
+    {
+     "source": "nvd@nist.gov",
+     "type": "Primary",
+     "description": [
+      {
+       "lang": "en",
+       "value": "CWE-787"
+      }
+     ]
+    },
+    {
+     "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+     "type": "Secondary",
+     "description": [
+      {
+       "lang": "en",
+       "value": "CWE-120"
+      }
+     ]
+    }
+   ],
+   "configurations": [
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*",
+         "versionEndIncluding": "1.2.12",
+         "matchCriteriaId": "59A031AE-1A48-4E95-A632-B0CBD2A8048D"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:fedoraproject:fedora:35:*:*:*:*:*:*:*",
+         "matchCriteriaId": "80E516C0-98A4-4ADE-B69F-66A772E2BAAA"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:fedoraproject:fedora:36:*:*:*:*:*:*:*",
+         "matchCriteriaId": "5C675112-476C-4D7C-BCB9-A2FB2D0BC9FD"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:fedoraproject:fedora:37:*:*:*:*:*:*:*",
+         "matchCriteriaId": "E30D0E6F-4AE8-4284-8716-991DFA48CC5D"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+         "matchCriteriaId": "07B237A9-69A3-4A9C-9DA0-4E06BD37AE73"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:vmware_vsphere:*:*",
+         "matchCriteriaId": "3A756737-1CC4-42C2-A4DF-E1C893B4E2D5"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:active_iq_unified_manager:-:*:*:*:*:windows:*:*",
+         "matchCriteriaId": "B55E8D50-99B4-47EC-86F9-699B67D473CE"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:hci:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "8A6E548F-62E9-40CB-85DA-FDAA0F0096C6"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:management_services_for_element_software:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "86B51137-28D9-41F2-AFA2-3CC22B4954D1"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:oncommand_workflow_automation:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "5735E553-9731-4AAC-BCFF-989377F817B3"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:ontap_select_deploy_administration_utility:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "E7CF3019-975D-40BB-A8A4-894E62BD3797"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:netapp:storagegrid:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "8ADFF451-740F-4DBA-BD23-3881945D3E40"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:h:netapp:hci_compute_node:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "AD7447BC-F315-4298-A822-549942FC118B"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h300s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "6770B6C3-732E-4E22-BF1C-2D2FD610061C"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h300s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "9F9C8C20-42EB-4AB5-BD97-212DEB070C43"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h500s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "7FFF7106-ED78-49BA-9EC5-B889E3685D53"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h500s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "E63D8B0F-006E-4801-BF9D-1C001BBFB4F9"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "56409CEC-5A1E-4450-AA42-641E459CC2AF"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "B06F4839-D16A-4A61-9BB5-55B13F41E47F"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "operator": "AND",
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:netapp:h700s_firmware:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "56409CEC-5A1E-4450-AA42-641E459CC2AF"
+        }
+       ]
+      },
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": false,
+         "criteria": "cpe:2.3:h:netapp:h700s:-:*:*:*:*:*:*:*",
+         "matchCriteriaId": "B06F4839-D16A-4A61-9BB5-55B13F41E47F"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:ipados:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "15.7.1",
+         "matchCriteriaId": "46D91788-9173-4FA2-A956-18286461B859"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "15.7.1",
+         "matchCriteriaId": "0C42DEF1-164C-42F0-932E-A6B2F4CD8557"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "16.0",
+         "versionEndExcluding": "16.1",
+         "matchCriteriaId": "707AECD3-BB9B-4AFA-8D87-FDFB79A9EB89"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "11.0",
+         "versionEndExcluding": "11.7.1",
+         "matchCriteriaId": "D832A844-E337-4151-83EF-FAEF32377223"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "12.0.0",
+         "versionEndExcluding": "12.6.1",
+         "matchCriteriaId": "5A9B7134-E932-4E1C-81D8-A87C3FC1F685"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:o:apple:watchos:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "9.1",
+         "matchCriteriaId": "32BABE0E-193A-4A4D-96E9-84BB48649C9A"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "3.7.31",
+         "versionEndExcluding": "3.7.34",
+         "matchCriteriaId": "EFA72DD0-7FAB-4D00-8D9D-5F8527DB9995"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "3.11.0",
+         "versionEndExcluding": "3.11.22",
+         "matchCriteriaId": "1206C911-91FF-4E9A-820C-6635CAB523C1"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "4.3.0",
+         "versionEndExcluding": "4.3.16",
+         "matchCriteriaId": "39D11018-C7F4-4BCB-A295-5296F8CB8F0B"
+        },
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:stormshield:stormshield_network_security:*:*:*:*:*:*:*:*",
+         "versionStartIncluding": "4.6.0",
+         "versionEndExcluding": "4.6.3",
+         "matchCriteriaId": "DF87CF3B-17D9-4B12-86FD-DD1633177BA9"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "url": "http://seclists.org/fulldisclosure/2022/Oct/37",
+     "source": "cve@mitre.org",
+     "tags": [
+      "Mailing List",
+      "Third Party Advisory"
+     ]
+    },
+    {
+     "url": "http://seclists.org/fulldisclosure/2022/Oct/38",
+     "source": "cve@mitre.org",
+     "tags": [
+      "Mailing List",
+      "Third Party Advisory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CVE-2023-45853",
+   "sourceIdentifier": "cve@mitre.org",
+   "published": "2023-10-14T02:15:09.323",
+   "lastModified": "2026-10-15T00:16:39.750",
+   "vulnStatus": "Modified",
+   "cveTags": [],
+   "descriptions": [
+    {
+     "lang": "en",
+     "value": "MiniZip in zlib through 1.3 has an integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_64 via a long filename, comment, or extra field. NOTE: MiniZip is not a supported part of the zlib product. NOTE: pyminizip through 0.2.6 is also vulnerable because it bundles an affected zlib version, and exposes the applicable MiniZip code through its compress API."
+    },
+    {
+     "lang": "es",
+     "value": "MiniZip en zlib hasta 1.3 tiene un desbordamiento de enteros y un desbordamiento de b\u00fafer basado en mont\u00f3n resultante en zipOpenNewFileInZip4_64 a trav\u00e9s de un nombre de archivo largo, un comentario o un campo adicional. NOTA: MiniZip no es una parte compatible del producto zlib."
+    }
+   ],
+   "affected": [
+    {
+     "source": "cve@mitre.org",
+     "affectedData": [
+      {
+       "vendor": "n/a",
+       "product": "n/a",
+       "versions": [
+        {
+         "version": "n/a",
+         "status": "affected"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+     "affectedData": [
+      {
+       "vendor": "zlib",
+       "product": "zlib",
+       "defaultStatus": "unknown",
+       "cpes": [
+        "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*"
+       ],
+       "versions": [
+        {
+         "version": "0",
+         "lessThan": "1.3",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "source": "0b142b55-0307-4c5a-b3c9-f314f3fb7c5e",
+     "affectedData": [
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIMATIC S7-1500 CPU 1518F-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      },
+      {
+       "vendor": "Siemens",
+       "product": "SIPLUS S7-1500 CPU 1518-4 PN/DP MFP",
+       "defaultStatus": "unknown",
+       "versions": [
+        {
+         "version": "V3.1.0",
+         "lessThan": "V3.1.5",
+         "versionType": "custom",
+         "status": "affected"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "metrics": {
+    "cvssMetricV31": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "cvssData": {
+       "version": "3.1",
+       "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+       "baseScore": 9.8,
+       "baseSeverity": "CRITICAL",
+       "attackVector": "NETWORK",
+       "attackComplexity": "LOW",
+       "privilegesRequired": "NONE",
+       "userInteraction": "NONE",
+       "scope": "UNCHANGED",
+       "confidentialityImpact": "HIGH",
+       "integrityImpact": "HIGH",
+       "availabilityImpact": "HIGH"
+      },
+      "exploitabilityScore": 3.9,
+      "impactScore": 5.9
+     },
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "type": "Secondary",
+      "cvssData": {
+       "version": "3.1",
+       "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+       "baseScore": 8.8,
+       "baseSeverity": "HIGH",
+       "attackVector": "NETWORK",
+       "attackComplexity": "LOW",
+       "privilegesRequired": "NONE",
+       "userInteraction": "REQUIRED",
+       "scope": "UNCHANGED",
+       "confidentialityImpact": "HIGH",
+       "integrityImpact": "HIGH",
+       "availabilityImpact": "HIGH"
+      },
+      "exploitabilityScore": 2.8,
+      "impactScore": 5.9
+     }
+    ],
+    "ssvcV203": [
+     {
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "ssvcData": {
+       "timestamp": "2024-07-19T03:55:37.318179Z",
+       "id": "CVE-2023-45853",
+       "options": [
+        {
+         "exploitation": "none"
+        },
+        {
+         "automatable": "no"
+        },
+        {
+         "technicalImpact": "total"
+        }
+       ],
+       "role": "CISA Coordinator",
+       "version": "2.0.3"
+      }
+     }
+    ]
+   },
+   "weaknesses": [
+    {
+     "source": "nvd@nist.gov",
+     "type": "Primary",
+     "description": [
+      {
+       "lang": "en",
+       "value": "CWE-190"
+      }
+     ]
+    },
+    {
+     "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+     "type": "Secondary",
+     "description": [
+      {
+       "lang": "en",
+       "value": "CWE-190"
+      }
+     ]
+    }
+   ],
+   "configurations": [
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:zlib:zlib:*:*:*:*:*:*:*:*",
+         "versionEndExcluding": "1.3.1",
+         "matchCriteriaId": "D9777259-9187-4F85-AF5A-48C12FD65A2F"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "operator": "OR",
+       "negate": false,
+       "cpeMatch": [
+        {
+         "vulnerable": true,
+         "criteria": "cpe:2.3:a:smihica:pyminizip:*:*:*:*:*:python:*:*",
+         "versionEndIncluding": "0.2.6",
+         "matchCriteriaId": "5C7D42DB-C5AE-41AF-A6DB-A9B12E064DDE"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2023/10/20/9",
+     "source": "cve@mitre.org",
+     "tags": [
+      "Mailing List"
+     ]
+    },
+    {
+     "url": "http://www.openwall.com/lists/oss-security/2024/01/24/10",
+     "source": "cve@mitre.org",
+     "tags": [
+      "Mailing List"
+     ]
+    }
+   ]
+  }
+ ]
+}

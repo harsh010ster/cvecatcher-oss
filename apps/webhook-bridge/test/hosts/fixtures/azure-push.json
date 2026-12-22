@@ -1,0 +1,5 @@
+{"subscriptionId":"00000000-0000-0000-0000-000000000000","notificationId":3,"id":"03c164c2-8912-4d5e-8009-3707d5f83734","eventType":"git.push","publisherId":"tfs",
+ "resource":{"refUpdates":[{"name":"refs/heads/main","oldObjectId":"1111111111111111111111111111111111111111","newObjectId":"2222222222222222222222222222222222222222"}],
+  "repository":{"id":"278d5cd2","name":"api","url":"https://dev.azure.com/AcmeOrg/_apis/git/repositories/278d5cd2","project":{"id":"6ce954b1","name":"Payments"},"defaultBranch":"refs/heads/main","remoteUrl":"https://dev.azure.com/AcmeOrg/Payments/_git/api"},
+  "pushId":14,"date":"2026-01-01T00:00:00Z"},
+ "resourceContainers":{"collection":{"id":"c12d0eb8"},"account":{"id":"f844ec47"},"project":{"id":"6ce954b1"}}}

@@ -1,0 +1,29 @@
+[package]
+name = "app_terminal"
+version = "0.25.1-dev"
+edition.workspace = true
+
+[dependencies]
+memmap2 = "0.9"
+rustix-openpty = { package = "rustix", version = "1.0.0", default-features = false, features = ["pty"] }
+serde = { workspace = true, optional = true }
+libc.workspace = true
+app_config = { path = "../app_config", version = "0.2.3" }
+x11-clipboard = { git = "https://github.com/example/x11-clipboard", rev = "abc" }
+private-crate = { version = "1", registry = "my-registry" }
+
+[dependencies.bytes]
+version = ">=1.2, <1.11"
+
+[dev-dependencies]
+memmap2 = "0.9"
+tempfile = "3.12"
+
+[build-dependencies]
+cc = "~1.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation"] }
+
+[target.'cfg(unix)'.dev-dependencies]
+nix = "0.29"

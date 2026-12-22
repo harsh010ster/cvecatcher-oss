@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "cvecatcher.fullname" . }}-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.labels" . | nindent 4 }}
+data:
+  # Non-secret, install-wide settings. Secrets are referenced via secretKeyRef in the pod spec.
+  VC_HOSTING_SHAPE: "A"
+  VC_RELEASE: {{ .Release.Name | quote }}
+  VC_CHART_VERSION: {{ .Chart.Version | quote }}
+  VC_TEMPORAL_CODEC_ENDPOINT: {{ .Values.temporal.codecEndpoint | quote }}
+  {{- if .Values.webhookBridge.enabled }}
+  VC_WEBHOOK_PUBLIC_HOST: {{ .Values.ingress.webhooks.host | quote }}
+  {{- end }}
+  {{- if .Values.api.enabled }}
+  VC_API_URL: {{ printf "http://%s-api.%s.svc:%v" (include "cvecatcher.fullname" .) .Release.Namespace .Values.api.service.port | quote }}
+  {{- end }}

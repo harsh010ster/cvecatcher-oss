@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "products/*"
+  - "apps/*"
+onlyBuiltDependencies:
+  - esbuild
+  - "@temporalio/core-bridge"
+  - "@swc/core"
+  - protobufjs

@@ -1,0 +1,53 @@
+cvecatcher
+Copyright 2026 The cvecatcher authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Test data from other projects
+=============================
+apps/cli/test/golden/ and packages/*/test/ hold manifests and lockfiles (no source code) copied unchanged from these
+open-source repositories, at the commit named in each case's SOURCE file. They are used only as test input. Each file
+stays under the licence of its project:
+
+  Alacritty                 https://github.com/alacritty/alacritty              Apache-2.0 or MIT
+  containerd                https://github.com/containerd/containerd            Apache-2.0
+  Fresh                     https://github.com/denoland/fresh                   MIT
+  Apache Dubbo              https://github.com/apache/dubbo                     Apache-2.0
+  Excalidraw                https://github.com/excalidraw/excalidraw            MIT
+  Hono                      https://github.com/honojs/hono                      MIT
+  Now in Android            https://github.com/android/nowinandroid             Apache-2.0
+  Flow Launcher             https://github.com/Flow-Launcher/Flow.Launcher      MIT
+  Open Live Writer          https://github.com/OpenLiveWriter/OpenLiveWriter    MIT
+  Pipenv                    https://github.com/pypa/pipenv                      MIT
+  Prometheus                https://github.com/prometheus/prometheus            Apache-2.0
+  Full Stack FastAPI        https://github.com/fastapi/full-stack-fastapi-template  MIT
+  Healthchecks              https://github.com/healthchecks/healthchecks        BSD-3-Clause
+  PDM                       https://github.com/pdm-project/pdm                  MIT
+  Saleor                    https://github.com/saleor/saleor                    BSD-3-Clause
+  renv                      https://github.com/rstudio/renv                     MIT
+  Apache Superset           https://github.com/apache/superset                  Apache-2.0
+
+Bundled files
+=============
+  apps/web/src/client/fonts/                 Sora font, SIL Open Font License 1.1 (OFL.txt next to it)
+  products/comply/test/sbom/schemas/         CycloneDX schemas (Apache-2.0) and the SPDX 2.3 schema (CC-BY-3.0), test only
+  packages/inventory/src/vendored/data/      hashes of files in public open-source releases, made by tools/fingerprint-index;
+                                             it holds no code from those projects
+
+Advisory data
+=============
+Recorded advisories in the tests (osv/*.zip and fixtures) come from OSV (https://osv.dev), which publishes records of
+other databases under their own licences, among them:
+
+  GitHub Advisory Database, Python Packaging Advisory Database, Go Vulnerability Database, Rocky Linux: CC-BY-4.0 or
+  the licence stated by each database
+  Debian Security Tracker, Alpine secdb, RustSec, OSS-Fuzz and others: see https://google.github.io/osv.dev/data/
+
+CISA KEV and NVD data are works of the US government. EPSS scores are published by FIRST (https://www.first.org/epss).
+This product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+At run time cvecatcher downloads this data from its sources; it is not part of the program.
+
+Software
+========
+THIRD_PARTY_NOTICES.txt lists the npm packages and programs that ship in the container images, with their licences.

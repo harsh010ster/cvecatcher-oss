@@ -1,0 +1,2 @@
+{"repository":{"full_name":"acme-ws/api","workspace":{"slug":"acme-ws"}},
+ "pullrequest":{"id":12,"title":"Upgrade lodash","description":"__BODY__","state":"MERGED","source":{"branch":{"name":"cvecatcher/lodash-4.17.21"}},"destination":{"branch":{"name":"main"}}}}

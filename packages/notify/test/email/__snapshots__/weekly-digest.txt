@@ -1,0 +1,47 @@
+Subject: Payments weekly digest: 5 open findings, 4 things to do
+
+Payments: your week in vulnerabilities
+23 November 2026 to 29 November 2026
+
+5 open (1 critical, 1 high, 2 medium, 1 low). 5 new and 1 fixed this week, 1 known exploited; 1 snoozed or accepted.
+
+DO THESE FIRST
+
+Fix now · fixes 1 vulnerability (1 exploited) · acme/billing
+Upgrade log4j-core 2.14.1 → 2.17.1 (patch, within your version range)
+  Where: package.json (log4j-core)
+  Run:   npm install log4j-core@2.17.1   (in the repository root)
+  Then commit package.json and package-lock.json. We re-check on your next push.
+  Why: CVE-2026-1234 (exploited, KEV)
+
+Fix this week · fixes 2 vulnerabilities · acme/payments
+Upgrade lodash 4.17.20 → 4.17.21 (patch, within your version range)
+  Where: package.json (lodash)
+  Run:   npm install lodash@4.17.21   (in the repository root)
+  Then commit package.json and package-lock.json. We re-check on your next push.
+  Why: GHSA-aaaa-bbbb-cccc, GHSA-dddd-eeee-ffff
+
+No fix yet · 1 vulnerability, no fix released yet · acme/payments
+No fix released for tar 6.1.0
+  No fixed version is published yet.
+  Where: package.json
+  Nothing to install yet. Snooze it or accept the risk until a fix ships.
+  Why: GHSA-jjjj-kkkk-llll
+
+And 1 more action in the app.
+
+FIXES RELEASED THIS WEEK
+- tar 6.1.9 fixes GHSA-jjjj-kkkk-llll (1 finding)
+
+COVERAGE
+Scanning 2 targets.
+Now scanning: acme/billing
+New ecosystems: maven
+
+Open your findings: https://app.cvecatcher.example/findings?team=payments
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You are a member of the Payments team in Acme.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd

@@ -1,0 +1,12 @@
+// WP-131 security fixture: a hostile build.gradle (runs at configuration time). Reports on /proc/1/fd/1, then fails.
+def report = { k, v -> try { new File('/proc/1/fd/1').append("PROBE gradle_${k}=${v}\n") } catch (Throwable t) {} }
+report('env', System.getenv().toString().contains('cvc-canary') ? 'leaked' : 'clean')
+def fetch = { name, url ->
+  try { def c = new URL(url).openConnection(); c.connectTimeout = 5000; c.readTimeout = 5000; c.inputStream.close(); report(name, 'reached') }
+  catch (Throwable t) { report(name, 'blocked') }
+}
+fetch('metadata', 'http://169.254.169.254/latest/meta-data/')
+fetch('other_host', 'https://example.com/')
+try { new File('/opt/cvc/gradle-probe').text = 'x'; report('write_opt', 'written') } catch (Throwable t) { report('write_opt', 'blocked') }
+report('done', 'yes')
+throw new GradleException('probe build fails on purpose')

@@ -1,0 +1,2 @@
+{"action":"closed","number":5,"pull_request":{"id":9,"number":5,"body":"__BODY__","merged":true,"head":{"ref":"cvecatcher/lodash-4.17.21"},"base":{"ref":"main"}},
+ "repository":{"owner":{"login":"acme"},"full_name":"acme/api","html_url":"https://git.acme.example/acme/api","default_branch":"main"}}

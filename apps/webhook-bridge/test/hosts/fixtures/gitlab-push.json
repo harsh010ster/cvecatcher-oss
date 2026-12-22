@@ -1,0 +1,4 @@
+{"object_kind":"push","event_name":"push","before":"1111111111111111111111111111111111111111","after":"2222222222222222222222222222222222222222","ref":"refs/heads/main","checkout_sha":"2222222222222222222222222222222222222222","user_id":4,"user_name":"Jane Doe","project_id":15,
+ "project":{"id":15,"name":"api","web_url":"https://gitlab.com/acme-group/backend/api","namespace":"backend","path_with_namespace":"acme-group/backend/api","default_branch":"main"},
+ "commits":[{"id":"2222222222222222222222222222222222222222","message":"bump deps","added":[],"modified":["package-lock.json"],"removed":[]}],"total_commits_count":1,
+ "repository":{"name":"api","homepage":"https://gitlab.com/acme-group/backend/api"}}

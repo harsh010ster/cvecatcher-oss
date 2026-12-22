@@ -1,0 +1,26 @@
+Subject: [High] CVE-2024-45590 in body-parser 1.19.0 (acme/shop)
+
+CVE-2024-45590 in body-parser 1.19.0
+
+acme/shop uses body-parser 1.19.0 (npm), which is affected by CVE-2024-45590.
+
+Priority: High (70/100)
+Fix:      Upgrade to 1.20.3
+Team:     Payments
+
+WHAT TO DO
+
+Fix this week · fixes 1 vulnerability · acme/shop
+Upgrade express 4.17.1 → 4.21.0 (which brings body-parser 1.20.3)
+  Where: web/package.json (express)
+  Brought in by express 4.17.1
+  Run:   npm install express@4.21.0   (in web)
+  Then commit package.json and package-lock.json. We re-check on your next push.
+  Why: CVE-2024-45590
+
+Open the finding: https://app.cvecatcher.example/findings/f-p
+
+--
+You are a member of the Payments team, which owns acme/shop.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd, 1 Example Street, 10115 Berlin, Germany

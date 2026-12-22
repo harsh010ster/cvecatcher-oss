@@ -1,0 +1,15 @@
+{
+  "name": "legacy",
+  "version": "1.0.0",
+  "lockfileVersion": 1,
+  "requires": true,
+  "dependencies": {
+    "lodash": { "version": "4.17.15" },
+    "request": {
+      "version": "2.88.0",
+      "requires": { "qs": "~6.5.2" },
+      "dependencies": { "qs": { "version": "6.5.2" } }
+    },
+    "local": { "version": "file:../local" }
+  }
+}

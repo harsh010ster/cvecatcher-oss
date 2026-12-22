@@ -1,0 +1,58 @@
+{
+ "GET https://proxy.golang.org/golang.org/x/crypto/@v/list": {
+  "status": 200,
+  "body": "v0.26.0\nv0.36.0\nv0.15.0\nv0.45.0\nv0.55.0\nv0.50.0\nv0.7.0\nv0.40.0\nv0.3.0\nv0.37.0\nv0.52.0\nv0.8.0\nv0.43.0\nv0.6.0\nv0.33.0\nv0.10.0\nv0.20.0\nv0.24.0\nv0.23.0\nv0.56.0\nv0.5.0\nv0.41.0\nv0.22.0\nv0.18.0\nv0.21.0\nv0.12.0\nv0.19.0\nv0.57.0\nv0.42.0\nv0.53.0\nv0.25.0\nv0.9.0\nv0.27.0\nv0.4.0\nv0.47.0\nv0.34.0\nv0.49.0\nv0.14.0\nv0.44.0\nv0.11.0\nv0.1.0\nv0.48.0\nv0.31.0\nv0.32.0\nv0.28.0\nv0.35.0\nv0.54.0\nv0.13.0\nv0.17.0\nv0.51.0\nv0.46.0\nv0.29.0\nv0.30.0\nv0.39.0\nv0.38.0\nv0.2.0\nv0.16.0\nv0.58.0\nv0.59.0\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/golang.org/x/crypto/@v/v0.59.0.mod": {
+  "status": 200,
+  "body": "module golang.org/x/crypto\n\ngo 1.26.0\n\nrequire (\n\tgolang.org/x/net v0.62.0 // tagx:ignore\n\tgolang.org/x/sys v0.50.0\n\tgolang.org/x/term v0.48.0\n)\n\nrequire golang.org/x/text v0.44.0 // indirect\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/golang.org/x/net/@v/list": {
+  "status": 200,
+  "body": "v0.26.0\nv0.36.0\nv0.15.0\nv0.45.0\nv0.55.0\nv0.50.0\nv0.7.0\nv0.40.0\nv0.3.0\nv0.37.0\nv0.52.0\nv0.8.0\nv0.43.0\nv0.6.0\nv0.33.0\nv0.10.0\nv0.20.0\nv0.24.0\nv0.23.0\nv0.56.0\nv0.60.0\nv0.5.0\nv0.41.0\nv0.22.0\nv0.18.0\nv0.21.0\nv0.12.0\nv0.19.0\nv0.57.0\nv0.42.0\nv0.53.0\nv0.25.0\nv0.9.0\nv0.27.0\nv0.4.0\nv0.47.0\nv0.34.0\nv0.49.0\nv0.14.0\nv0.44.0\nv0.11.0\nv0.1.0\nv0.48.0\nv0.31.0\nv0.32.0\nv0.62.0\nv0.28.0\nv0.35.0\nv0.61.0\nv0.54.0\nv0.13.0\nv0.17.0\nv0.51.0\nv0.46.0\nv0.29.0\nv0.30.0\nv0.63.0\nv0.39.0\nv0.38.0\nv0.2.0\nv0.16.0\nv0.58.0\nv0.59.0\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/golang.org/x/net/@v/v0.63.0.mod": {
+  "status": 200,
+  "body": "module golang.org/x/net\n\ngo 1.26.0\n\nrequire (\n\tgolang.org/x/crypto v0.59.0\n\tgolang.org/x/sys v0.50.0\n\tgolang.org/x/term v0.48.0\n\tgolang.org/x/text v0.44.0\n)\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/golang.org/x/text/@v/list": {
+  "status": 200,
+  "body": "v0.26.0\nv0.36.0\nv0.15.0\nv0.7.0\nv0.3.8\nv0.40.0\nv0.3.0\nv0.37.0\nv0.3.6\nv0.3.4\nv0.8.0\nv0.43.0\nv0.6.0\nv0.33.0\nv0.3.7\nv0.10.0\nv0.20.0\nv0.24.0\nv0.23.0\nv0.5.0\nv0.41.0\nv0.3.5\nv0.22.0\nv0.18.0\nv0.21.0\nv0.12.0\nv0.19.0\nv0.42.0\nv0.3.3\nv0.25.0\nv0.9.0\nv0.27.0\nv0.4.0\nv0.34.0\nv0.14.0\nv0.44.0\nv0.3.1\nv0.11.0\nv0.1.0\nv0.31.0\nv0.32.0\nv0.28.0\nv0.35.0\nv0.13.0\nv0.17.0\nv0.29.0\nv0.30.0\nv0.39.0\nv0.38.0\nv0.2.0\nv0.16.0\nv0.3.2\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/golang.org/x/text/@v/v0.44.0.mod": {
+  "status": 200,
+  "body": "module golang.org/x/text\n\ngo 1.26.0\n\nrequire golang.org/x/tools v0.52.0 // tagx:ignore\n\nrequire (\n\tgolang.org/x/mod v0.42.0 // indirect; tagx:ignore\n\tgolang.org/x/sync v0.25.0 // indirect\n)\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/google.golang.org/grpc/@v/list": {
+  "status": 200,
+  "body": "v1.9.0\nv1.3.0\nv1.66.0\nv1.68.1\nv1.52.1\nv1.0.2\nv1.36.1\nv1.7.0\nv1.56.0-dev\nv1.85.0\nv1.19.0\nv1.43.0-dev\nv1.18.1\nv1.79.3\nv1.65.0-dev\nv1.17.0\nv1.28.1\nv1.75.0\nv1.67.0\nv1.33.2\nv1.45.0\nv1.37.1\nv1.31.0-dev\nv1.30.0-dev.1\nv1.79.0\nv1.73.0\nv1.74.0-dev\nv1.74.2\nv1.5.1\nv1.8.0\nv1.19.1\nv1.56.1\nv1.72.0-dev\nv1.50.0-dev\nv1.64.1\nv1.39.0\nv1.20.0\nv1.6.0\nv1.41.1\nv1.0.5\nv1.75.1\nv1.4.2\nv1.25.1\nv1.30.0\nv1.11.2\nv1.68.0-dev\nv1.20.1\nv1.61.0\nv1.83.1\nv1.38.1\nv1.0.0\nv1.14.0\nv1.76.0-dev\nv1.33.3\nv1.47.0-dev\nv1.67.2\nv1.51.0-dev\nv1.34.0\nv1.18.0\nv1.79.2\nv1.70.0-dev\nv1.28.0\nv1.12.0\nv1.58.0-dev\nv1.33.0\nv1.27.0\nv1.41.0-dev\nv1.56.2\nv1.42.0\nv1.84.0\nv1.74.0\nv1.69.2\nv1.52.0\nv1.46.0\nv1.62.1\nv1.85.0-dev\nv1.83.2\nv1.52.0-dev\nv1.46.1\nv1.62.2\nv1.81.1\nv1.69.0-dev\nv1.8.2\nv1.29.1\nv1.34.0-dev\nv1.75.0-dev\nv1.78.0-dev\nv1.76.0\nv1.82.0-dev\nv1.12.1\nv1.33.1\nv1.27.1\nv1.63.0\nv1.37.0\nv1.21.2\nv1.5.0\nv1.22.2\nv1.46.0-dev\nv1.31.1\nv1.7.2\nv1.65.0\nv1.36.0\nv1.35.0\nv1.56.0\nv1.7.1\nv1.4.1\nv1.69.4\nv1.72.1\nv1.84.0-dev\nv1.69.0\nv1.65.1\nv1.43.0\nv1.50.1\nv1.60.0-dev\nv1.0.3\nv1.55.0\nv1.21.0\nv1.39.1\nv1.59.0\nv1.62.0\nv1.9.1\nv1.55.0-dev\nv1.80.0-dev\nv1.40.0\nv1.32.0\nv1.33.0-dev\nv1.10.0\nv1.7.3\nv1.68.0\nv1.24.0\nv1.32.0-dev\nv1.63.2\nv1.42.0-dev\nv1.81.0\nv1.73.0-dev\nv1.57.1\nv1.73.1\nv1.22.0\nv1.45.0-dev\nv1.35.1\nv1.57.2\nv1.82.2\nv1.64.0\nv1.22.1\nv1.27.0-pre\nv1.39.0-dev\nv1.21.1\nv1.35.0-dev\nv1.7.5\nv1.31.0\nv1.11.0\nv1.25.0\nv1.82.0\nv1.40.1\nv1.74.1\nv1.51.0\nv1.0.1-GA\nv1.61.0-dev\nv1.50.0\nv1.5.2\nv1.44.0\nv1.77.0\nv1.63.3\nv1.60.1\nv1.2.1\nv1.59.0-dev\nv1.38.0\nv1.66.2\nv1.0.4\nv1.48.0\nv1.53.0\nv1.47.0\nv1.72.2\nv1.66.0-dev\nv1.38.0-dev\nv1.81.0-dev\nv1.63.1\nv1.83.0\nv1.46.2\nv1.87.0-dev\nv1.58.2\nv1.4.0\nv1.61.1\nv1.82.1\nv1.2.0\nv1.30.1\nv1.71.0\nv1.74.3\nv1.23.1\nv1.48.0-dev\nv1.12.2\nv1.58.0\nv1.22.3\nv1.30.0-dev\nv1.10.1\nv1.21.4\nv1.72.0\nv1.11.3\nv1.61.2\nv1.55.1\nv1.41.0\nv1.37.0-dev\nv1.71.2\nv1.34.1\nv1.79.0-dev\nv1.9.2\nv1.57.0-dev\nv1.58.1\nv1.78.0\nv1.29.0\nv1.66.1\nv1.68.2\nv1.53.0-dev\nv1.13.0\nv1.58.3\nv1.23.0\nv1.36.0-dev\nv1.7.4\nv1.16.0\nv1.15.0\nv1.71.0-dev\nv1.26.0\nv1.49.0-dev\nv1.83.0-dev\nv1.34.2\nv1.57.0\nv1.21.3\nv1.71.3\nv1.11.1\nv1.40.0-dev\nv1.67.1\nv1.79.1\nv1.49.0\nv1.67.3\nv1.60.0\nv1.54.0\nv1.66.3\nv1.70.0\nv1.77.0-dev\nv1.80.0\nv1.71.1\nv1.52.3\nv1.54.1\nv1.28.0-pre\nv1.86.0-dev\nv1.67.0-dev\nv1.29.0-dev\nv1.56.3\nv1.44.0-dev\nv1.72.3\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ },
+ "GET https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.0.mod": {
+  "status": 200,
+  "body": "module google.golang.org/grpc\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/cespare/xxhash/v2 v2.3.0\n\tgithub.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2\n\tgithub.com/envoyproxy/go-control-plane v0.14.0\n\tgithub.com/envoyproxy/go-control-plane/envoy v1.39.1-0.20260819172001-e6e3fd93e4be\n\tgithub.com/golang/glog v1.2.5\n\tgithub.com/golang/protobuf v1.5.4\n\tgithub.com/google/go-cmp v0.7.0\n\tgithub.com/google/uuid v1.6.0\n\tgithub.com/spiffe/go-spiffe/v2 v2.8.1\n\tgo.opentelemetry.io/contrib/detectors/gcp v1.45.0\n\tgo.opentelemetry.io/otel v1.45.0\n\tgo.opentelemetry.io/otel/metric v1.45.0\n\tgo.opentelemetry.io/otel/sdk v1.45.0\n\tgo.opentelemetry.io/otel/sdk/metric v1.45.0\n\tgo.opentelemetry.io/otel/trace v1.45.0\n\tgolang.org/x/net v0.60.0\n\tgolang.org/x/oauth2 v0.36.0\n\tgolang.org/x/sync v0.23.0\n\tgolang.org/x/sys v0.48.0\n\tgonum.org/v1/gonum v0.17.0\n\tgoogle.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1\n\tgoogle.golang.org/protobuf v1.36.12\n)\n\nrequire (\n\tcel.dev/expr v0.25.3 // indirect\n\tcloud.google.com/go/compute/metadata v0.9.0 // indirect\n\tgithub.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.35.0 // indirect\n\tgithub.com/envoyproxy/go-control-plane/ratelimit v0.1.0 // indirect\n\tgithub.com/envoyproxy/protoc-gen-validate v1.3.3 // indirect\n\tgithub.com/go-jose/go-jose/v4 v4.1.4 // indirect\n\tgithub.com/go-logr/logr v1.4.4 // indirect\n\tgithub.com/go-logr/stdr v1.2.2 // indirect\n\tgithub.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect\n\tgo.opentelemetry.io/auto/sdk v1.2.1 // indirect\n\tgolang.org/x/text v0.42.0 // indirect\n\tgoogle.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 // indirect\n)\n\n// v1.74.0 was published prematurely with known issues.\nretract [v1.74.0, v1.74.1]\n",
+  "headers": {
+   "content-type": "text/plain; charset=UTF-8"
+  }
+ }
+}

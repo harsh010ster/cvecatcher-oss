@@ -1,0 +1,27 @@
+{
+  "name": "@cvecatcher/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsx src/build-cli.ts",
+    "dev": "tsx src/dev.ts",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*",
+    "esbuild": "^0.21.5"
+  },
+  "devDependencies": {
+    "happy-dom": "^15.11.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

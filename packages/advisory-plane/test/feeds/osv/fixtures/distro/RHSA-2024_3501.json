@@ -1,0 +1,291 @@
+{
+ "affected": [
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::baseos",
+    "name": "libnghttp2",
+    "purl": "pkg:rpm/redhat/libnghttp2"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::baseos",
+    "name": "libnghttp2-debuginfo",
+    "purl": "pkg:rpm/redhat/libnghttp2-debuginfo"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::baseos",
+    "name": "nghttp2",
+    "purl": "pkg:rpm/redhat/nghttp2"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::baseos",
+    "name": "nghttp2-debuginfo",
+    "purl": "pkg:rpm/redhat/nghttp2-debuginfo"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::baseos",
+    "name": "nghttp2-debugsource",
+    "purl": "pkg:rpm/redhat/nghttp2-debugsource"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::crb",
+    "name": "libnghttp2-debuginfo",
+    "purl": "pkg:rpm/redhat/libnghttp2-debuginfo"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::crb",
+    "name": "libnghttp2-devel",
+    "purl": "pkg:rpm/redhat/libnghttp2-devel"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::crb",
+    "name": "nghttp2",
+    "purl": "pkg:rpm/redhat/nghttp2"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::crb",
+    "name": "nghttp2-debuginfo",
+    "purl": "pkg:rpm/redhat/nghttp2-debuginfo"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://security.access.redhat.com/data/osv/RHSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "Red Hat:enterprise_linux:9::crb",
+    "name": "nghttp2-debugsource",
+    "purl": "pkg:rpm/redhat/nghttp2-debugsource"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "0:1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  }
+ ],
+ "details": "",
+ "id": "RHSA-2024:3501",
+ "modified": "2026-11-27T10:19:08Z",
+ "published": "2024-09-13T23:59:57Z",
+ "references": [
+  {
+   "type": "ADVISORY",
+   "url": "https://access.redhat.com/errata/RHSA-2024:3501"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://access.redhat.com/security/updates/classification/#moderate"
+  },
+  {
+   "type": "REPORT",
+   "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2268639"
+  },
+  {
+   "type": "ADVISORY",
+   "url": "https://security.access.redhat.com/data/csaf/v2/advisories/2024/rhsa-2024_3501.json"
+  },
+  {
+   "type": "REPORT",
+   "url": "https://access.redhat.com/security/cve/CVE-2024-28182"
+  },
+  {
+   "type": "ADVISORY",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2024-28182"
+  },
+  {
+   "type": "ADVISORY",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28182"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://github.com/nghttp2/nghttp2/security/advisories/GHSA-x6x3-gv8h-m57q"
+  },
+  {
+   "type": "ARTICLE",
+   "url": "https://nowotarski.info/http2-continuation-flood/"
+  },
+  {
+   "type": "ADVISORY",
+   "url": "https://www.kb.cert.org/vuls/id/421644"
+  }
+ ],
+ "schema_version": "1.9.2",
+ "severity": [
+  {
+   "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+   "type": "CVSS_V3"
+  }
+ ],
+ "summary": "Red Hat Security Advisory: nghttp2 security update",
+ "upstream": [
+  "CVE-2024-28182"
+ ]
+}

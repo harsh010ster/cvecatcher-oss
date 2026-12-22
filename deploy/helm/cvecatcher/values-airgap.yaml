@@ -1,0 +1,36 @@
+# Fully offline install (hosting shape A, air-gapped). See deploy/airgap/README.md.
+#
+# Prerequisites inside the air gap:
+#   - images mirrored to the internal registry below (deploy/airgap/mirror.sh --images)
+#   - feed bundle loaded into PVC "cvecatcher-feeds" (deploy/airgap/load.sh --pvc cvecatcher-feeds)
+#   - Secrets cvecatcher-postgres and cvecatcher-kms created
+
+image:
+  registry: registry.internal.example/cvecatcher
+  pullPolicy: IfNotPresent
+
+region: eu
+
+# Deterministic-only: AI is off, and the chart refuses any other provider when airgap.enabled.
+ai:
+  provider: disabled
+  tokenBudget: 0
+
+kms:
+  mode: local
+
+airgap:
+  enabled: true
+  feeds:
+    existingClaim: cvecatcher-feeds
+    mountPath: /var/lib/cvecatcher/feeds
+
+networkPolicy:
+  enabled: true
+  # No internet egress is rendered when airgap.enabled=true; only DNS, Temporal, Postgres and
+  # anything listed in extraEgress (e.g. an internal Git server or registry mirror for Renovate).
+  extraEgress: []
+  #  - to:
+  #      - ipBlock: { cidr: 10.20.0.0/16 }
+  #    ports:
+  #      - { port: 443, protocol: TCP }

@@ -1,0 +1,7 @@
+{{body}}
+
+--
+{{#hasContactUrl}}Suggest a feature or report a problem: {{contactUrl}}
+{{/hasContactUrl}}{{reason}}
+{{^account}}Unsubscribe: {{unsubscribeUrl}}
+{{/account}}{{companyName}}{{#hasPostalAddress}}, {{postalAddress}}{{/hasPostalAddress}}

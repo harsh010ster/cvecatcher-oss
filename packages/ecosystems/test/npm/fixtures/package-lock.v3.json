@@ -1,0 +1,23 @@
+{
+  "name": "payments",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "payments",
+      "version": "1.0.0",
+      "dependencies": { "lodash": "^4.17.0", "express": "~4.18.0", "@acme/widgets": "^1.0.0" },
+      "devDependencies": { "vitest": "^2.1.0" }
+    },
+    "node_modules/lodash": { "version": "4.17.20", "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.17.20.tgz" },
+    "node_modules/express": { "version": "4.18.2", "dependencies": { "body-parser": "1.20.1", "qs": "6.11.0" } },
+    "node_modules/body-parser": { "version": "1.20.1", "dependencies": { "qs": "6.11.0" } },
+    "node_modules/qs": { "version": "6.11.0" },
+    "node_modules/@acme/widgets": { "version": "1.0.0", "dependencies": { "lodash": "^3.10.0" } },
+    "node_modules/@acme/widgets/node_modules/lodash": { "version": "3.10.1" },
+    "node_modules/vitest": { "version": "2.1.9", "dev": true, "dependencies": { "qs": "^6.0.0" } },
+    "node_modules/local-lib": { "resolved": "packages/local-lib", "link": true },
+    "packages/local-lib": { "name": "local-lib", "version": "0.0.1" }
+  }
+}

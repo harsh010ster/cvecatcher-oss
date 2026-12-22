@@ -1,0 +1,69 @@
+{
+  "_note": "Recorded-shape responses of the GitHub REST API (api version 2022-11-28) for WP-133. Bodies follow the documented schemas of GET /repos/{owner}/{repo}/dependency-graph/sbom, GET /repos/{owner}/{repo}/releases and GET /repos/{owner}/{repo}/releases/assets/{id}; repository names and ids are made up, message texts are GitHub's error format.",
+  "GET https://api.github.com/repos/octo/hello/dependency-graph/sbom": {
+    "status": 200,
+    "headers": { "x-ratelimit-remaining": "4990", "x-ratelimit-reset": "1798790400" },
+    "body": {
+      "sbom": {
+        "SPDXID": "SPDXRef-DOCUMENT",
+        "spdxVersion": "SPDX-2.3",
+        "creationInfo": { "created": "2026-12-01T09:00:00Z", "creators": ["Tool: protobom-v0.0.13", "Tool: GitHub.com-Dependency-Graph"] },
+        "name": "com.github.octo/hello",
+        "dataLicense": "CC0-1.0",
+        "documentDescribes": ["SPDXRef-com.github.octo-hello"],
+        "documentNamespace": "https://spdx.org/spdxdocs/protobom/2f0c3b1e-4c1b-4a39-9d55-5a6c0a3c1e7f",
+        "packages": [
+          { "name": "com.github.octo/hello", "SPDXID": "SPDXRef-com.github.octo-hello", "versionInfo": "main", "downloadLocation": "git+https://github.com/octo/hello", "filesAnalyzed": false, "licenseDeclared": "MIT", "externalRefs": [{ "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:github/octo/hello@main" }] },
+          { "name": "npm:lodash", "SPDXID": "SPDXRef-npm-lodash-4.17.21", "versionInfo": "4.17.21", "downloadLocation": "NOASSERTION", "filesAnalyzed": false, "licenseConcluded": "MIT", "supplier": "NOASSERTION", "externalRefs": [{ "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:npm/lodash@4.17.21" }] },
+          { "name": "pip:requests", "SPDXID": "SPDXRef-pip-requests-2.31.0", "versionInfo": "2.31.0", "downloadLocation": "NOASSERTION", "filesAnalyzed": false, "externalRefs": [{ "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:pypi/requests@2.31.0" }] },
+          { "name": "actions:actions/checkout", "SPDXID": "SPDXRef-githubactions-actions-checkout-4..-..", "versionInfo": "4.*.*", "downloadLocation": "NOASSERTION", "filesAnalyzed": false, "externalRefs": [{ "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:githubactions/actions/checkout@4.%2A.%2A" }] }
+        ],
+        "relationships": [
+          { "relationshipType": "DESCRIBES", "spdxElementId": "SPDXRef-DOCUMENT", "relatedSpdxElement": "SPDXRef-com.github.octo-hello" },
+          { "relationshipType": "DEPENDS_ON", "spdxElementId": "SPDXRef-com.github.octo-hello", "relatedSpdxElement": "SPDXRef-npm-lodash-4.17.21" },
+          { "relationshipType": "DEPENDS_ON", "spdxElementId": "SPDXRef-com.github.octo-hello", "relatedSpdxElement": "SPDXRef-pip-requests-2.31.0" },
+          { "relationshipType": "DEPENDS_ON", "spdxElementId": "SPDXRef-com.github.octo-hello", "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-4..-.." }
+        ]
+      }
+    }
+  },
+  "GET https://api.github.com/repos/octo/disabled/dependency-graph/sbom": {
+    "status": 404,
+    "body": { "message": "Not Found", "documentation_url": "https://docs.github.com/rest/dependency-graph/sboms#export-a-software-bill-of-materials-sbom-for-a-repository", "status": "404" }
+  },
+  "GET https://api.github.com/repos/octo/forbidden/dependency-graph/sbom": {
+    "status": 403,
+    "body": { "message": "Resource not accessible by integration", "documentation_url": "https://docs.github.com/rest/dependency-graph/sboms#export-a-software-bill-of-materials-sbom-for-a-repository", "status": "403" }
+  },
+  "GET https://api.github.com/repos/octo/hello/releases?per_page=3": {
+    "status": 200,
+    "body": [
+      { "tag_name": "v2.0.0-rc1", "draft": true, "assets": [{ "id": 900, "name": "sbom.cdx.json", "size": 10 }] },
+      { "tag_name": "v1.2.0", "draft": false, "assets": [
+        { "id": 101, "name": "hello-linux-amd64.tar.gz", "size": 1048576 },
+        { "id": 102, "name": "hello-1.2.0.spdx.json", "size": 812 },
+        { "id": 103, "name": "hello_1.2.0_sbom.cdx.json", "size": 905 },
+        { "id": 104, "name": "checksums.txt", "size": 120 }
+      ] },
+      { "tag_name": "v1.1.0", "draft": false, "assets": [{ "id": 91, "name": "bom.json", "size": 99999999999 }] }
+    ]
+  },
+  "GET https://api.github.com/repos/octo/hello/releases/assets/103": {
+    "status": 302,
+    "headers": { "location": "https://objects.githubusercontent.com/github-production-release-asset/103?X-Amz-Signature=abc" },
+    "body": ""
+  },
+  "GET https://objects.githubusercontent.com/github-production-release-asset/103?X-Amz-Signature=abc": {
+    "status": 200,
+    "body": { "bomFormat": "CycloneDX", "specVersion": "1.5", "metadata": { "tools": [{ "name": "syft", "version": "1.18.1" }] }, "components": [{ "bom-ref": "a", "type": "library", "name": "lodash", "version": "4.17.21", "purl": "pkg:npm/lodash@4.17.21" }] }
+  },
+  "GET https://api.github.com/repos/octo/hello/releases/assets/102": {
+    "status": 200,
+    "body": { "spdxVersion": "SPDX-2.3", "SPDXID": "SPDXRef-DOCUMENT", "packages": [] }
+  },
+  "GET https://api.github.com/repos/octo/hello/releases/assets/105": {
+    "status": 302,
+    "headers": { "location": "http://insecure.example/asset" },
+    "body": ""
+  }
+}

@@ -1,0 +1,2076 @@
+[
+ {
+  "id": "GHSA-239c-6cv2-wwx8",
+  "aliases": [
+   "CVE-2022-1642"
+  ],
+  "modified": "2026-07-08T06:28:42.338588141Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-corelibs-foundation"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "5.6.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-2jx2-qcm4-rf9h",
+  "aliases": [
+   "CVE-2021-36153"
+  ],
+  "modified": "2026-07-08T06:28:17.426247392Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/grpc/grpc-swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-39g5-644c-qwcg",
+  "aliases": [],
+  "modified": "2026-05-07T02:04:02.736586Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/container"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.12.3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-3mwq-h3g6-ffhm",
+  "aliases": [
+   "CVE-2023-44386"
+  ],
+  "modified": "2026-09-10T03:50:03.374512516Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.83.2"
+       },
+       {
+        "fixed": "4.84.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-4hfh-fch3-5q7p",
+  "aliases": [
+   "CVE-2026-27120"
+  ],
+  "modified": "2026-04-22T16:33:55.378272Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/leaf-kit"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.4.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-4px2-pw77-vc85",
+  "aliases": [
+   "CVE-2026-28898"
+  ],
+  "modified": "2026-07-29T05:15:34.230069609Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.44.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-4rhq-vq24-88gw",
+  "aliases": [
+   "CVE-2021-36154"
+  ],
+  "modified": "2026-07-08T06:27:56.395966732Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/grpc/grpc-swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-5844-q3fc-56rh",
+  "aliases": [
+   "CVE-2023-26154",
+   "GO-2023-2385",
+   "PYSEC-2026-1807"
+  ],
+  "modified": "2026-07-07T17:56:14.430840384Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pubnub/swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6.2.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-5c9c-6x87-f9vm",
+  "aliases": [
+   "CVE-2022-4899"
+  ],
+  "modified": "2026-06-23T11:26:27.833259766Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/facebook/zstd"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.5.4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-6jj5-j4j8-8473",
+  "aliases": [
+   "CVE-2026-28499"
+  ],
+  "modified": "2026-05-07T13:36:23.511908Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/leaf-kit"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.14.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-6ph5-fww6-vfwv",
+  "aliases": [
+   "CVE-2026-28975"
+  ],
+  "modified": "2026-09-10T03:51:07.965469024Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-extras"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.34.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-773g-x274-8qmf",
+  "aliases": [
+   "CVE-2022-3252"
+  ],
+  "modified": "2026-07-08T06:27:46.897383100Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-extras"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.11.0"
+       },
+       {
+        "fixed": "1.14.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-extras"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.10.0"
+       },
+       {
+        "fixed": "1.10.3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-extras"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.9.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-7fj7-39wj-c64f",
+  "aliases": [
+   "CVE-2022-3215"
+  ],
+  "modified": "2026-07-08T06:28:22.007836654Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.41.0"
+       },
+       {
+        "fixed": "2.42.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.39.0"
+       },
+       {
+        "fixed": "2.39.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.29.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-84m3-f99p-cqx5",
+  "aliases": [
+   "CVE-2025-30405",
+   "PYSEC-2026-332"
+  ],
+  "modified": "2026-10-27T16:45:04.578480933Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pytorch/executorch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-86wm-r4c5-2rc9",
+  "aliases": [
+   "CVE-2026-61695"
+  ],
+  "modified": "2026-09-23T19:01:19.759672522Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/square/wire"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6.4.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-88q6-jcjg-hvmw",
+  "aliases": [],
+  "modified": "2026-03-25T20:16:35.193038Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/beatt83/jose-swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6.0.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-9cfh-vx93-84vv",
+  "aliases": [
+   "CVE-2023-31136"
+  ],
+  "modified": "2026-02-04T03:00:05.535913Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/postgres-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.14.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-9m39-3mf3-xwch",
+  "aliases": [
+   "CVE-2025-54949",
+   "PYSEC-2026-333"
+  ],
+  "modified": "2026-10-27T16:45:04.555623064Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pytorch/executorch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-9m44-rr2w-ppp7",
+  "aliases": [
+   "CVE-2026-28815"
+  ],
+  "modified": "2026-04-03T03:56:24.437810Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "swift-crypto"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.3.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-c2cc-3569-6jh2",
+  "aliases": [
+   "CVE-2023-39138"
+  ],
+  "modified": "2024-02-09T00:32:41Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/weichsel/ZIPFoundation"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.9.18"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-ccw9-q5h2-8c2w",
+  "aliases": [
+   "CVE-2022-24666"
+  ],
+  "modified": "2026-07-08T06:29:25.820719581Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.19.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-cq3j-qj2h-6rv3",
+  "aliases": [
+   "CVE-2026-20613"
+  ],
+  "modified": "2026-02-03T03:09:10.409226Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/containerization"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.21.0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/container"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.8.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-cq87-8r7h-962v",
+  "aliases": [
+   "CVE-2026-28970"
+  ],
+  "modified": "2026-09-10T03:51:08.529054292Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.0.0"
+       },
+       {
+        "fixed": "2.100.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-f9hx-c6jf-3qxm",
+  "aliases": [
+   "CVE-2025-54950",
+   "PYSEC-2026-334"
+  ],
+  "modified": "2026-10-27T16:45:04.555731495Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pytorch/executorch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-fmq6-4w57-2w3v",
+  "aliases": [
+   "CVE-2024-27529",
+   "PYSEC-2024-305"
+  ],
+  "modified": "2026-09-10T03:50:20.646148431Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/shareup/wasm-interpreter-apple"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "0.8.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-frg3-gpcx-968f",
+  "aliases": [
+   "CVE-2019-8849"
+  ],
+  "modified": "2025-08-04T14:23:36Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-ssl"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.0.0"
+       },
+       {
+        "fixed": "2.4.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-g3hp-f6mg-559v",
+  "aliases": [
+   "CVE-2026-47122"
+  ],
+  "modified": "2026-09-10T03:50:46.751806526Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/sparkle-project/Sparkle"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "2.9.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-g454-wj9r-jpg4",
+  "aliases": [
+   "CVE-2023-39135"
+  ],
+  "modified": "2024-02-09T00:32:14Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/marmelroy/Zip"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "2.1.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-gcj9-jj38-hwmc",
+  "aliases": [
+   "CVE-2021-21328"
+  ],
+  "modified": "2026-07-08T06:29:57.342242743Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.40.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-gpgx-whwh-r297",
+  "aliases": [],
+  "modified": "2023-06-19T16:50:23Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.19.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-h952-963h-rv99",
+  "aliases": [
+   "CVE-2025-30402",
+   "PYSEC-2026-1352"
+  ],
+  "modified": "2026-07-07T17:57:10.238565075Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pytorch/executorch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.0-rc1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-hg88-v3cw-3qrh",
+  "aliases": [
+   "CVE-2026-47121"
+  ],
+  "modified": "2026-07-21T14:00:35.937627015Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/sparkle-project/Sparkle"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.9.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-hj95-mhgf-jxc4",
+  "aliases": [
+   "CVE-2025-30404",
+   "PYSEC-2026-335"
+  ],
+  "modified": "2026-10-27T16:45:04.544792243Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pytorch/executorch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-jq43-q8mx-r7mq",
+  "aliases": [
+   "CVE-2022-23465"
+  ],
+  "modified": "2024-02-09T00:34:39Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/migueldeicaza/SwiftTerm"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-mgc4-wqv7-4pxm",
+  "aliases": [],
+  "modified": "2023-05-18T17:29:43Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.14.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.0.0"
+       },
+       {
+        "fixed": "2.13.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-mvpq-2v8x-ww6g",
+  "aliases": [
+   "CVE-2026-23886"
+  ],
+  "modified": "2026-02-03T03:18:15.413864Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-otel/swift-w3c-trace-context"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.0.0-beta.5"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-otel/swift-otel"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.0.4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-pc9j-5v36-2mww",
+  "aliases": [],
+  "modified": "2026-02-03T03:15:15.274020Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/awslabs/aws-sdk-swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.5.79"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-pgfx-g6rc-8cjv",
+  "aliases": [
+   "CVE-2022-24668"
+  ],
+  "modified": "2026-07-08T06:28:19.107048355Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.19.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-pqwh-c2f3-vxmq",
+  "aliases": [
+   "CVE-2021-32742"
+  ],
+  "modified": "2026-07-08T06:29:25.268669379Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.47.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-pv7r-9vjg-g3f9",
+  "aliases": [],
+  "modified": "2023-06-19T17:00:46Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.19.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-q36x-r5x4-h4q6",
+  "aliases": [
+   "CVE-2022-0618"
+  ],
+  "modified": "2026-09-10T03:49:24.681193232Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.20"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-q3g2-m552-3r9c",
+  "aliases": [
+   "CVE-2026-64785"
+  ],
+  "modified": "2026-07-24T22:11:43.421919Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.45.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-qppj-fm5r-hxr3",
+  "aliases": [
+   "BIT-apisix-2023-44487",
+   "BIT-aspnet-core-2023-44487",
+   "BIT-contour-2023-44487",
+   "BIT-dotnet-2023-44487",
+   "BIT-dotnet-sdk-2023-44487",
+   "BIT-envoy-2023-44487",
+   "BIT-golang-2023-44487",
+   "BIT-jenkins-2023-44487",
+   "BIT-kong-2023-44487",
+   "BIT-nginx-2023-44487",
+   "BIT-nginx-gateway-2023-44487",
+   "BIT-node-2023-44487",
+   "BIT-node-min-2023-44487",
+   "BIT-solr-2023-44487",
+   "BIT-tomcat-2023-44487",
+   "BIT-varnish-2023-44487",
+   "CVE-2023-44487"
+  ],
+  "modified": "2026-09-10T03:50:04.757558216Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.28.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-qvxg-wjxc-r4gg",
+  "aliases": [
+   "CVE-2022-31019"
+  ],
+  "modified": "2023-11-08T04:09:22.722331Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.61.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-r3fr-7m74-q7g2",
+  "aliases": [
+   "CVE-2026-30867"
+  ],
+  "modified": "2026-04-03T21:56:24.699672Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "CocoaMQTT"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.2.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-r3rc-9hpw-54v9",
+  "aliases": [
+   "CVE-2026-43671"
+  ],
+  "modified": "2026-09-10T03:51:09.377604394Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "2.100.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-r6r4-5pr8-gjcp",
+  "aliases": [
+   "CVE-2024-21631"
+  ],
+  "modified": "2026-09-10T03:50:05.126068564Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.90.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-r6ww-5963-7r95",
+  "aliases": [
+   "CVE-2022-24777"
+  ],
+  "modified": "2024-02-09T00:34:17Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/grpc/grpc-swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.7.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-rj37-6j9x-74q6",
+  "aliases": [
+   "CVE-2026-28980"
+  ],
+  "modified": "2026-09-10T03:50:50.289971195Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.100.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-rv3x-xq3r-8j9h",
+  "aliases": [
+   "CVE-2021-37634"
+  ],
+  "modified": "2026-07-08T06:27:42.364983124Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/leaf-kit"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.3.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-rvm3-566m-v7fv",
+  "aliases": [
+   "CVE-2026-103922"
+  ],
+  "modified": "2026-10-05T23:00:05.499076955Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/ionic-team/capacitor-swift-pm"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "6.0.0"
+       },
+       {
+        "fixed": "6.2.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/ionic-team/capacitor-swift-pm"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "7.0.0"
+       },
+       {
+        "fixed": "7.6.9"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/ionic-team/capacitor-swift-pm"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.5.0"
+       },
+       {
+        "fixed": "8.5.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/ionic-team/capacitor-swift-pm"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.3.5"
+       },
+       {
+        "fixed": "8.4.3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/ionic-team/capacitor-swift-pm"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.0.0"
+       },
+       {
+        "last_affected": "8.3.4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-rxmj-hg9v-vp3p",
+  "aliases": [
+   "CVE-2021-36155"
+  ],
+  "modified": "2026-07-08T06:29:59.049314536Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/grpc/grpc-swift"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.2.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-v3r5-pjpm-mwgq",
+  "aliases": [
+   "CVE-2023-0040"
+  ],
+  "modified": "2026-07-08T06:28:31.721744141Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-server/async-http-client"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.13.0"
+       },
+       {
+        "fixed": "1.13.2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-server/async-http-client"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.10.0"
+       },
+       {
+        "fixed": "1.12.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-server/async-http-client"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.5.0"
+       },
+       {
+        "fixed": "1.9.1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-server/async-http-client"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.4.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-vcvg-xgr8-p5gq",
+  "aliases": [
+   "CVE-2020-15230"
+  ],
+  "modified": "2026-07-08T06:00:43.200510340Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0-rc.2.5"
+       },
+       {
+        "fixed": "4.29.4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-vj2m-9f5j-mpr5",
+  "aliases": [
+   "CVE-2022-31005"
+  ],
+  "modified": "2023-11-08T04:09:22.231810Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/vapor/vapor"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.60.3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-vxvm-qww3-2fh7",
+  "aliases": [
+   "CVE-2021-32050"
+  ],
+  "modified": "2025-11-03T21:55:31.883495Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/mongodb/mongo-swift-driver"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.1.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-w3f6-pc54-gfw7",
+  "aliases": [
+   "CVE-2022-24667"
+  ],
+  "modified": "2026-07-08T06:29:31.732565801Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.19.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-w8xv-rwgf-4fwh",
+  "aliases": [
+   "CVE-2025-0343"
+  ],
+  "modified": "2025-01-15T15:26:01Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-asn1"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.3.1"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-wc9m-r3v6-9p5h",
+  "aliases": [
+   "BIT-java-2025-0509",
+   "BIT-java-min-2025-0509",
+   "BIT-jre-2025-0509",
+   "CVE-2025-0509"
+  ],
+  "modified": "2026-09-10T03:50:06.148421015Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/sparkle-project/Sparkle"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.6.4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-wfvq-p7qf-vv64",
+  "aliases": [],
+  "modified": "2023-06-19T16:54:47Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.19.2"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-whx6-m9j4-w2m2",
+  "aliases": [
+   "CVE-2024-25713",
+   "GHSA-q4m7-9pcm-fpxh"
+  ],
+  "modified": "2026-07-08T06:49:43.734613778Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/ibireme/yyjson"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.9.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-x768-cvr2-345r",
+  "aliases": [
+   "CVE-2024-28867"
+  ],
+  "modified": "2026-09-10T03:49:18.727570124Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/swift-server/swift-prometheus"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.0.0-alpha.1"
+       },
+       {
+        "fixed": "2.0.0-alpha.2"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "2.0.0-alpha.1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-xc7w-r669-48pf",
+  "aliases": [
+   "CVE-2025-54951",
+   "PYSEC-2026-336"
+  ],
+  "modified": "2026-10-27T16:45:04.559235269Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/pytorch/executorch"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.7.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "GHSA-xvr7-p2c6-j83w",
+  "aliases": [],
+  "modified": "2025-08-13T23:54:02Z",
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "SwiftURL",
+     "name": "github.com/apple/swift-nio-http2"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.38.0"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

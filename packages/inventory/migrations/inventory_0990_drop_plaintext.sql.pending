@@ -1,0 +1,45 @@
+-- WP-119, step 2 of the rollout. NOT applied yet: migrate() only runs *.sql files. Rename this file to
+-- inventory_0990_drop_plaintext.sql in the release AFTER every workspace's backfill reported zero plaintext rows
+-- (backfillInventoryFields / inventoryPlaintextRemaining). The guard refuses to drop anything while a plaintext row is
+-- left. REPO_ROUTE_ACCESS_SQL (platform-core git/connection-store.ts) grants `ref` only while the column exists, so it
+-- keeps working after this migration.
+-- WP-121: the guard also refuses while a repo target's route is not keyed (ref_route_version IS NULL: the old
+-- sha256(lower(ref)) or no digest); run rehashRepoRoutes first (repoRoutesRemaining / git_repo_route_pending(NULL) = 0).
+-- Afterwards webhook routing goes only through git_repo_route_hashed (platform_core_0920); the plain-name
+-- git_repo_route is dropped.
+DO $$
+DECLARE n BIGINT;
+BEGIN
+  ALTER TABLE targets NO FORCE ROW LEVEL SECURITY;
+  ALTER TABLE sboms NO FORCE ROW LEVEL SECURITY;
+  ALTER TABLE inventory_deltas NO FORCE ROW LEVEL SECURITY;
+  SELECT (SELECT count(*) FROM targets WHERE ref IS NOT NULL)
+       + (SELECT count(*) FROM sboms WHERE components IS NOT NULL OR components_delta IS NOT NULL)
+       + (SELECT count(*) FROM inventory_deltas WHERE payload_enc IS NULL) INTO n;
+  IF n > 0 THEN
+    RAISE EXCEPTION 'inventory_0990: % plaintext rows left; run the field-encryption backfill first', n;
+  END IF;
+  SELECT count(*) FROM targets WHERE kind = 'repo' AND ref_route_version IS NULL INTO n;
+  IF n > 0 THEN
+    RAISE EXCEPTION 'inventory_0990: % repository routes not keyed; run the routing-hash rehash first', n;
+  END IF;
+  ALTER TABLE targets DROP COLUMN ref;
+  ALTER TABLE targets ALTER COLUMN ref_enc SET NOT NULL;
+  ALTER TABLE sboms DROP COLUMN components;
+  ALTER TABLE sboms DROP COLUMN components_delta;
+  ALTER TABLE sboms ADD CONSTRAINT sboms_storage_shape_enc CHECK (
+    (components_enc IS NOT NULL AND base_sbom_id IS NULL AND components_delta_enc IS NULL AND delta_seq IS NULL)
+    OR (components_enc IS NULL AND base_sbom_id IS NOT NULL AND components_delta_enc IS NOT NULL AND delta_seq >= 1)
+  );
+  ALTER TABLE inventory_deltas DROP COLUMN added;
+  ALTER TABLE inventory_deltas DROP COLUMN removed;
+  ALTER TABLE inventory_deltas DROP COLUMN changed;
+  ALTER TABLE inventory_deltas ALTER COLUMN payload_enc SET NOT NULL;
+  ALTER TABLE targets FORCE ROW LEVEL SECURITY;
+  ALTER TABLE sboms FORCE ROW LEVEL SECURITY;
+  ALTER TABLE inventory_deltas FORCE ROW LEVEL SECURITY;
+END $$;
+
+-- WP-121: webhook routing matches only the keyed digest (git_repo_route_hashed); the plain-name function goes, and with
+-- it the last code path that hashed a repository name in SQL. The lower(ref) index went with the column.
+DROP FUNCTION IF EXISTS git_repo_route(TEXT, TEXT, TEXT);

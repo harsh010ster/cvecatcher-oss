@@ -1,0 +1,115 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $root := . -}}
+{{- $np := .Values.networkPolicy -}}
+{{- $fullname := include "cvecatcher.fullname" . -}}
+# Default deny: every cvecatcher pod starts with no ingress and no egress; the per-component
+# policies below open exactly what each needs.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-default-deny
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "cvecatcher.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+{{- /*
+  Per-component needs:
+    component       ingress-from                    temporal  postgres  internet(443)
+    worker          -                               yes       yes       yes (GitHub, feeds, registries, AI)
+    api             ingress controller, web         yes       yes       yes (SSO/OIDC, Slack)
+    webhook-bridge  ingress controller              yes       yes       yes (GitHub token exchange)
+    web             ingress controller              no        no        no  (talks to api only)
+*/}}
+{{- $needs := dict
+  "worker"         (dict "temporal" true  "postgres" true  "internet" true  "ingress" false)
+  "api"            (dict "temporal" true  "postgres" true  "internet" true  "ingress" true)
+  "webhookBridge"  (dict "temporal" true  "postgres" true  "internet" true  "ingress" true)
+  "web"            (dict "temporal" false "postgres" false "internet" false "ingress" true)
+}}
+{{- range $key, $component := (include "cvecatcher.components" . | fromYaml) }}
+{{- $c := index $root.Values $key }}
+{{- $n := index $needs $key }}
+{{- if $c.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-{{ $component }}
+  namespace: {{ $root.Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" $component) | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" $component) | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  {{- if $n.ingress }}
+  ingress:
+    - from:
+        - {{- toYaml $np.ingressControllerSelector | nindent 10 }}
+        {{- if eq $key "api" }}
+        - podSelector:
+            matchLabels:
+              {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" "web") | nindent 14 }}
+        {{- end }}
+      ports:
+        - port: http
+          protocol: TCP
+  {{- else }}
+  ingress: []
+  {{- end }}
+  egress:
+    {{- if $np.dns.enabled }}
+    - to:
+        {{- toYaml $np.dns.peers | nindent 8 }}
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    {{- end }}
+    {{- if $n.temporal }}
+    - {{- with $np.temporalPeers }}
+      to:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      ports:
+        - { port: {{ $root.Values.temporal.port }}, protocol: TCP }
+    {{- end }}
+    {{- if $n.postgres }}
+    - {{- with $np.postgresPeers }}
+      to:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      ports:
+        - { port: {{ $root.Values.postgres.port }}, protocol: TCP }
+    {{- end }}
+    {{- if eq $key "web" }}
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" "api") | nindent 14 }}
+      ports:
+        - { port: {{ $root.Values.api.port }}, protocol: TCP }
+    {{- end }}
+    {{- if and $n.internet $np.internetEgress.enabled (not $root.Values.airgap.enabled) }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            {{- with $np.internetEgress.exceptCidrs }}
+            except:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
+      ports:
+        {{- range $np.internetEgress.ports }}
+        - { port: {{ . }}, protocol: TCP }
+        {{- end }}
+    {{- end }}
+    {{- with $np.extraEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

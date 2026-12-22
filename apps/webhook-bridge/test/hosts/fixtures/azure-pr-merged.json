@@ -1,0 +1,3 @@
+{"id":"2ab4e3d3-b7a6-425e-92b1-5a9982c1269e","eventType":"git.pullrequest.merged","publisherId":"tfs",
+ "resource":{"pullRequestId":3,"status":"completed","sourceRefName":"refs/heads/cvecatcher/lodash-4.17.21","targetRefName":"refs/heads/main","description":"__BODY__",
+  "repository":{"id":"278d5cd2","name":"api","url":"https://dev.azure.com/AcmeOrg/_apis/git/repositories/278d5cd2","project":{"id":"6ce954b1","name":"Payments"},"defaultBranch":"refs/heads/main"}}}

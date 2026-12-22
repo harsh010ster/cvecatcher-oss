@@ -1,0 +1,55 @@
+{
+  "bounceV1": {
+    "Type": "Notification",
+    "MessageId": "e7a5c3b1-0000-4000-8000-000000000001",
+    "TopicArn": "arn:aws:sns:eu-west-1:123456789012:ses-feedback",
+    "Timestamp": "2026-11-29T10:00:00.000Z",
+    "Message": "{\"notificationType\":\"Bounce\",\"bounce\":{\"bounceType\":\"Permanent\",\"bounceSubType\":\"General\",\"bouncedRecipients\":[{\"emailAddress\":\"gone@example.org\"}]},\"mail\":{\"messageId\":\"x\"}}",
+    "SignatureVersion": "1",
+    "Signature": "dOpIZbAtsvndl4t2qezHew/ydQdugXPvoFOSs8bb5kqUEivF5eWFr/MojpI8VggRLWesP/BwDmS8Ef9bNAl049Qye+2c44IZC2QOljzjAqiD8v9MGKqv8SFn0kAADxL32ZgOrz9GdkuqynXuezFytV/01Y+3Gaq1ZzkV0Ky0bgq6z4D6vDyUTQYa7kmpDudFk03i9Q36YUG3/bsS1sNlrkI65zrAvyUMuvb+KVPkNkFnuj+9wwEBopTKYZPcwmp0nn9PpT2jrpbWTtBsbRmKzdYXLi+MLk6hLy7kClg9+PkUuuW2XJ+CmH8Zp3hmE5QNsllM5UBZtq/WY1BoQ6003w==",
+    "SigningCertURL": "https://sns.eu-west-1.amazonaws.com/SimpleNotificationService-test.pem"
+  },
+  "complaintV2": {
+    "Type": "Notification",
+    "MessageId": "e7a5c3b1-0000-4000-8000-000000000001",
+    "TopicArn": "arn:aws:sns:eu-west-1:123456789012:ses-feedback",
+    "Timestamp": "2026-11-29T10:00:00.000Z",
+    "Subject": "Amazon SES Email Event Notification",
+    "Message": "{\"notificationType\":\"Complaint\",\"complaint\":{\"complainedRecipients\":[{\"emailAddress\":\"angry@example.org\"}]},\"mail\":{\"messageId\":\"y\"}}",
+    "SignatureVersion": "2",
+    "Signature": "b9OnkZ3lUkfnlgnxaCU/ADLQ9RVs66DCQlUrCG8L+lRi11RG5ee0elsnES+Pslm0ee1dghKMwkOLGyjbBGyOwOJgtWvupi4p8CSrNi6KHxZReKSQy1zcPCmwGGGjJeB3p/yLp2z9v1Bg2jpSkswU38/Uzc+04C3pfp86LpdaQmb0pdfXdwr3fDXK3kElnKbQIGd7DI9eHeSVP4tUCsVAnnuNJ2vGgbweRoupFkkjXyq9pZH27fO4CVMG284HbQ+JwcxiTaq3pNgXAPX93qr0+R1Dn58FDCym4XchQuV1vwW2nDulihLvgTiqJQGQ/Py0hXQYBuIxSCg2ToV93wjbXw==",
+    "SigningCertURL": "https://sns.eu-west-1.amazonaws.com/SimpleNotificationService-test.pem"
+  },
+  "softBounceV2": {
+    "Type": "Notification",
+    "MessageId": "e7a5c3b1-0000-4000-8000-000000000001",
+    "TopicArn": "arn:aws:sns:eu-west-1:123456789012:ses-feedback",
+    "Timestamp": "2026-11-29T10:00:00.000Z",
+    "Message": "{\"notificationType\":\"Bounce\",\"bounce\":{\"bounceType\":\"Transient\",\"bouncedRecipients\":[{\"emailAddress\":\"full@example.org\"}]}}",
+    "SignatureVersion": "2",
+    "Signature": "B89Fr56aIj+t6K1oRG5K8uRJcymWAxnq6sbEitghWuyym8QWqqd3FAyXeCorApZplArjQhbB+hOc+AVHiBRCxqe5nC1995H8bVxBhZhG1ZqpVaQlQQD3SZuxL7asP2f70uCYGvLGT7Q6rTNdj+ybrLhYah/izUQlFAtdLcZYiU6nfESRbwD66ukn54JnHAbO2wWXcq17JpKfegv0RJGxjlf74vzVWBQwEeGGFUsLgWLmi5Q8iC9Acfpw8o3kRxfmmv26xh35Fo/kQoJB60y0ht0/i20YwaodD9QOLd7baRpH3eXmTn+2kyr8j2qPqm4Kp2EVVU120rWWAxV6ZhGpHw==",
+    "SigningCertURL": "https://sns.eu-west-1.amazonaws.com/SimpleNotificationService-test.pem"
+  },
+  "subscriptionV2": {
+    "Type": "SubscriptionConfirmation",
+    "MessageId": "e7a5c3b1-0000-4000-8000-000000000001",
+    "TopicArn": "arn:aws:sns:eu-west-1:123456789012:ses-feedback",
+    "Timestamp": "2026-11-29T10:00:00.000Z",
+    "Message": "You have chosen to subscribe",
+    "Token": "tok123",
+    "SubscribeURL": "https://sns.eu-west-1.amazonaws.com/?Action=ConfirmSubscription&TopicArn=x&Token=tok123",
+    "SignatureVersion": "2",
+    "Signature": "n63j+zqocKq6xd8qJj9Nuw7pbOxrAgVvsAQSH9GhK7PLqTAsfc3B09LT0WR5WyyyZuNtyu4B+jDt9hOWImMZnfrinBL+Vbzu4TqnP2J/xNPHGYwZgWl1D9ZWOmwSN+I4OKcWtxeqnAoXEAubmTzRFJVq6uIRxXzFqzXOaSXAjJAm2ITqQOGoR9i0m4OKKzDdH8PhU7s6vzs0NbFcK56d6iVK4QcDtGP6xfVFvaZ3p2us0JRIyxataevNxCgmllBkyq60I+rFGlOqO1225dFR6plm46c3pEv1IUD3CSMsKqk64zwgAwcInikPjOIr6Wc03KMBng52/vTIevFyuHm0aw==",
+    "SigningCertURL": "https://sns.eu-west-1.amazonaws.com/SimpleNotificationService-test.pem"
+  },
+  "otherTopicV2": {
+    "Type": "Notification",
+    "MessageId": "e7a5c3b1-0000-4000-8000-000000000001",
+    "TopicArn": "arn:aws:sns:eu-west-1:999999999999:other",
+    "Timestamp": "2026-11-29T10:00:00.000Z",
+    "Message": "{\"notificationType\":\"Bounce\",\"bounce\":{\"bounceType\":\"Permanent\",\"bounceSubType\":\"General\",\"bouncedRecipients\":[{\"emailAddress\":\"gone@example.org\"}]},\"mail\":{\"messageId\":\"x\"}}",
+    "SignatureVersion": "2",
+    "Signature": "Ns2L16tUX3r8+nlWEfpLUOz53W3bXUacqlmV71Q+9P0eA4Kphw5NTlQ3RtCu22plYsD2C73XSKE62y0GW7sCpOI8jNyXpIcSMFOvt5lqod1ax1yVWPmcGFEnkyz+vL9QmgRjzkYnjcA3yHwncB4mvv2rzBupuBNM+BOu9QZzHkoRKlyz494aCDrdW/HAvP7MRT+XUpObFGWRvYEMVnVys3Uq7q0/5+MuY0Nv9xIn29zHqJ/tY1mJE06C39tnKqen+agc0rYyWqQOY9GYY9EYN/CiSxPOTPg4vIDnyfK96Df8FJRP9AOKJz74hPiw/+npoYiRzbkTNcaR/FwArSaMNA==",
+    "SigningCertURL": "https://sns.eu-west-1.amazonaws.com/SimpleNotificationService-test.pem"
+  }
+}

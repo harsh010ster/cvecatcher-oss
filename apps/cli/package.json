@@ -1,0 +1,35 @@
+{
+  "name": "@cvecatcher/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "cvecatcher scan: find known vulnerabilities in a checkout or a container image, with fixes, without a server.",
+  "bin": {
+    "cvecatcher": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --passWithNoTests",
+    "scan": "tsx src/main.ts scan",
+    "bundle": "node build/bundle.mjs"
+  },
+  "dependencies": {
+    "@cvecatcher/advisory-plane": "workspace:*",
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/ecosystems": "workspace:*",
+    "@cvecatcher/inventory": "workspace:*",
+    "@cvecatcher/matching": "workspace:*",
+    "@cvecatcher/ownership": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*",
+    "@cvecatcher/watch": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

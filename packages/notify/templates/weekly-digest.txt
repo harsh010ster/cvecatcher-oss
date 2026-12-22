@@ -1,0 +1,27 @@
+{{teamName}}: your week in vulnerabilities
+{{week}}
+
+{{counts.open}} open ({{byTier}}). {{counts.newThisWeek}} new and {{counts.fixedThisWeek}} fixed this week{{#counts.exploited}}, {{counts.exploited}} known exploited{{/counts.exploited}}{{#counts.suppressed}}; {{counts.suppressed}} snoozed or accepted{{/counts.suppressed}}.
+{{#quietWeek}}
+Quiet week: 0 new.{{#quiet}} Nothing needs you this week.{{/quiet}}
+{{/quietWeek}}{{^quietWeek}}{{#quiet}}
+Nothing needs you this week.
+{{/quiet}}{{/quietWeek}}{{#hasCards}}
+DO THESE FIRST
+{{#cards}}
+{{#lines}}{{text}}
+{{/lines}}{{/cards}}{{#moreCards}}
+And {{moreCards}} in the app.
+{{/moreCards}}{{/hasCards}}{{#hasListOnly}}
+DO THESE FIRST
+{{#actions}}- {{#exploited}}EXPLOITED: {{/exploited}}{{text}} ({{tierLabel}})
+{{/actions}}{{#more}}And {{more}} in the app.
+{{/more}}{{/hasListOnly}}{{#hasFixes}}
+FIXES RELEASED THIS WEEK
+{{#fixes}}- {{text}}
+{{/fixes}}{{/hasFixes}}
+COVERAGE
+Scanning {{targetsNow}}.
+{{#coverageLines}}{{text}}
+{{/coverageLines}}
+Open your findings: {{url}}

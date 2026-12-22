@@ -1,0 +1,4 @@
+#define V8_MAJOR_VERSION 15
+#define V8_MINOR_VERSION 8
+#define V8_BUILD_NUMBER 62
+#define V8_PATCH_LEVEL 61

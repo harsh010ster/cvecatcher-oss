@@ -1,0 +1,11 @@
+{
+  "name": "@acme/payments",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Payment intents and refunds",
+  "main": "src/index.js",
+  "dependencies": {
+    "lodash": "4.17.20",
+    "uuid": "^9.0.1"
+  }
+}

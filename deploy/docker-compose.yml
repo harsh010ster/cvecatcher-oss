@@ -1,0 +1,44 @@
+# Local development stack. Pinned versions; bump deliberately.
+name: cvecatcher
+services:
+  postgres:
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: cvecatcher
+      POSTGRES_PASSWORD: cvecatcher
+      POSTGRES_DB: cvecatcher
+    ports: ["5432:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cvecatcher"], interval: 5s, retries: 20 }
+
+  temporal-db:
+    image: postgres:16.4
+    environment: { POSTGRES_USER: temporal, POSTGRES_PASSWORD: temporal }
+    volumes: [temporal-pg:/var/lib/postgresql/data]
+
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    depends_on: [temporal-db]
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: temporal
+      POSTGRES_PWD: temporal
+      POSTGRES_SEEDS: temporal-db
+    ports: ["7233:7233"]
+
+  temporal-ui:
+    image: temporalio/ui:2.31.2
+    depends_on: [temporal]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      # Payloads are encrypted per tenant; point the UI at the codec server (apps/api) to decode for authorized users.
+      TEMPORAL_CODEC_ENDPOINT: http://localhost:8081/codec
+    ports: ["8080:8080"]
+
+  dtrack-apiserver:
+    image: dependencytrack/apiserver:4.12.0
+    ports: ["8082:8080"]
+    volumes: [dtrack:/data]
+
+volumes: { pg: {}, temporal-pg: {}, dtrack: {} }

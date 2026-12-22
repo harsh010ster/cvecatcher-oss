@@ -1,0 +1,60 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": { "tlp": { "label": "CLEAR" } },
+    "notes": [{ "category": "summary", "text": "Document-level summary used when a vulnerability has no description." }],
+    "publisher": { "category": "vendor", "name": "Acme PSIRT", "namespace": "https://acme.example" },
+    "references": [{ "category": "self", "url": "https://acme.example/csaf/2026/acme-sa-2026-001.json" }],
+    "title": "Acme Gateway and SDK vulnerabilities",
+    "tracking": { "id": "ACME-SA-2026-001", "status": "final", "version": "1", "initial_release_date": "2026-11-02T00:00:00Z", "current_release_date": "2026-11-03T12:00:00Z" }
+  },
+  "product_tree": {
+    "branches": [{
+      "category": "vendor", "name": "Acme",
+      "branches": [
+        { "category": "product_name", "name": "Acme Gateway",
+          "branches": [
+            { "category": "product_version_range", "name": "vers:intdot/>=2.0|<2.4.1",
+              "product": { "name": "Acme Gateway >=2.0 <2.4.1", "product_id": "GW-RANGE", "product_identification_helper": { "cpe": "cpe:2.3:h:acme:gateway:*:*:*:*:*:*:*:*" } } },
+            { "category": "product_version_range", "name": "vers:intdot/>=2.4.1",
+              "product": { "name": "Acme Gateway >=2.4.1", "product_id": "GW-FIXED", "product_identification_helper": { "cpe": "cpe:2.3:h:acme:gateway:*:*:*:*:*:*:*:*" } } },
+            { "category": "product_version", "name": "1.9.9",
+              "product": { "name": "Acme Gateway 1.9.9", "product_id": "GW-199", "product_identification_helper": { "cpe": "cpe:2.3:h:acme:gateway:1.9.9:*:*:*:*:*:*:*" } } }
+          ] },
+        { "category": "product_name", "name": "Acme Control Center",
+          "branches": [
+            { "category": "product_version_range", "name": "vers:intdot/<5.2",
+              "product": { "name": "Acme Control Center < 5.2", "product_id": "ACC-OLD" } }
+          ] }
+      ]
+    }],
+    "full_product_names": [
+      { "name": "@acme/sdk 3.1.0", "product_id": "SDK-310", "product_identification_helper": { "purl": "pkg:npm/%40acme/sdk@3.1.0" } },
+      { "name": "@acme/sdk 3.1.1", "product_id": "SDK-311", "product_identification_helper": { "purl": "pkg:npm/%40acme/sdk@3.1.1" } },
+      { "name": "acme-core 1.4.0", "product_id": "CORE-140", "product_identification_helper": { "purl": "pkg:maven/com.acme/acme-core@1.4.0?type=jar" } },
+      { "name": "acme-core 1.5.0", "product_id": "CORE-150", "product_identification_helper": { "purl": "pkg:maven/com.acme/acme-core@1.5.0?type=jar" } }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-1111",
+      "title": "Gateway authentication bypass",
+      "notes": [{ "category": "description", "text": "An authentication bypass in the gateway web UI." }],
+      "product_status": { "known_affected": ["GW-RANGE", "GW-199", "ACC-OLD"], "fixed": ["GW-FIXED"] },
+      "scores": [
+        { "cvss_v3": { "version": "3.0", "baseScore": 9.8, "vectorString": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" }, "products": ["GW-RANGE"] },
+        { "cvss_v3": { "version": "3.1", "baseScore": 9.1, "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N" }, "products": ["GW-199"] }
+      ]
+    },
+    {
+      "title": "SDK and core library deserialization flaw",
+      "ids": [{ "system_name": "GitHub", "text": "GHSA-qqqq-rrrr-vvvv" }],
+      "product_status": { "known_affected": ["SDK-310", "CORE-140"], "fixed": ["SDK-311", "CORE-150"] }
+    },
+    {
+      "title": "Hardening note without an identifier",
+      "product_status": { "known_affected": ["ACC-OLD"] }
+    }
+  ]
+}

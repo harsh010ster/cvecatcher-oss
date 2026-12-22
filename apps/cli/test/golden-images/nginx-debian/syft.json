@@ -1,0 +1,4438 @@
+{
+ "artifacts": [
+  {
+   "id": "c02171bf930643dd",
+   "name": "adduser",
+   "version": "3.134",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/adduser@3.134?arch=all&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:adduser:adduser:3.134:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "cd0a6d87e2b9c130",
+   "name": "apt",
+   "version": "2.6.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/apt@2.6.1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:apt:apt:2.6.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "40a1bea66d66320b",
+   "name": "base-files",
+   "version": "12.4+deb12u5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/base-files@12.4%2Bdeb12u5?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:base-files:base-files:12.4\\+deb12u5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7cc4c7a70852c7fd",
+   "name": "base-passwd",
+   "version": "3.6.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/base-passwd@3.6.1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:base-passwd:base-passwd:3.6.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "cb1dd329c752ef18",
+   "name": "bash",
+   "version": "5.2.15-2+b2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/bash@5.2.15-2%2Bb2?arch=amd64&distro=debian-12.5&upstream=bash%405.2.15-2",
+   "cpes": [
+    "cpe:2.3:a:bash:bash:5.2.15-2\\+b2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "986e9a17b3feae39",
+   "name": "bsdutils",
+   "version": "1:2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:bsdutils:bsdutils:1\\:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "be469f8daafef306",
+   "name": "ca-certificates",
+   "version": "20230311",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/ca-certificates@20230311?arch=all&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:ca-certificates:ca-certificates:20230311:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "eca37691b87c0860",
+   "name": "coreutils",
+   "version": "9.1-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/coreutils@9.1-1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:coreutils:coreutils:9.1-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "637e0739239cb05f",
+   "name": "curl",
+   "version": "7.88.1-10+deb12u5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/curl@7.88.1-10%2Bdeb12u5?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:curl:curl:7.88.1-10\\+deb12u5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d99eda363265247f",
+   "name": "dash",
+   "version": "0.5.12-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/dash@0.5.12-2?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:dash:dash:0.5.12-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "242708e27fd24140",
+   "name": "debconf",
+   "version": "1.5.82",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/debconf@1.5.82?arch=all&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:debconf:debconf:1.5.82:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0515c4cafc5795a4",
+   "name": "debian-archive-keyring",
+   "version": "2023.3+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/debian-archive-keyring@2023.3%2Bdeb12u1?arch=all&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:debian-archive-keyring:debian-archive-keyring:2023.3\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2587c3c4d8d21d21",
+   "name": "debianutils",
+   "version": "5.7-0.5~deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/debianutils@5.7-0.5~deb12u1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:debianutils:debianutils:5.7-0.5\\~deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "eae3581d3fe173ec",
+   "name": "diffutils",
+   "version": "1:3.8-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/diffutils@1%3A3.8-4?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:diffutils:diffutils:1\\:3.8-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2818345ae43ed06c",
+   "name": "dpkg",
+   "version": "1.21.22",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/dpkg@1.21.22?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:dpkg:dpkg:1.21.22:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6d90e08617dae657",
+   "name": "e2fsprogs",
+   "version": "1.47.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/e2fsprogs@1.47.0-2?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:e2fsprogs:e2fsprogs:1.47.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1b6d210249e3ac45",
+   "name": "findutils",
+   "version": "4.9.0-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/findutils@4.9.0-4?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:findutils:findutils:4.9.0-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "516587f85a7db582",
+   "name": "fontconfig-config",
+   "version": "2.14.1-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/fontconfig-config@2.14.1-4?arch=amd64&distro=debian-12.5&upstream=fontconfig",
+   "cpes": [
+    "cpe:2.3:a:fontconfig-config:fontconfig-config:2.14.1-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9132035ca02d7c9f",
+   "name": "fonts-dejavu-core",
+   "version": "2.37-6",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/fonts-dejavu-core@2.37-6?arch=all&distro=debian-12.5&upstream=fonts-dejavu",
+   "cpes": [
+    "cpe:2.3:a:fonts-dejavu-core:fonts-dejavu-core:2.37-6:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "c49225535b1b30db",
+   "name": "gcc-12-base",
+   "version": "12.2.0-14",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/gcc-12-base@12.2.0-14?arch=amd64&distro=debian-12.5&upstream=gcc-12",
+   "cpes": [
+    "cpe:2.3:a:gcc-12-base:gcc-12-base:12.2.0-14:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b481d31c20656388",
+   "name": "gettext-base",
+   "version": "0.21-12",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/gettext-base@0.21-12?arch=amd64&distro=debian-12.5&upstream=gettext",
+   "cpes": [
+    "cpe:2.3:a:gettext-base:gettext-base:0.21-12:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "bbd0ff05d4cd008c",
+   "name": "gpgv",
+   "version": "2.2.40-1.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/gpgv@2.2.40-1.1?arch=amd64&distro=debian-12.5&upstream=gnupg2",
+   "cpes": [
+    "cpe:2.3:a:gpgv:gpgv:2.2.40-1.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "22c460e1da8ba8cd",
+   "name": "grep",
+   "version": "3.8-5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/grep@3.8-5?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:grep:grep:3.8-5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "aa527ab8cb576b14",
+   "name": "gzip",
+   "version": "1.12-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/gzip@1.12-1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:gzip:gzip:1.12-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6953da8863232503",
+   "name": "hostname",
+   "version": "3.23+nmu1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/hostname@3.23%2Bnmu1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:hostname:hostname:3.23\\+nmu1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "56428858868e818a",
+   "name": "init-system-helpers",
+   "version": "1.65.2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/init-system-helpers@1.65.2?arch=all&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:init-system-helpers:init-system-helpers:1.65.2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4ee0a8e1313191d3",
+   "name": "libabsl20220623",
+   "version": "20220623.1-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libabsl20220623@20220623.1-1?arch=amd64&distro=debian-12.5&upstream=abseil",
+   "cpes": [
+    "cpe:2.3:a:libabsl20220623:libabsl20220623:20220623.1-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d047530090108251",
+   "name": "libacl1",
+   "version": "2.3.1-3",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libacl1@2.3.1-3?arch=amd64&distro=debian-12.5&upstream=acl",
+   "cpes": [
+    "cpe:2.3:a:libacl1:libacl1:2.3.1-3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "25efad7c3f83d2c2",
+   "name": "libaom3",
+   "version": "3.6.0-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libaom3@3.6.0-1?arch=amd64&distro=debian-12.5&upstream=aom",
+   "cpes": [
+    "cpe:2.3:a:libaom3:libaom3:3.6.0-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "91b1396a4c2e715d",
+   "name": "libapt-pkg6.0",
+   "version": "2.6.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libapt-pkg6.0@2.6.1?arch=amd64&distro=debian-12.5&upstream=apt",
+   "cpes": [
+    "cpe:2.3:a:libapt-pkg6.0:libapt-pkg6.0:2.6.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "722285f8005c2384",
+   "name": "libattr1",
+   "version": "1:2.5.1-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libattr1@1%3A2.5.1-4?arch=amd64&distro=debian-12.5&upstream=attr",
+   "cpes": [
+    "cpe:2.3:a:libattr1:libattr1:1\\:2.5.1-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "e35c37c43c21e3d0",
+   "name": "libaudit-common",
+   "version": "1:3.0.9-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libaudit-common@1%3A3.0.9-1?arch=all&distro=debian-12.5&upstream=audit",
+   "cpes": [
+    "cpe:2.3:a:libaudit-common:libaudit-common:1\\:3.0.9-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "366c21d0062ecd94",
+   "name": "libaudit1",
+   "version": "1:3.0.9-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libaudit1@1%3A3.0.9-1?arch=amd64&distro=debian-12.5&upstream=audit",
+   "cpes": [
+    "cpe:2.3:a:libaudit1:libaudit1:1\\:3.0.9-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "106ac4042c1c1f44",
+   "name": "libavif15",
+   "version": "0.11.1-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libavif15@0.11.1-1?arch=amd64&distro=debian-12.5&upstream=libavif",
+   "cpes": [
+    "cpe:2.3:a:libavif15:libavif15:0.11.1-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2b7ae02571f13ce3",
+   "name": "libblkid1",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:libblkid1:libblkid1:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9b714a0ade39f145",
+   "name": "libbrotli1",
+   "version": "1.0.9-2+b6",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libbrotli1@1.0.9-2%2Bb6?arch=amd64&distro=debian-12.5&upstream=brotli%401.0.9-2",
+   "cpes": [
+    "cpe:2.3:a:libbrotli1:libbrotli1:1.0.9-2\\+b6:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6e136a5b8871310d",
+   "name": "libbsd0",
+   "version": "0.11.7-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libbsd0@0.11.7-2?arch=amd64&distro=debian-12.5&upstream=libbsd",
+   "cpes": [
+    "cpe:2.3:a:libbsd0:libbsd0:0.11.7-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "751ec9ae4280dd32",
+   "name": "libbz2-1.0",
+   "version": "1.0.8-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=bzip2%401.0.8-5",
+   "cpes": [
+    "cpe:2.3:a:libbz2-1.0:libbz2-1.0:1.0.8-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "318af3dc1a7152fd",
+   "name": "libc-bin",
+   "version": "2.36-9+deb12u4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u4?arch=amd64&distro=debian-12.5&upstream=glibc",
+   "cpes": [
+    "cpe:2.3:a:libc-bin:libc-bin:2.36-9\\+deb12u4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7658028c050a75c5",
+   "name": "libc6",
+   "version": "2.36-9+deb12u4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u4?arch=amd64&distro=debian-12.5&upstream=glibc",
+   "cpes": [
+    "cpe:2.3:a:libc6:libc6:2.36-9\\+deb12u4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9a34227939df7216",
+   "name": "libcap-ng0",
+   "version": "0.8.3-1+b3",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?arch=amd64&distro=debian-12.5&upstream=libcap-ng%400.8.3-1",
+   "cpes": [
+    "cpe:2.3:a:libcap-ng0:libcap-ng0:0.8.3-1\\+b3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "add28cf96ebfa7f8",
+   "name": "libcap2",
+   "version": "1:2.66-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libcap2@1%3A2.66-4?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:libcap2:libcap2:1\\:2.66-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ef81e66455f8fbf3",
+   "name": "libcom-err2",
+   "version": "1.47.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libcom-err2@1.47.0-2?arch=amd64&distro=debian-12.5&upstream=e2fsprogs",
+   "cpes": [
+    "cpe:2.3:a:libcom-err2:libcom-err2:1.47.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "66f0c5120721190f",
+   "name": "libcrypt1",
+   "version": "1:4.4.33-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libcrypt1@1%3A4.4.33-2?arch=amd64&distro=debian-12.5&upstream=libxcrypt",
+   "cpes": [
+    "cpe:2.3:a:libcrypt1:libcrypt1:1\\:4.4.33-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2a2223cd97ccf398",
+   "name": "libcurl4",
+   "version": "7.88.1-10+deb12u5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libcurl4@7.88.1-10%2Bdeb12u5?arch=amd64&distro=debian-12.5&upstream=curl",
+   "cpes": [
+    "cpe:2.3:a:libcurl4:libcurl4:7.88.1-10\\+deb12u5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "86b454e202c96821",
+   "name": "libdav1d6",
+   "version": "1.0.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libdav1d6@1.0.0-2?arch=amd64&distro=debian-12.5&upstream=dav1d",
+   "cpes": [
+    "cpe:2.3:a:libdav1d6:libdav1d6:1.0.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b0cb4641a25bfdd2",
+   "name": "libdb5.3",
+   "version": "5.3.28+dfsg2-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg2-1?arch=amd64&distro=debian-12.5&upstream=db5.3",
+   "cpes": [
+    "cpe:2.3:a:libdb5.3:libdb5.3:5.3.28\\+dfsg2-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "e9e852b82b9bceda",
+   "name": "libde265-0",
+   "version": "1.0.11-1+deb12u2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libde265-0@1.0.11-1%2Bdeb12u2?arch=amd64&distro=debian-12.5&upstream=libde265",
+   "cpes": [
+    "cpe:2.3:a:libde265-0:libde265-0:1.0.11-1\\+deb12u2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2690aae2bbaa51bf",
+   "name": "libdebconfclient0",
+   "version": "0.270",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libdebconfclient0@0.270?arch=amd64&distro=debian-12.5&upstream=cdebconf",
+   "cpes": [
+    "cpe:2.3:a:libdebconfclient0:libdebconfclient0:0.270:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "05eb2b8cad64f512",
+   "name": "libdeflate0",
+   "version": "1.14-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libdeflate0@1.14-1?arch=amd64&distro=debian-12.5&upstream=libdeflate",
+   "cpes": [
+    "cpe:2.3:a:libdeflate0:libdeflate0:1.14-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8f19d012fa950b7b",
+   "name": "libedit2",
+   "version": "3.1-20221030-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libedit2@3.1-20221030-2?arch=amd64&distro=debian-12.5&upstream=libedit",
+   "cpes": [
+    "cpe:2.3:a:libedit2:libedit2:3.1-20221030-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3dbf846e4aaedfc1",
+   "name": "libexpat1",
+   "version": "2.5.0-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libexpat1@2.5.0-1?arch=amd64&distro=debian-12.5&upstream=expat",
+   "cpes": [
+    "cpe:2.3:a:libexpat1:libexpat1:2.5.0-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ec6cb2e045948f74",
+   "name": "libext2fs2",
+   "version": "1.47.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libext2fs2@1.47.0-2?arch=amd64&distro=debian-12.5&upstream=e2fsprogs",
+   "cpes": [
+    "cpe:2.3:a:libext2fs2:libext2fs2:1.47.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3d64cbaa76084dc4",
+   "name": "libffi8",
+   "version": "3.4.4-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libffi8@3.4.4-1?arch=amd64&distro=debian-12.5&upstream=libffi",
+   "cpes": [
+    "cpe:2.3:a:libffi8:libffi8:3.4.4-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d9a5f51f87664282",
+   "name": "libfontconfig1",
+   "version": "2.14.1-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libfontconfig1@2.14.1-4?arch=amd64&distro=debian-12.5&upstream=fontconfig",
+   "cpes": [
+    "cpe:2.3:a:libfontconfig1:libfontconfig1:2.14.1-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "24f7dc137320719d",
+   "name": "libfreetype6",
+   "version": "2.12.1+dfsg-5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libfreetype6@2.12.1%2Bdfsg-5?arch=amd64&distro=debian-12.5&upstream=freetype",
+   "cpes": [
+    "cpe:2.3:a:libfreetype6:libfreetype6:2.12.1\\+dfsg-5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b871dc9561d90cd9",
+   "name": "libgav1-1",
+   "version": "0.18.0-1+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgav1-1@0.18.0-1%2Bb1?arch=amd64&distro=debian-12.5&upstream=libgav1%400.18.0-1",
+   "cpes": [
+    "cpe:2.3:a:libgav1-1:libgav1-1:0.18.0-1\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "13ba8f4912c8fba6",
+   "name": "libgcc-s1",
+   "version": "12.2.0-14",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgcc-s1@12.2.0-14?arch=amd64&distro=debian-12.5&upstream=gcc-12",
+   "cpes": [
+    "cpe:2.3:a:libgcc-s1:libgcc-s1:12.2.0-14:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9a90aa4aba898d76",
+   "name": "libgcrypt20",
+   "version": "1.10.1-3",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:libgcrypt20:libgcrypt20:1.10.1-3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b759e41eec98bfa7",
+   "name": "libgd3",
+   "version": "2.3.3-9",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgd3@2.3.3-9?arch=amd64&distro=debian-12.5&upstream=libgd2",
+   "cpes": [
+    "cpe:2.3:a:libgd3:libgd3:2.3.3-9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3a2d60c94a179e28",
+   "name": "libgeoip1",
+   "version": "1.6.12-10",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgeoip1@1.6.12-10?arch=amd64&distro=debian-12.5&upstream=geoip",
+   "cpes": [
+    "cpe:2.3:a:libgeoip1:libgeoip1:1.6.12-10:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4a42a38761bb84e0",
+   "name": "libgmp10",
+   "version": "2:6.2.1+dfsg1-1.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgmp10@2%3A6.2.1%2Bdfsg1-1.1?arch=amd64&distro=debian-12.5&upstream=gmp",
+   "cpes": [
+    "cpe:2.3:a:libgmp10:libgmp10:2\\:6.2.1\\+dfsg1-1.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f765c3ed42e78c16",
+   "name": "libgnutls30",
+   "version": "3.7.9-2+deb12u2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgnutls30@3.7.9-2%2Bdeb12u2?arch=amd64&distro=debian-12.5&upstream=gnutls28",
+   "cpes": [
+    "cpe:2.3:a:libgnutls30:libgnutls30:3.7.9-2\\+deb12u2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "bbf12da6801244e7",
+   "name": "libgpg-error0",
+   "version": "1.46-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgpg-error0@1.46-1?arch=amd64&distro=debian-12.5&upstream=libgpg-error",
+   "cpes": [
+    "cpe:2.3:a:libgpg-error0:libgpg-error0:1.46-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "51c3a27d2acc60d4",
+   "name": "libgssapi-krb5-2",
+   "version": "1.20.1-2+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libgssapi-krb5-2@1.20.1-2%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=krb5",
+   "cpes": [
+    "cpe:2.3:a:libgssapi-krb5-2:libgssapi-krb5-2:1.20.1-2\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "45cb205532b979b0",
+   "name": "libheif1",
+   "version": "1.15.1-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libheif1@1.15.1-1?arch=amd64&distro=debian-12.5&upstream=libheif",
+   "cpes": [
+    "cpe:2.3:a:libheif1:libheif1:1.15.1-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "244c6a089f6b6308",
+   "name": "libhogweed6",
+   "version": "3.8.1-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libhogweed6@3.8.1-2?arch=amd64&distro=debian-12.5&upstream=nettle",
+   "cpes": [
+    "cpe:2.3:a:libhogweed6:libhogweed6:3.8.1-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8094c1d23a695aeb",
+   "name": "libicu72",
+   "version": "72.1-3",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libicu72@72.1-3?arch=amd64&distro=debian-12.5&upstream=icu",
+   "cpes": [
+    "cpe:2.3:a:libicu72:libicu72:72.1-3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "000ea285a5c77eab",
+   "name": "libidn2-0",
+   "version": "2.3.3-1+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?arch=amd64&distro=debian-12.5&upstream=libidn2%402.3.3-1",
+   "cpes": [
+    "cpe:2.3:a:libidn2-0:libidn2-0:2.3.3-1\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4def493d5f96533c",
+   "name": "libintl",
+   "version": "0.21",
+   "type": "java-archive",
+   "foundBy": "java-archive-cataloger",
+   "locations": [
+    {
+     "path": "/usr/share/java/libintl-0.21.jar"
+    }
+   ],
+   "language": "java",
+   "purl": "pkg:maven/libintl/libintl@0.21",
+   "cpes": [
+    "cpe:2.3:a:libintl:libintl:0.21:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "63933a9eb4c88edb",
+   "name": "libjbig0",
+   "version": "2.1-6.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libjbig0@2.1-6.1?arch=amd64&distro=debian-12.5&upstream=jbigkit",
+   "cpes": [
+    "cpe:2.3:a:libjbig0:libjbig0:2.1-6.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f77f569a5f74623c",
+   "name": "libjpeg62-turbo",
+   "version": "1:2.1.5-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libjpeg62-turbo@1%3A2.1.5-2?arch=amd64&distro=debian-12.5&upstream=libjpeg-turbo",
+   "cpes": [
+    "cpe:2.3:a:libjpeg62-turbo:libjpeg62-turbo:1\\:2.1.5-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "158208d5c2ee7a88",
+   "name": "libk5crypto3",
+   "version": "1.20.1-2+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libk5crypto3@1.20.1-2%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=krb5",
+   "cpes": [
+    "cpe:2.3:a:libk5crypto3:libk5crypto3:1.20.1-2\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fbac937687c498c7",
+   "name": "libkeyutils1",
+   "version": "1.6.3-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libkeyutils1@1.6.3-2?arch=amd64&distro=debian-12.5&upstream=keyutils",
+   "cpes": [
+    "cpe:2.3:a:libkeyutils1:libkeyutils1:1.6.3-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ddceafdda07f3ffc",
+   "name": "libkrb5-3",
+   "version": "1.20.1-2+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libkrb5-3@1.20.1-2%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=krb5",
+   "cpes": [
+    "cpe:2.3:a:libkrb5-3:libkrb5-3:1.20.1-2\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "06120afa696984f9",
+   "name": "libkrb5support0",
+   "version": "1.20.1-2+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libkrb5support0@1.20.1-2%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=krb5",
+   "cpes": [
+    "cpe:2.3:a:libkrb5support0:libkrb5support0:1.20.1-2\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "692b9197d4b21a92",
+   "name": "libldap-2.5-0",
+   "version": "2.5.13+dfsg-5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libldap-2.5-0@2.5.13%2Bdfsg-5?arch=amd64&distro=debian-12.5&upstream=openldap",
+   "cpes": [
+    "cpe:2.3:a:libldap-2.5-0:libldap-2.5-0:2.5.13\\+dfsg-5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "63f594cc52fa7de8",
+   "name": "liblerc4",
+   "version": "4.0.0+ds-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/liblerc4@4.0.0%2Bds-2?arch=amd64&distro=debian-12.5&upstream=lerc",
+   "cpes": [
+    "cpe:2.3:a:liblerc4:liblerc4:4.0.0\\+ds-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7b6901adcac17545",
+   "name": "liblz4-1",
+   "version": "1.9.4-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/liblz4-1@1.9.4-1?arch=amd64&distro=debian-12.5&upstream=lz4",
+   "cpes": [
+    "cpe:2.3:a:liblz4-1:liblz4-1:1.9.4-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "662a9900a4bda15b",
+   "name": "liblzma5",
+   "version": "5.4.1-0.2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/liblzma5@5.4.1-0.2?arch=amd64&distro=debian-12.5&upstream=xz-utils",
+   "cpes": [
+    "cpe:2.3:a:liblzma5:liblzma5:5.4.1-0.2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f7a02d5b69549304",
+   "name": "libmd0",
+   "version": "1.0.4-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libmd0@1.0.4-2?arch=amd64&distro=debian-12.5&upstream=libmd",
+   "cpes": [
+    "cpe:2.3:a:libmd0:libmd0:1.0.4-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "dec74b15ae13b955",
+   "name": "libmount1",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:libmount1:libmount1:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1ac1c6a69a1bbe8a",
+   "name": "libnettle8",
+   "version": "3.8.1-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libnettle8@3.8.1-2?arch=amd64&distro=debian-12.5&upstream=nettle",
+   "cpes": [
+    "cpe:2.3:a:libnettle8:libnettle8:3.8.1-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "db54deec82b59ab9",
+   "name": "libnghttp2-14",
+   "version": "1.52.0-1+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libnghttp2-14@1.52.0-1%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=nghttp2",
+   "cpes": [
+    "cpe:2.3:a:libnghttp2-14:libnghttp2-14:1.52.0-1\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9b604e85503fcd9e",
+   "name": "libnuma1",
+   "version": "2.0.16-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libnuma1@2.0.16-1?arch=amd64&distro=debian-12.5&upstream=numactl",
+   "cpes": [
+    "cpe:2.3:a:libnuma1:libnuma1:2.0.16-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0027543880aaec84",
+   "name": "libp11-kit0",
+   "version": "0.24.1-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libp11-kit0@0.24.1-2?arch=amd64&distro=debian-12.5&upstream=p11-kit",
+   "cpes": [
+    "cpe:2.3:a:libp11-kit0:libp11-kit0:0.24.1-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "45cb74db37890fcb",
+   "name": "libpam-modules",
+   "version": "1.5.2-6+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpam-modules@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=pam",
+   "cpes": [
+    "cpe:2.3:a:libpam-modules:libpam-modules:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "e4f8e00708b10286",
+   "name": "libpam-modules-bin",
+   "version": "1.5.2-6+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpam-modules-bin@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=pam",
+   "cpes": [
+    "cpe:2.3:a:libpam-modules-bin:libpam-modules-bin:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d999b14dbdd1d9d1",
+   "name": "libpam-runtime",
+   "version": "1.5.2-6+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpam-runtime@1.5.2-6%2Bdeb12u1?arch=all&distro=debian-12.5&upstream=pam",
+   "cpes": [
+    "cpe:2.3:a:libpam-runtime:libpam-runtime:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "811b930a8c4909ff",
+   "name": "libpam0g",
+   "version": "1.5.2-6+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpam0g@1.5.2-6%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=pam",
+   "cpes": [
+    "cpe:2.3:a:libpam0g:libpam0g:1.5.2-6\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fdd1d61b217ae9fe",
+   "name": "libpcre2-8-0",
+   "version": "10.42-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpcre2-8-0@10.42-1?arch=amd64&distro=debian-12.5&upstream=pcre2",
+   "cpes": [
+    "cpe:2.3:a:libpcre2-8-0:libpcre2-8-0:10.42-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "309858506bb9f77e",
+   "name": "libpng16-16",
+   "version": "1.6.39-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpng16-16@1.6.39-2?arch=amd64&distro=debian-12.5&upstream=libpng1.6",
+   "cpes": [
+    "cpe:2.3:a:libpng16-16:libpng16-16:1.6.39-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d51afc405e13215d",
+   "name": "libpsl5",
+   "version": "0.21.2-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libpsl5@0.21.2-1?arch=amd64&distro=debian-12.5&upstream=libpsl",
+   "cpes": [
+    "cpe:2.3:a:libpsl5:libpsl5:0.21.2-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "73eac6f4e8e623fb",
+   "name": "librav1e0",
+   "version": "0.5.1-6",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/librav1e0@0.5.1-6?arch=amd64&distro=debian-12.5&upstream=rust-rav1e",
+   "cpes": [
+    "cpe:2.3:a:librav1e0:librav1e0:0.5.1-6:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "205c0d59fead0030",
+   "name": "librtmp1",
+   "version": "2.4+20151223.gitfa8646d.1-2+b2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/librtmp1@2.4%2B20151223.gitfa8646d.1-2%2Bb2?arch=amd64&distro=debian-12.5&upstream=rtmpdump%402.4%2B20151223.gitfa8646d.1-2",
+   "cpes": [
+    "cpe:2.3:a:librtmp1:librtmp1:2.4\\+20151223.gitfa8646d.1-2\\+b2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "25efd5aa65ab55cb",
+   "name": "libsasl2-2",
+   "version": "2.1.28+dfsg-10",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsasl2-2@2.1.28%2Bdfsg-10?arch=amd64&distro=debian-12.5&upstream=cyrus-sasl2",
+   "cpes": [
+    "cpe:2.3:a:libsasl2-2:libsasl2-2:2.1.28\\+dfsg-10:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4f1c60756841024e",
+   "name": "libsasl2-modules-db",
+   "version": "2.1.28+dfsg-10",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsasl2-modules-db@2.1.28%2Bdfsg-10?arch=amd64&distro=debian-12.5&upstream=cyrus-sasl2",
+   "cpes": [
+    "cpe:2.3:a:libsasl2-modules-db:libsasl2-modules-db:2.1.28\\+dfsg-10:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "dbb4a19f1481dfbd",
+   "name": "libseccomp2",
+   "version": "2.5.4-1+b3",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libseccomp2@2.5.4-1%2Bb3?arch=amd64&distro=debian-12.5&upstream=libseccomp%402.5.4-1",
+   "cpes": [
+    "cpe:2.3:a:libseccomp2:libseccomp2:2.5.4-1\\+b3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b898b3b52ac4e1df",
+   "name": "libselinux1",
+   "version": "3.4-1+b6",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libselinux1@3.4-1%2Bb6?arch=amd64&distro=debian-12.5&upstream=libselinux%403.4-1",
+   "cpes": [
+    "cpe:2.3:a:libselinux1:libselinux1:3.4-1\\+b6:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4a9257795fc45897",
+   "name": "libsemanage-common",
+   "version": "3.4-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsemanage-common@3.4-1?arch=all&distro=debian-12.5&upstream=libsemanage",
+   "cpes": [
+    "cpe:2.3:a:libsemanage-common:libsemanage-common:3.4-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3e495c97375273f7",
+   "name": "libsemanage2",
+   "version": "3.4-1+b5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsemanage2@3.4-1%2Bb5?arch=amd64&distro=debian-12.5&upstream=libsemanage%403.4-1",
+   "cpes": [
+    "cpe:2.3:a:libsemanage2:libsemanage2:3.4-1\\+b5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ef742c3346e74452",
+   "name": "libsepol2",
+   "version": "3.4-2.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsepol2@3.4-2.1?arch=amd64&distro=debian-12.5&upstream=libsepol",
+   "cpes": [
+    "cpe:2.3:a:libsepol2:libsepol2:3.4-2.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "bfabc461c8dd571d",
+   "name": "libsmartcols1",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:libsmartcols1:libsmartcols1:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "cab1e63fc6135cbc",
+   "name": "libss2",
+   "version": "1.47.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libss2@1.47.0-2?arch=amd64&distro=debian-12.5&upstream=e2fsprogs",
+   "cpes": [
+    "cpe:2.3:a:libss2:libss2:1.47.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "865a7a71606e882c",
+   "name": "libssh2-1",
+   "version": "1.10.0-3+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libssh2-1@1.10.0-3%2Bb1?arch=amd64&distro=debian-12.5&upstream=libssh2%401.10.0-3",
+   "cpes": [
+    "cpe:2.3:a:libssh2-1:libssh2-1:1.10.0-3\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5d41ca3583025b24",
+   "name": "libssl3",
+   "version": "3.0.11-1~deb12u2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libssl3@3.0.11-1~deb12u2?arch=amd64&distro=debian-12.5&upstream=openssl",
+   "cpes": [
+    "cpe:2.3:a:libssl3:libssl3:3.0.11-1\\~deb12u2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "666a5f4e605e5972",
+   "name": "libstdc++6",
+   "version": "12.2.0-14",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libstdc%2B%2B6@12.2.0-14?arch=amd64&distro=debian-12.5&upstream=gcc-12",
+   "cpes": [
+    "cpe:2.3:a:libstdc\\+\\+6:libstdc\\+\\+6:12.2.0-14:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7f1a9982e04c8695",
+   "name": "libsvtav1enc1",
+   "version": "1.4.1+dfsg-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsvtav1enc1@1.4.1%2Bdfsg-1?arch=amd64&distro=debian-12.5&upstream=svt-av1",
+   "cpes": [
+    "cpe:2.3:a:libsvtav1enc1:libsvtav1enc1:1.4.1\\+dfsg-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1b4330db61fbdc75",
+   "name": "libsystemd0",
+   "version": "252.22-1~deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libsystemd0@252.22-1~deb12u1?arch=amd64&distro=debian-12.5&upstream=systemd",
+   "cpes": [
+    "cpe:2.3:a:libsystemd0:libsystemd0:252.22-1\\~deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9479e0d741e00d54",
+   "name": "libtasn1-6",
+   "version": "4.19.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libtasn1-6@4.19.0-2?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:libtasn1-6:libtasn1-6:4.19.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2d7dab3839357f3a",
+   "name": "libtiff6",
+   "version": "4.5.0-6+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libtiff6@4.5.0-6%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=tiff",
+   "cpes": [
+    "cpe:2.3:a:libtiff6:libtiff6:4.5.0-6\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a6231fb14cfeaaac",
+   "name": "libtinfo6",
+   "version": "6.4-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libtinfo6@6.4-4?arch=amd64&distro=debian-12.5&upstream=ncurses",
+   "cpes": [
+    "cpe:2.3:a:libtinfo6:libtinfo6:6.4-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2838de68fab1deda",
+   "name": "libudev1",
+   "version": "252.22-1~deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libudev1@252.22-1~deb12u1?arch=amd64&distro=debian-12.5&upstream=systemd",
+   "cpes": [
+    "cpe:2.3:a:libudev1:libudev1:252.22-1\\~deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f167882223735de0",
+   "name": "libunistring2",
+   "version": "1.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libunistring2@1.0-2?arch=amd64&distro=debian-12.5&upstream=libunistring",
+   "cpes": [
+    "cpe:2.3:a:libunistring2:libunistring2:1.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "76ab68f38832e176",
+   "name": "libuuid1",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:libuuid1:libuuid1:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "cfcf99d71826eb13",
+   "name": "libwebp7",
+   "version": "1.2.4-0.2+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libwebp7@1.2.4-0.2%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=libwebp",
+   "cpes": [
+    "cpe:2.3:a:libwebp7:libwebp7:1.2.4-0.2\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "34a64022d390bd72",
+   "name": "libx11-6",
+   "version": "2:1.8.4-2+deb12u2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libx11-6@2%3A1.8.4-2%2Bdeb12u2?arch=amd64&distro=debian-12.5&upstream=libx11",
+   "cpes": [
+    "cpe:2.3:a:libx11-6:libx11-6:2\\:1.8.4-2\\+deb12u2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "84c243396fc7f065",
+   "name": "libx11-data",
+   "version": "2:1.8.4-2+deb12u2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libx11-data@2%3A1.8.4-2%2Bdeb12u2?arch=all&distro=debian-12.5&upstream=libx11",
+   "cpes": [
+    "cpe:2.3:a:libx11-data:libx11-data:2\\:1.8.4-2\\+deb12u2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "cb4c671429bbbc03",
+   "name": "libx265-199",
+   "version": "3.5-2+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libx265-199@3.5-2%2Bb1?arch=amd64&distro=debian-12.5&upstream=x265%403.5-2",
+   "cpes": [
+    "cpe:2.3:a:libx265-199:libx265-199:3.5-2\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "872ab899721fb21d",
+   "name": "libxau6",
+   "version": "1:1.0.9-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxau6@1%3A1.0.9-1?arch=amd64&distro=debian-12.5&upstream=libxau",
+   "cpes": [
+    "cpe:2.3:a:libxau6:libxau6:1\\:1.0.9-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fcf65efa31b482cf",
+   "name": "libxcb1",
+   "version": "1.15-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxcb1@1.15-1?arch=amd64&distro=debian-12.5&upstream=libxcb",
+   "cpes": [
+    "cpe:2.3:a:libxcb1:libxcb1:1.15-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "41ba9697e8228d4b",
+   "name": "libxdmcp6",
+   "version": "1:1.1.2-3",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxdmcp6@1%3A1.1.2-3?arch=amd64&distro=debian-12.5&upstream=libxdmcp",
+   "cpes": [
+    "cpe:2.3:a:libxdmcp6:libxdmcp6:1\\:1.1.2-3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "56d606d927587ff2",
+   "name": "libxml2",
+   "version": "2.9.14+dfsg-1.3~deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3~deb12u1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:libxml2:libxml2:2.9.14\\+dfsg-1.3\\~deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "07bc70427a2415c9",
+   "name": "libxpm4",
+   "version": "1:3.5.12-1.1+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxpm4@1%3A3.5.12-1.1%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=libxpm",
+   "cpes": [
+    "cpe:2.3:a:libxpm4:libxpm4:1\\:3.5.12-1.1\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7e8594016959ff36",
+   "name": "libxslt1.1",
+   "version": "1.1.35-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxslt1.1@1.1.35-1?arch=amd64&distro=debian-12.5&upstream=libxslt",
+   "cpes": [
+    "cpe:2.3:a:libxslt1.1:libxslt1.1:1.1.35-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "662454f7c4742a97",
+   "name": "libxxhash0",
+   "version": "0.8.1-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libxxhash0@0.8.1-1?arch=amd64&distro=debian-12.5&upstream=xxhash",
+   "cpes": [
+    "cpe:2.3:a:libxxhash0:libxxhash0:0.8.1-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8a9b682d6f1e5b6f",
+   "name": "libyuv0",
+   "version": "0.0~git20230123.b2528b0-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libyuv0@0.0~git20230123.b2528b0-1?arch=amd64&distro=debian-12.5&upstream=libyuv",
+   "cpes": [
+    "cpe:2.3:a:libyuv0:libyuv0:0.0\\~git20230123.b2528b0-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7cc55da81007017d",
+   "name": "libzstd1",
+   "version": "1.5.4+dfsg2-5",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5?arch=amd64&distro=debian-12.5&upstream=libzstd",
+   "cpes": [
+    "cpe:2.3:a:libzstd1:libzstd1:1.5.4\\+dfsg2-5:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "bd569415f7e00dfc",
+   "name": "login",
+   "version": "1:4.13+dfsg1-1+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bb1?arch=amd64&distro=debian-12.5&upstream=shadow%401%3A4.13%2Bdfsg1-1",
+   "cpes": [
+    "cpe:2.3:a:login:login:1\\:4.13\\+dfsg1-1\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "94c3b8f93ae4c4fa",
+   "name": "logsave",
+   "version": "1.47.0-2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/logsave@1.47.0-2?arch=amd64&distro=debian-12.5&upstream=e2fsprogs",
+   "cpes": [
+    "cpe:2.3:a:logsave:logsave:1.47.0-2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "81ae31ac445c7dbb",
+   "name": "mawk",
+   "version": "1.3.4.20200120-3.1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/mawk@1.3.4.20200120-3.1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:mawk:mawk:1.3.4.20200120-3.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "cbd7d72dc818472b",
+   "name": "mount",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/mount@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:mount:mount:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ec73073218fd031a",
+   "name": "ncurses-base",
+   "version": "6.4-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/ncurses-base@6.4-4?arch=all&distro=debian-12.5&upstream=ncurses",
+   "cpes": [
+    "cpe:2.3:a:ncurses-base:ncurses-base:6.4-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "c5b18ac268f2ccdf",
+   "name": "ncurses-bin",
+   "version": "6.4-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/ncurses-bin@6.4-4?arch=amd64&distro=debian-12.5&upstream=ncurses",
+   "cpes": [
+    "cpe:2.3:a:ncurses-bin:ncurses-bin:6.4-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "64cee98fbc6b9dbf",
+   "name": "nginx",
+   "version": "1.25.3-1~bookworm",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/nginx@1.25.3-1~bookworm?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:nginx:nginx:1.25.3-1\\~bookworm:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "579fb7f7e6b14648",
+   "name": "nginx-module-geoip",
+   "version": "1.25.3-1~bookworm",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/nginx-module-geoip@1.25.3-1~bookworm?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:nginx-module-geoip:nginx-module-geoip:1.25.3-1\\~bookworm:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b187eeb7e6daaac8",
+   "name": "nginx-module-image-filter",
+   "version": "1.25.3-1~bookworm",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/nginx-module-image-filter@1.25.3-1~bookworm?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:nginx-module-image-filter:nginx-module-image-filter:1.25.3-1\\~bookworm:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a2e7bd862cf1ec87",
+   "name": "nginx-module-njs",
+   "version": "1.25.3+0.8.2-1~bookworm",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/nginx-module-njs@1.25.3%2B0.8.2-1~bookworm?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:nginx-module-njs:nginx-module-njs:1.25.3\\+0.8.2-1\\~bookworm:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4041762dd97acc36",
+   "name": "nginx-module-xslt",
+   "version": "1.25.3-1~bookworm",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/nginx-module-xslt@1.25.3-1~bookworm?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:nginx-module-xslt:nginx-module-xslt:1.25.3-1\\~bookworm:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a6f022a6a999e5d3",
+   "name": "openssl",
+   "version": "3.0.11-1~deb12u2",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/openssl@3.0.11-1~deb12u2?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:openssl:openssl:3.0.11-1\\~deb12u2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0446056d9af727bc",
+   "name": "passwd",
+   "version": "1:4.13+dfsg1-1+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bb1?arch=amd64&distro=debian-12.5&upstream=shadow%401%3A4.13%2Bdfsg1-1",
+   "cpes": [
+    "cpe:2.3:a:passwd:passwd:1\\:4.13\\+dfsg1-1\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "39500f819c1a54b5",
+   "name": "perl-base",
+   "version": "5.36.0-7+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u1?arch=amd64&distro=debian-12.5&upstream=perl",
+   "cpes": [
+    "cpe:2.3:a:perl-base:perl-base:5.36.0-7\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "29a4796fb455ff5b",
+   "name": "sed",
+   "version": "4.9-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/sed@4.9-1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:sed:sed:4.9-1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ad6415822991d492",
+   "name": "sysvinit-utils",
+   "version": "3.06-4",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/sysvinit-utils@3.06-4?arch=amd64&distro=debian-12.5&upstream=sysvinit",
+   "cpes": [
+    "cpe:2.3:a:sysvinit-utils:sysvinit-utils:3.06-4:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f8ad3f5238dbcf6a",
+   "name": "tar",
+   "version": "1.34+dfsg-1.2+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/tar@1.34%2Bdfsg-1.2%2Bdeb12u1?arch=amd64&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:tar:tar:1.34\\+dfsg-1.2\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6c2fd3309d258012",
+   "name": "tzdata",
+   "version": "2024a-0+deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/tzdata@2024a-0%2Bdeb12u1?arch=all&distro=debian-12.5",
+   "cpes": [
+    "cpe:2.3:a:tzdata:tzdata:2024a-0\\+deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5d5368e5a339ea05",
+   "name": "usr-is-merged",
+   "version": "37~deb12u1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/usr-is-merged@37~deb12u1?arch=all&distro=debian-12.5&upstream=usrmerge",
+   "cpes": [
+    "cpe:2.3:a:usr-is-merged:usr-is-merged:37\\~deb12u1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "565674e104c95505",
+   "name": "util-linux",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:util-linux:util-linux:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7abe9865ac156656",
+   "name": "util-linux-extra",
+   "version": "2.38.1-5+b1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bb1?arch=amd64&distro=debian-12.5&upstream=util-linux%402.38.1-5",
+   "cpes": [
+    "cpe:2.3:a:util-linux-extra:util-linux-extra:2.38.1-5\\+b1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "077923f667034501",
+   "name": "zlib1g",
+   "version": "1:1.2.13.dfsg-1",
+   "type": "deb",
+   "foundBy": "dpkg-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "purl": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?arch=amd64&distro=debian-12.5&upstream=zlib",
+   "cpes": [
+    "cpe:2.3:a:zlib1g:zlib1g:1\\:1.2.13.dfsg-1:*:*:*:*:*:*:*"
+   ]
+  }
+ ],
+ "artifactRelationships": [
+  {
+   "parent": "000ea285a5c77eab",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "000ea285a5c77eab",
+   "child": "d51afc405e13215d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "000ea285a5c77eab",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0027543880aaec84",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0446056d9af727bc",
+   "child": "c02171bf930643dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0515c4cafc5795a4",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "05eb2b8cad64f512",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "06120afa696984f9",
+   "child": "158208d5c2ee7a88",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "06120afa696984f9",
+   "child": "51c3a27d2acc60d4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "06120afa696984f9",
+   "child": "ddceafdda07f3ffc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "205c0d59fead0030",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "24f7dc137320719d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "309858506bb9f77e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "56d606d927587ff2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "637e0739239cb05f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "64cee98fbc6b9dbf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "865a7a71606e882c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "077923f667034501",
+   "child": "bbd0ff05d4cd008c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "07bc70427a2415c9",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "106ac4042c1c1f44",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "4ee0a8e1313191d3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "63f594cc52fa7de8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "666a5f4e605e5972",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "73eac6f4e8e623fb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "7658028c050a75c5",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "8094c1d23a695aeb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "8a9b682d6f1e5b6f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "b871dc9561d90cd9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "13ba8f4912c8fba6",
+   "child": "e9e852b82b9bceda",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "158208d5c2ee7a88",
+   "child": "51c3a27d2acc60d4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "158208d5c2ee7a88",
+   "child": "ddceafdda07f3ffc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1ac1c6a69a1bbe8a",
+   "child": "205c0d59fead0030",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1ac1c6a69a1bbe8a",
+   "child": "244c6a089f6b6308",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1ac1c6a69a1bbe8a",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1b4330db61fbdc75",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1b4330db61fbdc75",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1b4330db61fbdc75",
+   "child": "986e9a17b3feae39",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1b4330db61fbdc75",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "205c0d59fead0030",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "242708e27fd24140",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "242708e27fd24140",
+   "child": "516587f85a7db582",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "242708e27fd24140",
+   "child": "6c2fd3309d258012",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "242708e27fd24140",
+   "child": "811b930a8c4909ff",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "242708e27fd24140",
+   "child": "be469f8daafef306",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "242708e27fd24140",
+   "child": "d999b14dbdd1d9d1",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "244c6a089f6b6308",
+   "child": "205c0d59fead0030",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "244c6a089f6b6308",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "24f7dc137320719d",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "24f7dc137320719d",
+   "child": "d9a5f51f87664282",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2587c3c4d8d21d21",
+   "child": "cb1dd329c752ef18",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2587c3c4d8d21d21",
+   "child": "d99eda363265247f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "25efad7c3f83d2c2",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "25efad7c3f83d2c2",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "25efd5aa65ab55cb",
+   "child": "692b9197d4b21a92",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2690aae2bbaa51bf",
+   "child": "7cc4c7a70852c7fd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2818345ae43ed06c",
+   "child": "22c460e1da8ba8cd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2818345ae43ed06c",
+   "child": "39500f819c1a54b5",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2818345ae43ed06c",
+   "child": "aa527ab8cb576b14",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2818345ae43ed06c",
+   "child": "d99eda363265247f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2838de68fab1deda",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2838de68fab1deda",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2a2223cd97ccf398",
+   "child": "637e0739239cb05f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2b7ae02571f13ce3",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2b7ae02571f13ce3",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2b7ae02571f13ce3",
+   "child": "cbd7d72dc818472b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2b7ae02571f13ce3",
+   "child": "dec74b15ae13b955",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2d7dab3839357f3a",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "309858506bb9f77e",
+   "child": "24f7dc137320719d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "309858506bb9f77e",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "34a64022d390bd72",
+   "child": "07bc70427a2415c9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "3e495c97375273f7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "7abe9865ac156656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "811b930a8c4909ff",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "bd569415f7e00dfc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "366c21d0062ecd94",
+   "child": "e4f8e00708b10286",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3a2d60c94a179e28",
+   "child": "579fb7f7e6b14648",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3d64cbaa76084dc4",
+   "child": "0027543880aaec84",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3dbf846e4aaedfc1",
+   "child": "d9a5f51f87664282",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3e495c97375273f7",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "40a1bea66d66320b",
+   "child": "cb1dd329c752ef18",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "41ba9697e8228d4b",
+   "child": "fcf65efa31b482cf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "45cb205532b979b0",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "45cb74db37890fcb",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "45cb74db37890fcb",
+   "child": "bd569415f7e00dfc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "45cb74db37890fcb",
+   "child": "d999b14dbdd1d9d1",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4a42a38761bb84e0",
+   "child": "205c0d59fead0030",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4a42a38761bb84e0",
+   "child": "244c6a089f6b6308",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4a42a38761bb84e0",
+   "child": "eca37691b87c0860",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4a42a38761bb84e0",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4a9257795fc45897",
+   "child": "3e495c97375273f7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ee0a8e1313191d3",
+   "child": "b871dc9561d90cd9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4f1c60756841024e",
+   "child": "25efd5aa65ab55cb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "516587f85a7db582",
+   "child": "d9a5f51f87664282",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "51c3a27d2acc60d4",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "56d606d927587ff2",
+   "child": "4041762dd97acc36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "56d606d927587ff2",
+   "child": "7e8594016959ff36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "56d606d927587ff2",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d41ca3583025b24",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d41ca3583025b24",
+   "child": "64cee98fbc6b9dbf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d41ca3583025b24",
+   "child": "865a7a71606e882c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d41ca3583025b24",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d41ca3583025b24",
+   "child": "a6f022a6a999e5d3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d41ca3583025b24",
+   "child": "ddceafdda07f3ffc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5d5368e5a339ea05",
+   "child": "56428858868e818a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "63933a9eb4c88edb",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "63f594cc52fa7de8",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "64cee98fbc6b9dbf",
+   "child": "4041762dd97acc36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "64cee98fbc6b9dbf",
+   "child": "579fb7f7e6b14648",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "64cee98fbc6b9dbf",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "64cee98fbc6b9dbf",
+   "child": "b187eeb7e6daaac8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "662454f7c4742a97",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "662a9900a4bda15b",
+   "child": "1b4330db61fbdc75",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "662a9900a4bda15b",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "662a9900a4bda15b",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "662a9900a4bda15b",
+   "child": "56d606d927587ff2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "662a9900a4bda15b",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "4ee0a8e1313191d3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "63f594cc52fa7de8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "8094c1d23a695aeb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "8a9b682d6f1e5b6f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "b871dc9561d90cd9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "cb4c671429bbbc03",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "666a5f4e605e5972",
+   "child": "e9e852b82b9bceda",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "39500f819c1a54b5",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "64cee98fbc6b9dbf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "bd569415f7e00dfc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66f0c5120721190f",
+   "child": "e4f8e00708b10286",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "692b9197d4b21a92",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6e136a5b8871310d",
+   "child": "41ba9697e8228d4b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6e136a5b8871310d",
+   "child": "8f19d012fa950b7b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "722285f8005c2384",
+   "child": "eca37691b87c0860",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "73eac6f4e8e623fb",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "751ec9ae4280dd32",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "751ec9ae4280dd32",
+   "child": "3e495c97375273f7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "751ec9ae4280dd32",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "751ec9ae4280dd32",
+   "child": "bbd0ff05d4cd008c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "000ea285a5c77eab",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "0027543880aaec84",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "05eb2b8cad64f512",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "06120afa696984f9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "077923f667034501",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "07bc70427a2415c9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "13ba8f4912c8fba6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "158208d5c2ee7a88",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "1ac1c6a69a1bbe8a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "1b4330db61fbdc75",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "1b6d210249e3ac45",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "205c0d59fead0030",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "22c460e1da8ba8cd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "244c6a089f6b6308",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "24f7dc137320719d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2587c3c4d8d21d21",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "25efad7c3f83d2c2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "25efd5aa65ab55cb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2690aae2bbaa51bf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2838de68fab1deda",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "29a4796fb455ff5b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2b7ae02571f13ce3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "309858506bb9f77e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "318af3dc1a7152fd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "34a64022d390bd72",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "366c21d0062ecd94",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "39500f819c1a54b5",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "3a2d60c94a179e28",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "3d64cbaa76084dc4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "3dbf846e4aaedfc1",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "3e495c97375273f7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "4041762dd97acc36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "41ba9697e8228d4b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "4a42a38761bb84e0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "4ee0a8e1313191d3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "4f1c60756841024e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "51c3a27d2acc60d4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "56d606d927587ff2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "579fb7f7e6b14648",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "5d41ca3583025b24",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "637e0739239cb05f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "63933a9eb4c88edb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "63f594cc52fa7de8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "64cee98fbc6b9dbf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "662454f7c4742a97",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "662a9900a4bda15b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "666a5f4e605e5972",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "66f0c5120721190f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "692b9197d4b21a92",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "6953da8863232503",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "6e136a5b8871310d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "722285f8005c2384",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "73eac6f4e8e623fb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "751ec9ae4280dd32",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "76ab68f38832e176",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "7abe9865ac156656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "7b6901adcac17545",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "7cc4c7a70852c7fd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "7cc55da81007017d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "7e8594016959ff36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "7f1a9982e04c8695",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "8094c1d23a695aeb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "811b930a8c4909ff",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "81ae31ac445c7dbb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "865a7a71606e882c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "86b454e202c96821",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "872ab899721fb21d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "8a9b682d6f1e5b6f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "8f19d012fa950b7b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "9479e0d741e00d54",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "94c3b8f93ae4c4fa",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "986e9a17b3feae39",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "9a34227939df7216",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "9a90aa4aba898d76",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "9b604e85503fcd9e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "9b714a0ade39f145",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "a6231fb14cfeaaac",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "a6f022a6a999e5d3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "aa527ab8cb576b14",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "ad6415822991d492",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "add28cf96ebfa7f8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "b0cb4641a25bfdd2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "b187eeb7e6daaac8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "b481d31c20656388",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "b871dc9561d90cd9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "b898b3b52ac4e1df",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "bbd0ff05d4cd008c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "bbf12da6801244e7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "bd569415f7e00dfc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "bfabc461c8dd571d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "c5b18ac268f2ccdf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "cab1e63fc6135cbc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "cb1dd329c752ef18",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "cb4c671429bbbc03",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "cbd7d72dc818472b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "cfcf99d71826eb13",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "d047530090108251",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "d51afc405e13215d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "d99eda363265247f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "d9a5f51f87664282",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "db54deec82b59ab9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "dbb4a19f1481dfbd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "ddceafdda07f3ffc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "dec74b15ae13b955",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "e4f8e00708b10286",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "e9e852b82b9bceda",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "eae3581d3fe173ec",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "ec6cb2e045948f74",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "eca37691b87c0860",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "ef742c3346e74452",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "ef81e66455f8fbf3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "f167882223735de0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "f77f569a5f74623c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "f7a02d5b69549304",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "f8ad3f5238dbcf6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "fbac937687c498c7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "fcf65efa31b482cf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7658028c050a75c5",
+   "child": "fdd1d61b217ae9fe",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "76ab68f38832e176",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "76ab68f38832e176",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7abe9865ac156656",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7b6901adcac17545",
+   "child": "1b4330db61fbdc75",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7b6901adcac17545",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7cc55da81007017d",
+   "child": "1b4330db61fbdc75",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7cc55da81007017d",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7cc55da81007017d",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7cc55da81007017d",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7cc55da81007017d",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7e8594016959ff36",
+   "child": "4041762dd97acc36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7f1a9982e04c8695",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8094c1d23a695aeb",
+   "child": "56d606d927587ff2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "811b930a8c4909ff",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "811b930a8c4909ff",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "811b930a8c4909ff",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "811b930a8c4909ff",
+   "child": "bd569415f7e00dfc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "811b930a8c4909ff",
+   "child": "e4f8e00708b10286",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "81ae31ac445c7dbb",
+   "child": "40a1bea66d66320b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "84c243396fc7f065",
+   "child": "34a64022d390bd72",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "865a7a71606e882c",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "86b454e202c96821",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "86b454e202c96821",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "872ab899721fb21d",
+   "child": "fcf65efa31b482cf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8a9b682d6f1e5b6f",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8f19d012fa950b7b",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9132035ca02d7c9f",
+   "child": "516587f85a7db582",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "91b1396a4c2e715d",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9479e0d741e00d54",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "94c3b8f93ae4c4fa",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9a34227939df7216",
+   "child": "366c21d0062ecd94",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9a34227939df7216",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9a90aa4aba898d76",
+   "child": "1b4330db61fbdc75",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9a90aa4aba898d76",
+   "child": "7e8594016959ff36",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9a90aa4aba898d76",
+   "child": "91b1396a4c2e715d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9a90aa4aba898d76",
+   "child": "bbd0ff05d4cd008c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9b604e85503fcd9e",
+   "child": "cb4c671429bbbc03",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9b714a0ade39f145",
+   "child": "24f7dc137320719d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9b714a0ade39f145",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a6231fb14cfeaaac",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a6231fb14cfeaaac",
+   "child": "8f19d012fa950b7b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a6231fb14cfeaaac",
+   "child": "c5b18ac268f2ccdf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a6231fb14cfeaaac",
+   "child": "cb1dd329c752ef18",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a6f022a6a999e5d3",
+   "child": "be469f8daafef306",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ad6415822991d492",
+   "child": "64cee98fbc6b9dbf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "add28cf96ebfa7f8",
+   "child": "1b4330db61fbdc75",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b0cb4641a25bfdd2",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b0cb4641a25bfdd2",
+   "child": "4f1c60756841024e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b759e41eec98bfa7",
+   "child": "b187eeb7e6daaac8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b871dc9561d90cd9",
+   "child": "106ac4042c1c1f44",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "0446056d9af727bc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "1b6d210249e3ac45",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "29a4796fb455ff5b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "3e495c97375273f7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "7cc4c7a70852c7fd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "cbd7d72dc818472b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "dec74b15ae13b955",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "e4f8e00708b10286",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "eca37691b87c0860",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b898b3b52ac4e1df",
+   "child": "f8ad3f5238dbcf6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bbd0ff05d4cd008c",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bbf12da6801244e7",
+   "child": "9a90aa4aba898d76",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bbf12da6801244e7",
+   "child": "bbd0ff05d4cd008c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bfabc461c8dd571d",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bfabc461c8dd571d",
+   "child": "7abe9865ac156656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "bfabc461c8dd571d",
+   "child": "cbd7d72dc818472b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c02171bf930643dd",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c49225535b1b30db",
+   "child": "13ba8f4912c8fba6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c49225535b1b30db",
+   "child": "666a5f4e605e5972",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "cab1e63fc6135cbc",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "cb4c671429bbbc03",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "cfcf99d71826eb13",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "cfcf99d71826eb13",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d047530090108251",
+   "child": "29a4796fb455ff5b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d047530090108251",
+   "child": "eca37691b87c0860",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d047530090108251",
+   "child": "f8ad3f5238dbcf6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d51afc405e13215d",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d999b14dbdd1d9d1",
+   "child": "bd569415f7e00dfc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d9a5f51f87664282",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "db54deec82b59ab9",
+   "child": "2a2223cd97ccf398",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "dbb4a19f1481dfbd",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ddceafdda07f3ffc",
+   "child": "51c3a27d2acc60d4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "dec74b15ae13b955",
+   "child": "565674e104c95505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "dec74b15ae13b955",
+   "child": "cbd7d72dc818472b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e35c37c43c21e3d0",
+   "child": "366c21d0062ecd94",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e4f8e00708b10286",
+   "child": "45cb74db37890fcb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e9e852b82b9bceda",
+   "child": "45cb205532b979b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ec6cb2e045948f74",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ef742c3346e74452",
+   "child": "3e495c97375273f7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ef81e66455f8fbf3",
+   "child": "51c3a27d2acc60d4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ef81e66455f8fbf3",
+   "child": "6d90e08617dae657",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ef81e66455f8fbf3",
+   "child": "cab1e63fc6135cbc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ef81e66455f8fbf3",
+   "child": "ddceafdda07f3ffc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f167882223735de0",
+   "child": "000ea285a5c77eab",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f167882223735de0",
+   "child": "d51afc405e13215d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f167882223735de0",
+   "child": "f765c3ed42e78c16",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f765c3ed42e78c16",
+   "child": "205c0d59fead0030",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f765c3ed42e78c16",
+   "child": "692b9197d4b21a92",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f765c3ed42e78c16",
+   "child": "cd0a6d87e2b9c130",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f77f569a5f74623c",
+   "child": "2d7dab3839357f3a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f77f569a5f74623c",
+   "child": "8a9b682d6f1e5b6f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f77f569a5f74623c",
+   "child": "b759e41eec98bfa7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f7a02d5b69549304",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f7a02d5b69549304",
+   "child": "6e136a5b8871310d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f8ad3f5238dbcf6a",
+   "child": "2818345ae43ed06c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fbac937687c498c7",
+   "child": "ddceafdda07f3ffc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fcf65efa31b482cf",
+   "child": "34a64022d390bd72",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fdd1d61b217ae9fe",
+   "child": "22c460e1da8ba8cd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fdd1d61b217ae9fe",
+   "child": "64cee98fbc6b9dbf",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fdd1d61b217ae9fe",
+   "child": "a2e7bd862cf1ec87",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fdd1d61b217ae9fe",
+   "child": "b898b3b52ac4e1df",
+   "type": "dependency-of"
+  }
+ ],
+ "source": {
+  "type": "image",
+  "name": "nginx",
+  "version": "1.25.3",
+  "metadata": {
+   "userInput": "nginx:1.25.3@sha256:b41c95c4080d503eac2e455a47280079c5905c6281a1a5ee8fe75b52a92b35a0",
+   "imageID": "sha256:247f7abff9f7097bbdab57df76fedd124d1e24a6ec4944fb5ef0ad128997ce05",
+   "manifestDigest": "sha256:b41c95c4080d503eac2e455a47280079c5905c6281a1a5ee8fe75b52a92b35a0",
+   "repoDigests": [
+    "index.docker.io/library/nginx@sha256:b41c95c4080d503eac2e455a47280079c5905c6281a1a5ee8fe75b52a92b35a0"
+   ],
+   "tags": [],
+   "architecture": "amd64",
+   "os": "linux"
+  }
+ },
+ "distro": {
+  "prettyName": "Debian GNU/Linux 12 (bookworm)",
+  "name": "Debian GNU/Linux",
+  "id": "debian",
+  "version": "12 (bookworm)",
+  "versionID": "12.5",
+  "versionCodename": "bookworm",
+  "homeURL": "https://www.debian.org/",
+  "supportURL": "https://www.debian.org/support",
+  "bugReportURL": "https://bugs.debian.org/"
+ },
+ "descriptor": {
+  "name": "syft",
+  "version": "1.57.1"
+ }
+}

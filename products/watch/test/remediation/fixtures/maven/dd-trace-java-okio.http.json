@@ -1,0 +1,990 @@
+{
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.11.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio",
+      "version": "1.17.5",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.17.5",
+      "resolvedName": "com.squareup.okio:okio",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.12.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio",
+      "version": "2.10.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.10.0",
+      "resolvedName": "com.squareup.okio:okio",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.4.31",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.4.31",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.13.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio",
+      "version": "2.10.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.10.0",
+      "resolvedName": "com.squareup.okio:okio",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.6.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.6.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.14.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio",
+      "version": "2.10.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.10.0",
+      "resolvedName": "com.squareup.okio:okio",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.7.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.7.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.15.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio",
+      "version": "2.10.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.10.0",
+      "resolvedName": "com.squareup.okio:okio",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.8.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.15.1:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio-jvm",
+      "version": "3.7.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.7.0",
+      "resolvedName": "com.squareup.okio:okio-jvm",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.8.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.moshi%3Amoshi/versions/1.15.2:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "com.squareup.okio:okio-jvm",
+      "version": "3.7.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.7.0",
+      "resolvedName": "com.squareup.okio:okio-jvm",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.8.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.okio%3Aokio-jvm/versions/3.7.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.9.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.9.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.okio%3Aokio/versions/1.17.5:requirements": {
+  "body": {
+   "maven": {
+    "parent": {
+     "system": "MAVEN",
+     "name": "com.squareup.okio:okio-parent",
+     "version": "1.17.5"
+    },
+    "dependencies": [
+     {
+      "name": "com.google.code.findbugs:jsr305",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.0.2",
+      "resolvedName": "com.google.code.findbugs:jsr305",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.codehaus.mojo:animal-sniffer-annotations",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "true",
+      "exclusions": [],
+      "resolvedVersion": "1.10",
+      "resolvedName": "org.codehaus.mojo:animal-sniffer-annotations",
+      "origin": "",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "true"
+     },
+     {
+      "name": "junit:junit",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "test",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "4.11",
+      "resolvedName": "junit:junit",
+      "origin": "",
+      "resolvedScope": "test",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "1.17.5",
+      "resolvedName": "com.squareup.okio:okio-parent",
+      "origin": "parent",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "3.0.2",
+      "resolvedName": "com.google.code.findbugs:jsr305",
+      "origin": "management",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "4.11",
+      "resolvedName": "junit:junit",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "1.10",
+      "resolvedName": "org.codehaus.mojo:animal-sniffer-annotations",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "1.4.1",
+      "resolvedName": "org.openjdk.jmh:jmh-core",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "1.4.1",
+      "resolvedName": "org.openjdk.jmh:jmh-generator-annprocess",
+      "origin": "management",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/com.squareup.okio%3Aokio/versions/2.10.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.4.20",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.4.20",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.4.20",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.4.20",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains%3Aannotations/versions/13.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [],
+    "dependencyManagement": [],
+    "properties": [
+     {
+      "name": "project.build.sourceEncoding",
+      "value": "UTF-8"
+     }
+    ],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-common/versions/1.4.20:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-jdk7/versions/1.6.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.6.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.6.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-jdk7/versions/1.7.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.7.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.7.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-jdk7/versions/1.8.21:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.8.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-jdk8/versions/1.6.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.6.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.6.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "version": "1.6.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.6.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-jdk8/versions/1.7.0:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.7.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.7.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "version": "1.7.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.7.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib-jdk8/versions/1.8.21:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib",
+      "version": "1.8.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "version": "1.8.21",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib/versions/1.4.20:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.4.20",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.4.20",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains:annotations",
+      "version": "13.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "13.0",
+      "resolvedName": "org.jetbrains:annotations",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib/versions/1.4.31:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.4.31",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.4.31",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains:annotations",
+      "version": "13.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "13.0",
+      "resolvedName": "org.jetbrains:annotations",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.jetbrains.kotlin%3Akotlin-stdlib/versions/1.9.21:requirements": {
+  "body": {
+   "maven": {
+    "dependencies": [
+     {
+      "name": "org.jetbrains:annotations",
+      "version": "13.0",
+      "classifier": "",
+      "type": "",
+      "scope": "compile",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "13.0",
+      "resolvedName": "org.jetbrains:annotations",
+      "origin": "",
+      "resolvedScope": "compile",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.9.21",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.9.21",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "version": "1.8.0",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "version": "1.8.0",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.8.0",
+      "resolvedName": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.9.21",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "",
+      "resolvedName": "",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": ""
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.9.21",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "",
+      "resolvedName": "",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": ""
+     },
+     {
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+      "version": "1.9.21",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "",
+      "resolvedName": "",
+      "origin": "management",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": ""
+     }
+    ],
+    "properties": [],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://repo1.maven.org/maven2/com/squareup/moshi/moshi/maven-metadata.xml": {
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<metadata>\n  <groupId>com.squareup.moshi</groupId>\n  <artifactId>moshi</artifactId>\n  <versioning>\n    <latest>1.15.2</latest>\n    <release>1.15.2</release>\n    <versions>\n      <version>0.9.0</version>\n      <version>1.0.0</version>\n      <version>1.1.0</version>\n      <version>1.2.0</version>\n      <version>1.3.0</version>\n      <version>1.3.1</version>\n      <version>1.4.0</version>\n      <version>1.5.0</version>\n      <version>1.6.0-RC1</version>\n      <version>1.6.0</version>\n      <version>1.7.0</version>\n      <version>1.8.0</version>\n      <version>1.9.0</version>\n      <version>1.9.1</version>\n      <version>1.9.2</version>\n      <version>1.9.3</version>\n      <version>1.10.0</version>\n      <version>1.11.0</version>\n      <version>1.12.0</version>\n      <version>1.13.0</version>\n      <version>1.14.0</version>\n      <version>1.15.0</version>\n      <version>1.15.1</version>\n      <version>1.15.2</version>\n    </versions>\n    <lastUpdated>20241205165310</lastUpdated>\n  </versioning>\n</metadata>\n"
+ },
+ "GET https://repo1.maven.org/maven2/com/squareup/okio/okio/maven-metadata.xml": {
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<metadata>\n  <groupId>com.squareup.okio</groupId>\n  <artifactId>okio</artifactId>\n  <versioning>\n    <latest>3.18.2</latest>\n    <release>3.18.2</release>\n    <versions>\n      <version>0.5.0</version>\n      <version>0.6.0</version>\n      <version>0.6.1</version>\n      <version>0.7.0</version>\n      <version>0.8.0</version>\n      <version>0.9.0</version>\n      <version>1.0.0</version>\n      <version>1.0.1</version>\n      <version>1.1.0</version>\n      <version>1.2.0</version>\n      <version>1.3.0</version>\n      <version>1.4.0</version>\n      <version>1.5.0</version>\n      <version>1.6.0</version>\n      <version>1.7.0</version>\n      <version>1.8.0</version>\n      <version>1.9.0</version>\n      <version>1.10.0</version>\n      <version>1.11.0</version>\n      <version>1.12.0</version>\n      <version>1.13.0</version>\n      <version>1.14.0</version>\n      <version>1.14.1</version>\n      <version>1.15.0</version>\n      <version>1.16.0</version>\n      <version>1.17.0</version>\n      <version>1.17.1</version>\n      <version>1.17.2</version>\n      <version>1.17.3</version>\n      <version>1.17.4</version>\n      <version>1.17.5</version>\n      <version>1.17.6</version>\n      <version>2.0.0-RC1</version>\n      <version>2.0.0</version>\n      <version>2.1.0</version>\n      <version>2.2.0</version>\n      <version>2.2.1</version>\n      <version>2.2.2</version>\n      <version>2.3.0</version>\n      <version>2.4.0</version>\n      <version>2.4.1</version>\n      <version>2.4.2</version>\n      <version>2.4.3</version>\n      <version>2.5.0</version>\n      <version>2.6.0</version>\n      <version>2.7.0-alpha.lockfree.1</version>\n      <version>2.7.0-alpha.lockfree.2</version>\n      <version>2.7.0</version>\n      <version>2.8.0</version>\n      <version>2.9.0</version>\n      <version>2.10.0</version>\n      <version>3.0.0-alpha.1</version>\n      <version>3.0.0-alpha.2</version>\n      <version>3.0.0-alpha.3</version>\n      <version>3.0.0-alpha.4</version>\n      <version>3.0.0-alpha.5</version>\n      <version>3.0.0-alpha.6</version>\n      <version>3.0.0-alpha.7</version>\n      <version>3.0.0-alpha.8</version>\n      <version>3.0.0-alpha.9</version>\n      <version>3.0.0-alpha.10</version>\n      <version>3.0.0-alpha.11</version>\n      <version>3.0.0</version>\n      <version>3.1.0</version>\n      <version>3.2.0</version>\n      <version>3.3.0</version>\n      <version>3.4.0</version>\n      <version>3.5.0</version>\n      <version>3.6.0</version>\n      <version>3.7.0</version>\n      <version>3.8.0</version>\n      <version>3.9.0</version>\n      <version>3.9.1</version>\n      <version>3.10.0</version>\n      <version>3.10.1</version>\n      <version>3.10.2</version>\n      <version>3.11.0</version>\n      <version>3.12.0</version>\n      <version>3.13.0</version>\n      <version>3.14.0</version>\n      <version>3.15.0</version>\n      <version>3.16.0</version>\n      <version>3.16.1</version>\n      <version>3.16.2</version>\n      <version>3.16.3</version>\n      <version>3.16.4</version>\n      <version>3.17.0</version>\n      <version>3.18.0</version>\n      <version>3.18.1</version>\n      <version>3.18.2</version>\n    </versions>\n    <lastUpdated>20260904202127</lastUpdated>\n  </versioning>\n</metadata>\n"
+ }
+}

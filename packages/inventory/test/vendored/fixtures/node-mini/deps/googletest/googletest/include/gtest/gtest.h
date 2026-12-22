@@ -1,0 +1,1 @@
+#define GTEST_INCLUDE_GTEST_GTEST_H_

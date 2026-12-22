@@ -1,0 +1,2 @@
+#define MBEDTLS_VERSION_MAJOR  4
+#define MBEDTLS_VERSION_STRING         "4.0.0"

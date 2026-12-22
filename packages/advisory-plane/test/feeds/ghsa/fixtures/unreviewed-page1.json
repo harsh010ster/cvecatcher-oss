@@ -1,0 +1,36 @@
+[
+  {
+    "ghsa_id": "GHSA-2c2c-3h3h-4j4j",
+    "cve_id": "CVE-2026-90001",
+    "url": "https://api.github.com/advisories/GHSA-2c2c-3h3h-4j4j",
+    "html_url": "https://github.com/advisories/GHSA-2c2c-3h3h-4j4j",
+    "type": "unreviewed",
+    "summary": "",
+    "description": "Synthetic unreviewed advisory (shape of GET /advisories?type=unreviewed; the API is not reachable from the WP-130 session).",
+    "severity": "critical",
+    "identifiers": [{ "type": "GHSA", "value": "GHSA-2c2c-3h3h-4j4j" }, { "type": "CVE", "value": "CVE-2026-90001" }],
+    "references": ["https://nvd.nist.gov/vuln/detail/CVE-2026-90001"],
+    "published_at": "2026-11-20T00:00:00Z",
+    "updated_at": "2026-11-21T00:00:00Z",
+    "github_reviewed_at": null,
+    "nvd_published_at": "2026-11-19T00:00:00Z",
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      { "package": { "ecosystem": "pip", "name": "examplepkg" }, "vulnerable_version_range": "< 2.0.0", "first_patched_version": "2.0.0", "vulnerable_functions": [] }
+    ],
+    "cvss": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 9.8 }
+  },
+  {
+    "ghsa_id": "GHSA-5m5m-6p6p-7q7q",
+    "cve_id": "CVE-2026-90002",
+    "type": "unreviewed",
+    "summary": "",
+    "description": "Unreviewed advisory without a package (most of them): nothing to match, skipped.",
+    "severity": "high",
+    "identifiers": [{ "type": "CVE", "value": "CVE-2026-90002" }],
+    "references": [],
+    "published_at": "2026-11-20T00:00:00Z",
+    "updated_at": "2026-11-22T00:00:00Z",
+    "vulnerabilities": []
+  }
+]

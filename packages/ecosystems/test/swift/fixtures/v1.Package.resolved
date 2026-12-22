@@ -1,0 +1,22 @@
+{
+  "object": {
+    "pins": [
+      {
+        "package": "ZIPFoundation",
+        "repositoryURL": "https://github.com/weichsel/ZIPFoundation.git",
+        "state": { "branch": null, "revision": "1b662e2e7a091710ad8a963263939984e2ebf527", "version": "0.9.17" }
+      },
+      {
+        "package": "swift-nio",
+        "repositoryURL": "https://github.com/apple/swift-nio.git",
+        "state": { "branch": null, "revision": "a4e0a27cd46df26fe11f9da2cdd3b5f7e7e3c4a1", "version": "2.29.0" }
+      },
+      {
+        "package": "Down",
+        "repositoryURL": "https://github.com/johnxnguyen/Down",
+        "state": { "branch": "master", "revision": "e754ab1c80920dd51a8e08290c912ac1c2ac8b58", "version": null }
+      }
+    ]
+  },
+  "version": 1
+}

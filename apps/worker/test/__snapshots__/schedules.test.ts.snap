@@ -1,0 +1,149 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`scheduleDefinitions > matches the snapshot (advisory sync per feed hourly, KEV/EPSS daily, inventory nightly, detect hourly) 1`] = `
+[
+  {
+    "args": [
+      {
+        "cursor": null,
+        "source": "epss",
+      },
+    ],
+    "catchupWindow": "12h",
+    "cronExpressions": [
+      "20 7 * * *",
+    ],
+    "description": "advisory sync: epss",
+    "overlap": "SKIP",
+    "scheduleId": "vc-advisory-sync-epss",
+    "taskQueue": "vc-advisory",
+    "workflowId": "advisory-sync:epss",
+    "workflowType": "advisorySyncWorkflow",
+  },
+  {
+    "args": [
+      {
+        "cursor": null,
+        "source": "ghsa",
+      },
+    ],
+    "catchupWindow": "1h",
+    "cronExpressions": [
+      "15 * * * *",
+    ],
+    "description": "advisory sync: ghsa",
+    "overlap": "SKIP",
+    "scheduleId": "vc-advisory-sync-ghsa",
+    "taskQueue": "vc-advisory",
+    "workflowId": "advisory-sync:ghsa",
+    "workflowType": "advisorySyncWorkflow",
+  },
+  {
+    "args": [
+      {
+        "cursor": null,
+        "source": "kev",
+      },
+    ],
+    "catchupWindow": "12h",
+    "cronExpressions": [
+      "10 6 * * *",
+    ],
+    "description": "advisory sync: kev",
+    "overlap": "SKIP",
+    "scheduleId": "vc-advisory-sync-kev",
+    "taskQueue": "vc-advisory",
+    "workflowId": "advisory-sync:kev",
+    "workflowType": "advisorySyncWorkflow",
+  },
+  {
+    "args": [
+      {
+        "cursor": null,
+        "source": "nvd",
+      },
+    ],
+    "catchupWindow": "1h",
+    "cronExpressions": [
+      "25 * * * *",
+    ],
+    "description": "advisory sync: nvd",
+    "overlap": "SKIP",
+    "scheduleId": "vc-advisory-sync-nvd",
+    "taskQueue": "vc-advisory",
+    "workflowId": "advisory-sync:nvd",
+    "workflowType": "advisorySyncWorkflow",
+  },
+  {
+    "args": [
+      {
+        "cursor": null,
+        "source": "osv",
+      },
+    ],
+    "catchupWindow": "1h",
+    "cronExpressions": [
+      "5 * * * *",
+    ],
+    "description": "advisory sync: osv",
+    "overlap": "SKIP",
+    "scheduleId": "vc-advisory-sync-osv",
+    "taskQueue": "vc-advisory",
+    "workflowId": "advisory-sync:osv",
+    "workflowType": "advisorySyncWorkflow",
+  },
+  {
+    "args": [
+      {
+        "cursor": null,
+        "source": "vendor-csaf",
+      },
+    ],
+    "catchupWindow": "1h",
+    "cronExpressions": [
+      "45 * * * *",
+    ],
+    "description": "advisory sync: vendor-csaf",
+    "overlap": "SKIP",
+    "scheduleId": "vc-advisory-sync-vendor-csaf",
+    "taskQueue": "vc-advisory",
+    "workflowId": "advisory-sync:vendor-csaf",
+    "workflowType": "advisorySyncWorkflow",
+  },
+  {
+    "args": [
+      {
+        "tenantId": "t-acme",
+      },
+    ],
+    "catchupWindow": "1h",
+    "cronExpressions": [
+      "40 * * * *",
+    ],
+    "description": "detect: hourly keep-alive of the tenant detect daemon",
+    "overlap": "SKIP",
+    "scheduleId": "vc-detect-t-acme",
+    "taskQueue": "vc-detect",
+    "workflowId": "detect-keepalive:t-acme",
+    "workflowType": "detectKeepaliveWorkflow",
+  },
+  {
+    "args": [
+      {
+        "targetIds": [],
+        "tenantId": "t-acme",
+      },
+    ],
+    "catchupWindow": "6h",
+    "cronExpressions": [
+      "30 2 * * *",
+    ],
+    "description": "inventory: nightly SBOM refresh of all targets",
+    "overlap": "SKIP",
+    "scheduleId": "vc-inventory-t-acme",
+    "taskQueue": "vc-detect",
+    "workflowId": "inventory:t-acme:scheduled",
+    "workflowType": "inventoryWorkflow",
+  },
+]
+`;

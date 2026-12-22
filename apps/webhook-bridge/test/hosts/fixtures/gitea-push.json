@@ -1,0 +1,4 @@
+{"ref":"refs/heads/main","before":"1111111111111111111111111111111111111111","after":"2222222222222222222222222222222222222222","compare_url":"https://git.acme.example/acme/api/compare/x","total_commits":1,
+ "commits":[{"id":"2222222222222222222222222222222222222222","message":"bump","added":[],"removed":[],"modified":["go.sum"]}],
+ "repository":{"id":1,"owner":{"id":1,"login":"acme","username":"acme"},"name":"api","full_name":"acme/api","html_url":"https://git.acme.example/acme/api","default_branch":"main","private":true},
+ "pusher":{"login":"jdoe"},"sender":{"login":"jdoe"}}

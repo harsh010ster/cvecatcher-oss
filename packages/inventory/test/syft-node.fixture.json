@@ -1,0 +1,365 @@
+{
+ "artifactRelationships": [
+  {
+   "child": "b7ecb12a4062ccb8",
+   "parent": "2dc97c8b3626f3dd",
+   "type": "dependency-of"
+  },
+  {
+   "child": "2dc97c8b3626f3dd",
+   "parent": "5663b4cf72e840e9",
+   "type": "dependency-of"
+  },
+  {
+   "child": "312e051f6dd5d03b",
+   "parent": "5663b4cf72e840e9",
+   "type": "dependency-of"
+  },
+  {
+   "child": "b7ecb12a4062ccb8",
+   "parent": "5663b4cf72e840e9",
+   "type": "dependency-of"
+  }
+ ],
+ "artifacts": [
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:fedorindutny:ip:2.0.0:*:*:*:*:node.js:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "foundBy": "javascript-package-cataloger",
+   "id": "f5d5ef66bca4ec69",
+   "language": "javascript",
+   "locations": [
+    {
+     "accessPath": "/usr/local/lib/node_modules/npm/node_modules/ip/package.json",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:77967e5b75ee8f9b36818b93af8f7fc649e128b8dc80d23db6b5198a1aa25e71",
+     "path": "/usr/local/lib/node_modules/npm/node_modules/ip/package.json"
+    }
+   ],
+   "metadata": {
+    "author": "Fedor Indutny <fedor@indutny.com>",
+    "description": "",
+    "homepage": "https://github.com/indutny/node-ip",
+    "name": "ip",
+    "private": false,
+    "url": "http://github.com/indutny/node-ip.git",
+    "version": "2.0.0"
+   },
+   "metadataType": "javascript-npm-package",
+   "name": "ip",
+   "purl": "pkg:npm/ip@2.0.0",
+   "type": "npm",
+   "version": "2.0.0"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:libcrypto3:libcrypto3:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:libcrypto3:libcrypto:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:libcrypto:libcrypto3:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:libcrypto:libcrypto:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "apk-db-cataloger",
+   "id": "2dc97c8b3626f3dd",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/lib/apk/db/installed",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:6e9a9d2ae1042de2615451d4e139d081529c790e001da0c4bd80a990aa4a32cd",
+     "path": "/lib/apk/db/installed"
+    }
+   ],
+   "metadata": {
+    "architecture": "x86_64",
+    "description": "Crypto library from openssl",
+    "gitCommitOfApkPort": "b68a32f25ba44f406e02c2ca8f323a76f167d924",
+    "installedSize": 4575232,
+    "maintainer": "Ariadne Conill <ariadne@dereferenced.org>",
+    "originPackage": "openssl",
+    "package": "libcrypto3",
+    "pullChecksum": "Q1NsXXS8muNMooXArl1YhRLj5Rvno=",
+    "size": 1740170,
+    "url": "https://www.openssl.org/",
+    "version": "3.1.2-r0"
+   },
+   "metadataType": "apk-db-entry",
+   "name": "libcrypto3",
+   "purl": "pkg:apk/alpine/libcrypto3@3.1.2-r0?arch=x86_64&distro=alpine-3.18.3&upstream=openssl",
+   "type": "apk",
+   "version": "3.1.2-r0"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:libssl3:libssl3:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:libssl3:libssl:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:libssl:libssl3:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:libssl:libssl:3.1.2-r0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "apk-db-cataloger",
+   "id": "b7ecb12a4062ccb8",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/lib/apk/db/installed",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:6e9a9d2ae1042de2615451d4e139d081529c790e001da0c4bd80a990aa4a32cd",
+     "path": "/lib/apk/db/installed"
+    }
+   ],
+   "metadata": {
+    "architecture": "x86_64",
+    "description": "SSL shared libraries",
+    "gitCommitOfApkPort": "b68a32f25ba44f406e02c2ca8f323a76f167d924",
+    "installedSize": 565248,
+    "maintainer": "Ariadne Conill <ariadne@dereferenced.org>",
+    "originPackage": "openssl",
+    "package": "libssl3",
+    "pullChecksum": "Q16d3kU5nHnWY7SeXMWOWZGiQjKcg=",
+    "size": 236713,
+    "url": "https://www.openssl.org/",
+    "version": "3.1.2-r0"
+   },
+   "metadataType": "apk-db-entry",
+   "name": "libssl3",
+   "purl": "pkg:apk/alpine/libssl3@3.1.2-r0?arch=x86_64&distro=alpine-3.18.3&upstream=openssl",
+   "type": "apk",
+   "version": "3.1.2-r0"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:musl-libc:musl:1.2.4-r1:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:musl_libc:musl:1.2.4-r1:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:musl:musl:1.2.4-r1:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "apk-db-cataloger",
+   "id": "5663b4cf72e840e9",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/lib/apk/db/installed",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:6e9a9d2ae1042de2615451d4e139d081529c790e001da0c4bd80a990aa4a32cd",
+     "path": "/lib/apk/db/installed"
+    }
+   ],
+   "metadata": {
+    "architecture": "x86_64",
+    "description": "the musl c library (libc) implementation",
+    "gitCommitOfApkPort": "a6e14d1837131339f85ff337fbd4ecb8886945ae",
+    "installedSize": 634880,
+    "maintainer": "Timo Ter\u00e4s <timo.teras@iki.fi>",
+    "originPackage": "musl",
+    "package": "musl",
+    "pullChecksum": "Q12qHLEadu7QpBuz8kHB5EDF3mKB4=",
+    "size": 390477,
+    "url": "https://musl.libc.org/",
+    "version": "1.2.4-r1"
+   },
+   "metadataType": "apk-db-entry",
+   "name": "musl",
+   "purl": "pkg:apk/alpine/musl@1.2.4-r1?arch=x86_64&distro=alpine-3.18.3",
+   "type": "apk",
+   "version": "1.2.4-r1"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:nodejs:node.js:18.17.0:*:*:*:*:*:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "foundBy": "binary-classifier-cataloger",
+   "id": "0c62eebc5b1be465",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/usr/local/bin/node",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:77967e5b75ee8f9b36818b93af8f7fc649e128b8dc80d23db6b5198a1aa25e71",
+     "path": "/usr/local/bin/node"
+    }
+   ],
+   "metadata": {
+    "matches": [
+     {
+      "classifier": "nodejs-binary",
+      "location": {
+       "accessPath": "/usr/local/bin/node",
+       "annotations": {
+        "evidence": "primary"
+       },
+       "layerID": "sha256:77967e5b75ee8f9b36818b93af8f7fc649e128b8dc80d23db6b5198a1aa25e71",
+       "path": "/usr/local/bin/node"
+      }
+     }
+    ]
+   },
+   "metadataType": "binary-signature",
+   "name": "node",
+   "purl": "pkg:generic/node@18.17.0",
+   "type": "binary",
+   "version": "18.17.0"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:tar_project:tar:6.1.14:*:*:*:*:node.js:*:*",
+     "source": "nvd-cpe-dictionary"
+    },
+    {
+     "cpe": "cpe:2.3:a:tar_project:tar:6.1.14:*:*:*:*:rust:*:*",
+     "source": "nvd-cpe-dictionary"
+    },
+    {
+     "cpe": "cpe:2.3:a:isaacs:tar:6.1.14:*:*:*:*:node.js:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "foundBy": "javascript-package-cataloger",
+   "id": "52836d413b401668",
+   "language": "javascript",
+   "locations": [
+    {
+     "accessPath": "/usr/local/lib/node_modules/npm/node_modules/tar/package.json",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:77967e5b75ee8f9b36818b93af8f7fc649e128b8dc80d23db6b5198a1aa25e71",
+     "path": "/usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    }
+   ],
+   "metadata": {
+    "author": "GitHub Inc.",
+    "description": "tar for node",
+    "homepage": "",
+    "name": "tar",
+    "private": false,
+    "url": "https://github.com/isaacs/node-tar.git",
+    "version": "6.1.14"
+   },
+   "metadataType": "javascript-npm-package",
+   "name": "tar",
+   "purl": "pkg:npm/tar@6.1.14",
+   "type": "npm",
+   "version": "6.1.14"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:zlib:zlib:1.2.13-r1:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "apk-db-cataloger",
+   "id": "312e051f6dd5d03b",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/lib/apk/db/installed",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:6e9a9d2ae1042de2615451d4e139d081529c790e001da0c4bd80a990aa4a32cd",
+     "path": "/lib/apk/db/installed"
+    }
+   ],
+   "metadata": {
+    "architecture": "x86_64",
+    "description": "A compression/decompression Library",
+    "gitCommitOfApkPort": "84a227baf001b6e0208e3352b294e4d7a40e93de",
+    "installedSize": 110592,
+    "maintainer": "Natanael Copa <ncopa@alpinelinux.org>",
+    "originPackage": "zlib",
+    "package": "zlib",
+    "pullChecksum": "Q1JlboSJkrN4qkDcokr4zenpcWEXQ=",
+    "size": 54253,
+    "url": "https://zlib.net/",
+    "version": "1.2.13-r1"
+   },
+   "metadataType": "apk-db-entry",
+   "name": "zlib",
+   "purl": "pkg:apk/alpine/zlib@1.2.13-r1?arch=x86_64&distro=alpine-3.18.3",
+   "type": "apk",
+   "version": "1.2.13-r1"
+  }
+ ],
+ "descriptor": {
+  "name": "syft",
+  "version": "1.57.1"
+ },
+ "distro": {
+  "id": "alpine",
+  "name": "Alpine Linux",
+  "prettyName": "Alpine Linux v3.18",
+  "versionID": "3.18.3"
+ },
+ "schema": {
+  "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.13.json",
+  "version": "16.1.13"
+ },
+ "source": {
+  "id": "246a76f6c920dfed6f047704f923dcee11cdafa451385999d1cc0a36a3cfeba2",
+  "metadata": {
+   "architecture": "amd64",
+   "imageID": "sha256:f1fac320ae0cfea0e930a23605fd4cbb65a1556f46596ac7742ad4b2343683a9",
+   "manifestDigest": "sha256:246a76f6c920dfed6f047704f923dcee11cdafa451385999d1cc0a36a3cfeba2",
+   "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+   "os": "linux",
+   "repoDigests": [
+    "index.docker.io/library/node@sha256:246a76f6c920dfed6f047704f923dcee11cdafa451385999d1cc0a36a3cfeba2"
+   ],
+   "tags": [],
+   "userInput": "docker.io/library/node@sha256:246a76f6c920dfed6f047704f923dcee11cdafa451385999d1cc0a36a3cfeba2"
+  },
+  "name": "docker.io/library/node",
+  "type": "image",
+  "version": "sha256:246a76f6c920dfed6f047704f923dcee11cdafa451385999d1cc0a36a3cfeba2"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "info": {
+  "v0.1.0": "{\"Version\":\"v0.1.0\",\"Time\":\"2014-07-17T22:42:52Z\"}",
+  "v0.2.0": "{\"Version\":\"v0.2.0\",\"Time\":\"2016-03-09T02:19:12Z\"}",
+  "v0.3.0": "{\"Version\":\"v0.3.0\",\"Time\":\"2017-03-28T06:15:53Z\"}",
+  "v0.3.1": "{\"Version\":\"v0.3.1\",\"Time\":\"2018-08-15T10:47:33Z\"}",
+  "v0.4.0": "{\"Version\":\"v0.4.0\",\"Time\":\"2021-08-02T07:59:22Z\"}",
+  "v0.4.1": "{\"Version\":\"v0.4.1\",\"Time\":\"2021-08-05T08:14:45Z\"}",
+  "v1.0.0": "{\"Version\":\"v1.0.0\",\"Time\":\"2022-01-12T06:57:21Z\"}",
+  "v1.1.0": "{\"Version\":\"v1.1.0\",\"Time\":\"2022-04-04T19:53:34Z\"}",
+  "v1.2.0": "{\"Version\":\"v1.2.0\",\"Time\":\"2022-06-25T23:55:26Z\"}",
+  "v1.2.1": "{\"Version\":\"v1.2.1\",\"Time\":\"2022-10-22T08:23:34Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Ref\":\"refs/tags/v1.2.1\",\"Hash\":\"74c008f3d2dcb9c295248aada067301a0d810932\"}}",
+  "v1.3.0": "{\"Version\":\"v1.3.0\",\"Time\":\"2023-05-30T15:10:12Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Ref\":\"refs/tags/v1.3.0\",\"Hash\":\"d9b91727b9a4323a66ebadfccc11d4ce0344ac4d\"}}",
+  "v1.3.1": "{\"Version\":\"v1.3.1\",\"Time\":\"2023-06-06T09:25:54Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Ref\":\"refs/tags/v1.3.1\",\"Hash\":\"96fcef232f3c6f201cd851db0ac37822e36afadb\"}}",
+  "v1.3.2": "{\"Version\":\"v1.3.2\",\"Time\":\"2023-06-08T06:14:45Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Ref\":\"refs/tags/v1.3.2\",\"Hash\":\"b324da5ffbb2a87e4a611b1703bd03bffbe7ffbf\"}}",
+  "v1.4.0": "{\"Version\":\"v1.4.0\",\"Time\":\"2024-05-23T12:37:56Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Ref\":\"refs/tags/v1.4.0\",\"Hash\":\"1e2c053f442c0ac99df1f5b56bae3feab98caa4f\"}}",
+  "v1.5.0": "{\"Version\":\"v1.5.0\",\"Time\":\"2025-03-18T01:49:32Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Hash\":\"d97def528e83313822a9f98946334ffccd542bdf\",\"Ref\":\"refs/tags/v1.5.0\"}}",
+  "v1.6.0": "{\"Version\":\"v1.6.0\",\"Time\":\"2025-12-18T12:15:22Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/BurntSushi/toml\",\"Hash\":\"52534926c55b4cd85b05aee90569dd0668b8cf30\"}}"
+ },
+ "list": "v1.3.0\nv0.3.0\nv1.6.0\nv1.0.0\nv1.3.1\nv1.5.0\nv0.4.0\nv0.4.1\nv1.3.2\nv1.2.1\nv0.3.1\nv0.1.0\nv1.4.0\nv1.2.0\nv1.1.0\nv0.2.0\n",
+ "mod": "module github.com/BurntSushi/toml\n\ngo 1.18\n"
+}

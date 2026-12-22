@@ -1,0 +1,6 @@
+[
+  { "tag_name": "v2.32.1", "name": "v2.32.1", "draft": false, "body": "Add missing test certs to the sdist." },
+  { "tag_name": "v2.32.0", "name": "v2.32.0", "draft": false, "body": "Deprecated: verify=False handling changed." },
+  { "tag_name": "v2.31.0", "name": "v2.31.0", "draft": false, "body": "Security: Proxy-Authorization header no longer leaked on redirect (CVE-2023-32681)." },
+  { "tag_name": "v2.30.0", "name": "v2.30.0", "draft": false, "body": "urllib3 2.0 support." }
+]

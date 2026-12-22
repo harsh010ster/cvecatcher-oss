@@ -1,0 +1,18 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-28T09:00:00Z",
+    "tools": [{ "vendor": "CycloneDX", "name": "cyclonedx-maven-plugin", "version": "2.7.9" }],
+    "component": { "bom-ref": "pkg:maven/com.acme/payments@1.0.0", "type": "application", "group": "com.acme", "name": "payments", "version": "1.0.0", "purl": "pkg:maven/com.acme/payments@1.0.0" }
+  },
+  "components": [
+    { "bom-ref": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1", "type": "library", "group": "org.apache.logging.log4j", "name": "log4j-core", "version": "2.14.1", "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1" },
+    { "bom-ref": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1", "type": "library", "group": "org.apache.logging.log4j", "name": "log4j-api", "version": "2.14.1", "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1" }
+  ],
+  "dependencies": [
+    { "ref": "pkg:maven/com.acme/payments@1.0.0", "dependsOn": ["pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"] },
+    { "ref": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1", "dependsOn": ["pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1"] }
+  ]
+}

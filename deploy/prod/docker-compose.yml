@@ -1,0 +1,550 @@
+# cvecatcher on ONE server. Sized for 4 vCPU / 8 GB RAM; see README.md "Sizing".
+#
+#   cd deploy/prod && ./scripts/init-env.sh && $EDITOR .env && docker compose up -d --build
+#
+# Everything is configured from deploy/prod/.env (template: .env.example; no values in images). Only Caddy publishes
+# ports (80, 443). Postgres and Temporal sit on an internal network without internet access.
+# Step-by-step first install, upgrade, rollback, restore: RUNBOOK.md.
+name: cvecatcher
+
+x-logging: &logging
+  # Log rotation: at most 5 x 10 MB per container (Docker keeps it; nothing to configure on the host).
+  driver: json-file
+  options: { max-size: "10m", max-file: "5", compress: "true" }
+
+x-app: &app
+  restart: unless-stopped
+  logging: *logging
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 30s
+  tmpfs: ["/tmp:size=256m,uid=10001,gid=10001,mode=1777"]
+
+# Health check for the Node images (they ship no curl/wget): exit 0 when $1 answers 2xx.
+x-node-health: &node-health
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 60s
+
+# Shared deployment config (packages/platform-core runtime/config.ts). Secrets come from .env.
+x-platform-env: &platform-env
+  VC_HOSTING_SHAPE: A
+  VC_TENANT_ID: ${VC_TENANT_ID:?set VC_TENANT_ID in .env}
+  VC_TENANT_NAME: ${VC_TENANT_NAME:-}
+  VC_REGION: ${VC_REGION:-eu}
+  VC_ENTITLEMENTS: ${VC_ENTITLEMENTS:-}
+  VC_TEMPORAL_ADDRESS: temporal:7233
+  VC_TEMPORAL_NAMESPACE: default
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+# ---- Multi-tenant mode (VC_HOSTED=1, the default; settings: apps/api/src/hosted/README.md): own sign-in, workspaces,
+# Git connections, e-mail. VC_HOSTED=0 is the single-tenant mode behind your own OIDC issuer (VC_OIDC_*).
+# RUNBOOK.md "Register the sign-in apps and the mail provider" has every callback URL.
+x-hosted-env: &hosted-env
+  VC_HOSTED: ${VC_HOSTED:-1}
+  VC_PUBLIC_API_URL: https://api.${VC_DOMAIN}
+  VC_PUBLIC_APP_URL: https://app.${VC_DOMAIN}
+  # Links into the web app in email (worker). Unsubscribe links (api and worker) go to VC_PUBLIC_API_URL, which serves
+  # /email/unsubscribe (@cvecatcher/notify prefers VC_PUBLIC_API_URL over VC_APP_BASE_URL for them).
+  VC_APP_BASE_URL: https://app.${VC_DOMAIN}
+  VC_EMAIL_COMPANY_NAME: ${VC_EMAIL_COMPANY_NAME:-}
+  VC_EMAIL_POSTAL_ADDRESS: ${VC_EMAIL_POSTAL_ADDRESS:-}
+  VC_GITHUB_API_URL: ${VC_GITHUB_API_URL:-}
+
+# Optional limits per workspace, and Git servers on private addresses (.env.example explains both).
+x-limits-env: &limits-env
+  VC_LIMITS: ${VC_LIMITS:-}
+  VC_ALLOW_PRIVATE_GIT_HOSTS: ${VC_ALLOW_PRIVATE_GIT_HOSTS:-}
+
+# Mailer (api: magic links, invites; worker: alerts, digests). Both sign unsubscribe links
+# with VC_EMAIL_UNSUBSCRIBE_SECRETS; when it is empty, both read the same SecretStore entry (platform/
+# email.unsubscribe_secret, created once). init-env.sh generates it so rotation stays a .env change (RUNBOOK).
+x-email-env: &email-env
+  VC_EMAIL_PROVIDER: ${VC_EMAIL_PROVIDER:-}
+  VC_EMAIL_FROM: ${VC_EMAIL_FROM:-}
+  VC_EMAIL_FROM_NAME: ${VC_EMAIL_FROM_NAME:-}
+  VC_EMAIL_REPLY_TO: ${VC_EMAIL_REPLY_TO:-}
+  # Optional footer link in every mail, e.g. your internal support page.
+  VC_EMAIL_CONTACT_URL: ${VC_EMAIL_CONTACT_URL:-}
+  VC_EMAIL_UNSUBSCRIBE_SECRETS: ${VC_EMAIL_UNSUBSCRIBE_SECRETS:-}
+  VC_POSTMARK_SERVER_TOKEN: ${VC_POSTMARK_SERVER_TOKEN:-}
+  VC_POSTMARK_MESSAGE_STREAM: ${VC_POSTMARK_MESSAGE_STREAM:-}
+  VC_POSTMARK_WEBHOOK_BASIC_AUTH: ${VC_POSTMARK_WEBHOOK_BASIC_AUTH:-}
+  VC_RESEND_API_KEY: ${VC_RESEND_API_KEY:-}
+  VC_RESEND_WEBHOOK_SECRET: ${VC_RESEND_WEBHOOK_SECRET:-}
+  VC_SES_REGION: ${VC_SES_REGION:-}
+  VC_SES_ACCESS_KEY_ID: ${VC_SES_ACCESS_KEY_ID:-}
+  VC_SES_SECRET_ACCESS_KEY: ${VC_SES_SECRET_ACCESS_KEY:-}
+  VC_SES_CONFIGURATION_SET: ${VC_SES_CONFIGURATION_SET:-}
+  VC_SES_SNS_TOPIC_ARNS: ${VC_SES_SNS_TOPIC_ARNS:-}
+  VC_SMTP_HOST: ${VC_SMTP_HOST:-}
+  VC_SMTP_PORT: ${VC_SMTP_PORT:-}
+  VC_SMTP_SECURE: ${VC_SMTP_SECURE:-}
+  VC_SMTP_USERNAME: ${VC_SMTP_USERNAME:-}
+  VC_SMTP_PASSWORD: ${VC_SMTP_PASSWORD:-}
+
+services:
+  # ---------------------------------------------------------------- data
+  postgres:
+    image: postgres:16.4
+    restart: unless-stopped
+    logging: *logging
+    shm_size: 256m
+    # A new wal-archive volume is owned by root; give it to the postgres user before the server starts.
+    entrypoint: ["/bin/sh", "-c", "install -d -o postgres -g postgres -m 700 /wal-archive && exec docker-entrypoint.sh \"$$@\"", "--"]
+    environment:
+      POSTGRES_USER: cvecatcher
+      POSTGRES_DB: cvecatcher
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: --data-checksums
+      # Read by postgres/10-init.sh on the first start only.
+      TEMPORAL_DB_PASSWORD: ${TEMPORAL_DB_PASSWORD:?set TEMPORAL_DB_PASSWORD in .env}
+      # The apps' own logins (least privilege, migrate/roles.mjs); the migrate service re-applies them on every start.
+      VC_DB_API_PASSWORD: ${VC_DB_API_PASSWORD:?set VC_DB_API_PASSWORD in .env (scripts/init-env.sh)}
+      VC_DB_WORKER_PASSWORD: ${VC_DB_WORKER_PASSWORD:?set VC_DB_WORKER_PASSWORD in .env (scripts/init-env.sh)}
+      VC_DB_BRIDGE_PASSWORD: ${VC_DB_BRIDGE_PASSWORD:?set VC_DB_BRIDGE_PASSWORD in .env (scripts/init-env.sh)}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=384MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=256MB
+      - -c
+      - max_connections=150
+      - -c
+      - max_wal_size=2GB
+      # WAL archiving: every completed WAL segment (at least every 15 min) is copied, compressed, to the wal-archive
+      # volume. With the weekly base backup (backup/basebackup.sh) this gives point-in-time recovery on this server.
+      - -c
+      - wal_level=replica
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_timeout=900
+      - -c
+      - archive_command=test ! -f /wal-archive/%f.gz && gzip -c %p > /wal-archive/%f.gz.part && mv /wal-archive/%f.gz.part /wal-archive/%f.gz
+      - -c
+      - log_min_duration_statement=2000
+      - -c
+      - log_statement=none
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - pg-wal-archive:/wal-archive
+      - ./postgres/10-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    networks: [core]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cvecatcher -d cvecatcher"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 1280M }
+
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: temporal
+      POSTGRES_PWD: ${TEMPORAL_DB_PASSWORD}
+      DBNAME: temporal
+      VISIBILITY_DBNAME: temporal_visibility
+      # postgres/10-init.sh creates both databases; auto-setup only installs and migrates the schema.
+      SKIP_DB_CREATE: "true"
+      DEFAULT_NAMESPACE: default
+      DEFAULT_NAMESPACE_RETENTION: 72h
+      SKIP_ADD_CUSTOM_SEARCH_ATTRIBUTES: "true"
+    networks: [core]
+    healthcheck:
+      test: ["CMD-SHELL", "temporal operator cluster health --address $$(hostname -i):7233 | grep -q SERVING"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+
+  # ---------------------------------------------------------------- apps (images from deploy/docker)
+  # One-shot, before the apps on every `up`: the migrations, as the database owner, then the apps' least-privilege
+  # logins, grants and passwords (migrate/roles.mjs). Only this service and backup log in as the owner. Same image as
+  # the worker (it has every package's migrations); exits 0, and the apps wait for that.
+  migrate:
+    <<: *app
+    restart: "no"
+    # The worker's image, built once by the worker service: two services building the same tag race ("image already
+    # exists") and fail the upgrade. never: use the image the build step made, never pull it.
+    image: cvecatcher-worker:${VC_IMAGE_TAG:-local}
+    pull_policy: never
+    depends_on:
+      postgres: { condition: service_healthy }
+    command: ["vc-migrate.mjs"]
+    environment:
+      DATABASE_URL: postgres://cvecatcher:${POSTGRES_PASSWORD}@postgres:5432/cvecatcher
+      VC_DB_API_PASSWORD: ${VC_DB_API_PASSWORD}
+      VC_DB_WORKER_PASSWORD: ${VC_DB_WORKER_PASSWORD}
+      VC_DB_BRIDGE_PASSWORD: ${VC_DB_BRIDGE_PASSWORD}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      NODE_OPTIONS: --max-old-space-size=384
+    volumes:
+      - ./migrate/migrate.mjs:/app/vc-migrate.mjs:ro
+      - ./migrate/roles.mjs:/app/vc-roles.mjs:ro
+    networks: [core]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+
+  worker:
+    <<: *app
+    image: cvecatcher-worker:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/worker.Dockerfile }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      temporal: { condition: service_healthy }
+    environment:
+      <<: [*platform-env, *hosted-env, *limits-env, *email-env]
+      VC_COMPONENT: worker
+      DATABASE_URL: postgres://vc_worker:${VC_DB_WORKER_PASSWORD}@postgres:5432/cvecatcher
+      # The migrate service ran them as the owner; the worker only checks none is pending (vc_worker has no CREATE).
+      VC_MIGRATIONS: external
+      VC_KMS_MODE: local
+      VC_KMS_LOCAL_MASTER_KEY: ${VC_KMS_LOCAL_MASTER_KEY:?set VC_KMS_LOCAL_MASTER_KEY in .env}
+      VC_AI_PROVIDER: ${VC_AI_PROVIDER:-disabled}
+      VC_AI_TOKEN_BUDGET: ${VC_AI_TOKEN_BUDGET:-0}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      VC_WORKER_MAX_CONCURRENT_ACTIVITIES: ${VC_WORKER_MAX_CONCURRENT_ACTIVITIES:-4}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+      # Hosted: refreshes the tokens of OAuth Git connections with the connect apps the API registered them with. Token
+      # URLs default to the ones the API uses (VC_GIT_<PROVIDER>_TOKEN_URL only to pin another); self-managed GitLab and
+      # Gitea connections refresh at their own host; Azure DevOps sends the Entra ID scope.
+      VC_GIT_GITLAB_CLIENT_ID: ${VC_CONNECT_GITLAB_CLIENT_ID:-}
+      VC_GIT_GITLAB_CLIENT_SECRET: ${VC_CONNECT_GITLAB_CLIENT_SECRET:-}
+      VC_GIT_BITBUCKET_CLIENT_ID: ${VC_CONNECT_BITBUCKET_CLIENT_ID:-}
+      VC_GIT_BITBUCKET_CLIENT_SECRET: ${VC_CONNECT_BITBUCKET_CLIENT_SECRET:-}
+      VC_GIT_AZURE_DEVOPS_CLIENT_ID: ${VC_CONNECT_AZURE_DEVOPS_CLIENT_ID:-}
+      VC_GIT_AZURE_DEVOPS_CLIENT_SECRET: ${VC_CONNECT_AZURE_DEVOPS_CLIENT_SECRET:-}
+      VC_GIT_GITEA_CLIENT_ID: ${VC_CONNECT_GITEA_CLIENT_ID:-}
+      VC_GIT_GITEA_CLIENT_SECRET: ${VC_CONNECT_GITEA_CLIENT_SECRET:-}
+      # Self-service deletion (hourly erasure sweep). The ledger's file copy sits on the worker-work volume, outside the
+      # database backups (RUNBOOK.md "Restore"). The erasure pepper and receipt key are created by the API on its first
+      # start (VC_ERASURE_PEPPER / VC_RECEIPT_SIGNING_KEY in .env only to pin them).
+      VC_ERASURE_LEDGER_PATH: /work/erasure/ledger.jsonl
+      VC_ERASURE_PEPPER: ${VC_ERASURE_PEPPER:-}
+      VC_RECEIPT_SIGNING_KEY: ${VC_RECEIPT_SIGNING_KEY:-}
+      # Node heap below the container limit, so V8 collects garbage before the kernel kills the process.
+      NODE_OPTIONS: --max-old-space-size=1536
+    # /tmp on disk, emptied at every start: scans unpack OSV dumps (hundreds of MB) into $TMPDIR, and a scan killed at
+    # its deadline leaves its files behind. Same command as the image's ENTRYPOINT + CMD, after the cleanup.
+    entrypoint: ["/usr/bin/tini", "--", "/bin/sh", "-c", "find /tmp -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + ; exec node --enable-source-maps --import /opt/tsx/node_modules/tsx/dist/loader.mjs src/main.ts"]
+    command: []
+    tmpfs: []
+    volumes:
+      # Clones, Go/npm/Renovate caches: on disk, not in RAM.
+      - worker-work:/work
+      - worker-tmp:/tmp
+    networks: [core, egress]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      start_period: 180s
+    deploy:
+      resources:
+        limits: { cpus: "3", memory: 2560M }
+
+  api:
+    <<: *app
+    image: cvecatcher-api:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/api.Dockerfile }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      # The worker creates the deployment tenant (bootstrapTenant) that the API's secrets belong to.
+      worker: { condition: service_healthy }
+    environment:
+      <<: [*platform-env, *hosted-env, *limits-env, *email-env]
+      VC_COMPONENT: api
+      DATABASE_URL: postgres://vc_api:${VC_DB_API_PASSWORD}@postgres:5432/cvecatcher
+      # Empty = created on first start in the platform SecretStore (the worker reads the same entries).
+      VC_ERASURE_PEPPER: ${VC_ERASURE_PEPPER:-}
+      VC_RECEIPT_SIGNING_KEY: ${VC_RECEIPT_SIGNING_KEY:-}
+      # Who may create an account (addresses or @domains, comma-separated; empty = anyone who can reach the server).
+      VC_SIGNUP_ALLOWED: ${VC_SIGNUP_ALLOWED:-}
+      # Refuse GitHub App installations that hold any write permission (scanning only needs read).
+      VC_GITHUB_APP_READ_ONLY: ${VC_GITHUB_APP_READ_ONLY:-on}
+      VC_KMS_MODE: local
+      VC_KMS_LOCAL_MASTER_KEY: ${VC_KMS_LOCAL_MASTER_KEY}
+      VC_API_CORS_ORIGINS: https://app.${VC_DOMAIN:?set VC_DOMAIN in .env}
+      VC_API_MAX_BODY_BYTES: ${VC_API_MAX_BODY_BYTES:-}
+      # Your own OIDC issuer: the sign-in of the single-tenant mode; optional extra for operators with VC_HOSTED=1.
+      VC_OIDC_ISSUER: ${VC_OIDC_ISSUER:-}
+      VC_OIDC_AUDIENCE: ${VC_OIDC_AUDIENCE:-}
+      VC_OIDC_ROLE_MAP: ${VC_OIDC_ROLE_MAP:-}
+      # ---- multi-tenant mode only (VC_HOSTED=1)
+      # Caddy replaces X-Forwarded-For with the client's address: the last entry is the client.
+      VC_TRUST_PROXY: "true"
+      VC_HOSTED_DEFAULT_REGION: ${VC_HOSTED_DEFAULT_REGION:-}
+      VC_HOSTED_JOBS: ${VC_HOSTED_JOBS:-}
+      VC_SESSIONS_PURGE_INTERVAL_HOURS: ${VC_SESSIONS_PURGE_INTERVAL_HOURS:-}
+      VC_SESSION_KEY_SECRETS: ${VC_SESSION_KEY_SECRETS:-}
+      # Sign-in apps (RUNBOOK.md): callback https://app.<domain>/v1/auth/<provider>/callback. Sign-in goes through the
+      # web app (it forwards /v1), so the session cookie lands on app.<domain>; the e-mailed magic link opens
+      # https://app.<domain>/sign-in/email.
+      VC_AUTH_CALLBACK_BASE_URL: https://app.${VC_DOMAIN}
+      # Operators: verified sign-in e-mail addresses (comma-separated) that may open /admin/flags and /admin/insights
+      # without an operator OIDC issuer. Each grant is in the deployment tenant's audit log.
+      VC_PLATFORM_ADMIN_EMAILS: ${VC_PLATFORM_ADMIN_EMAILS:-}
+      # Optional: SHA-256 of a read-only key for GET /v1/admin/insights (apps/api/src/hosted/README.md).
+      VC_INSIGHTS_KEY_SHA256: ${VC_INSIGHTS_KEY_SHA256:-}
+      VC_AUTH_EMAIL: ${VC_AUTH_EMAIL:-}
+      VC_AUTH_GITHUB_CLIENT_ID: ${VC_AUTH_GITHUB_CLIENT_ID:-}
+      VC_AUTH_GITHUB_CLIENT_SECRET: ${VC_AUTH_GITHUB_CLIENT_SECRET:-}
+      VC_AUTH_GITLAB_CLIENT_ID: ${VC_AUTH_GITLAB_CLIENT_ID:-}
+      VC_AUTH_GITLAB_CLIENT_SECRET: ${VC_AUTH_GITLAB_CLIENT_SECRET:-}
+      VC_AUTH_GITLAB_SELF_MANAGED_URL: ${VC_AUTH_GITLAB_SELF_MANAGED_URL:-}
+      VC_AUTH_GITLAB_SELF_MANAGED_CLIENT_ID: ${VC_AUTH_GITLAB_SELF_MANAGED_CLIENT_ID:-}
+      VC_AUTH_GITLAB_SELF_MANAGED_CLIENT_SECRET: ${VC_AUTH_GITLAB_SELF_MANAGED_CLIENT_SECRET:-}
+      VC_AUTH_BITBUCKET_CLIENT_ID: ${VC_AUTH_BITBUCKET_CLIENT_ID:-}
+      VC_AUTH_BITBUCKET_CLIENT_SECRET: ${VC_AUTH_BITBUCKET_CLIENT_SECRET:-}
+      VC_AUTH_MICROSOFT_CLIENT_ID: ${VC_AUTH_MICROSOFT_CLIENT_ID:-}
+      VC_AUTH_MICROSOFT_CLIENT_SECRET: ${VC_AUTH_MICROSOFT_CLIENT_SECRET:-}
+      VC_AUTH_MICROSOFT_TENANT: ${VC_AUTH_MICROSOFT_TENANT:-}
+      VC_AUTH_GOOGLE_CLIENT_ID: ${VC_AUTH_GOOGLE_CLIENT_ID:-}
+      VC_AUTH_GOOGLE_CLIENT_SECRET: ${VC_AUTH_GOOGLE_CLIENT_SECRET:-}
+      # Connecting repositories: the GitHub App (same App as GITHUB_APP_*) and the OAuth apps of the other hosts.
+      VC_CONNECT_REDIRECT_URI: https://app.${VC_DOMAIN}/connect/callback
+      VC_CONNECT_STATE_SECRET: ${VC_CONNECT_STATE_SECRET:-}
+      VC_GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      VC_GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      VC_GITHUB_APP_SLUG: ${VC_GITHUB_APP_SLUG:-}
+      VC_GITHUB_APP_CLIENT_ID: ${VC_GITHUB_APP_CLIENT_ID:-}
+      VC_GITHUB_APP_CLIENT_SECRET: ${VC_GITHUB_APP_CLIENT_SECRET:-}
+      VC_CONNECT_GITLAB_CLIENT_ID: ${VC_CONNECT_GITLAB_CLIENT_ID:-}
+      VC_CONNECT_GITLAB_CLIENT_SECRET: ${VC_CONNECT_GITLAB_CLIENT_SECRET:-}
+      VC_CONNECT_BITBUCKET_CLIENT_ID: ${VC_CONNECT_BITBUCKET_CLIENT_ID:-}
+      VC_CONNECT_BITBUCKET_CLIENT_SECRET: ${VC_CONNECT_BITBUCKET_CLIENT_SECRET:-}
+      VC_CONNECT_AZURE_DEVOPS_CLIENT_ID: ${VC_CONNECT_AZURE_DEVOPS_CLIENT_ID:-}
+      VC_CONNECT_AZURE_DEVOPS_CLIENT_SECRET: ${VC_CONNECT_AZURE_DEVOPS_CLIENT_SECRET:-}
+      VC_CONNECT_GITEA_CLIENT_ID: ${VC_CONNECT_GITEA_CLIENT_ID:-}
+      VC_CONNECT_GITEA_CLIENT_SECRET: ${VC_CONNECT_GITEA_CLIENT_SECRET:-}
+      NODE_OPTIONS: --max-old-space-size=256
+    networks: [core, edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 384M }
+
+  web:
+    <<: *app
+    image: cvecatcher-web:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/web.Dockerfile }
+    environment:
+      VC_COMPONENT: web
+      VC_TENANT_ID: ${VC_TENANT_ID}
+      VC_REGION: ${VC_REGION:-eu}
+      VC_API_URL: http://api:8080
+      # Caddy sets X-Forwarded-For to the client's address; the web server passes it on to the api, whose sign-in rate
+      # limits then count per client instead of per web server.
+      VC_TRUST_PROXY: "true"
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      NODE_OPTIONS: --max-old-space-size=160
+    networks: [edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  webhook-bridge:
+    <<: *app
+    image: cvecatcher-webhook-bridge:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/webhook-bridge.Dockerfile }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      temporal: { condition: service_healthy }
+      # The API creates the personal-refs pepper the bridge reads (it never creates one itself).
+      api: { condition: service_healthy }
+    environment:
+      <<: [*platform-env, *hosted-env]
+      VC_COMPONENT: webhook-bridge
+      DATABASE_URL: postgres://vc_bridge:${VC_DB_BRIDGE_PASSWORD}@postgres:5432/cvecatcher
+      VC_KMS_MODE: local
+      VC_KMS_LOCAL_MASTER_KEY: ${VC_KMS_LOCAL_MASTER_KEY}
+      VC_WEBHOOK_PUBLIC_HOST: hooks.${VC_DOMAIN}
+      TENANT_ROUTING_FILE: /config/tenant-routing.json
+      # Self-hosted names (GitHub App webhooks at https://hooks.<domain>/webhooks/github, Slack, registries).
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+      SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET:-}
+      REGISTRY_WEBHOOK_SECRET: ${REGISTRY_WEBHOOK_SECRET:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      # Hosted names of the same settings, plus the other Git hosts' provider-wide secrets (optional in both modes:
+      # per-connection secrets are in the SecretStore). https://hooks.<domain>/webhooks/<provider>.
+      VC_WEBHOOK_SECRET_GITHUB: ${GITHUB_WEBHOOK_SECRET:-}
+      VC_SLACK_SIGNING_SECRET: ${SLACK_SIGNING_SECRET:-}
+      VC_REGISTRY_WEBHOOK_SECRET: ${REGISTRY_WEBHOOK_SECRET:-}
+      VC_GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      VC_GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      VC_WEBHOOK_SECRET_GITLAB: ${VC_WEBHOOK_SECRET_GITLAB:-}
+      VC_WEBHOOK_SECRET_BITBUCKET: ${VC_WEBHOOK_SECRET_BITBUCKET:-}
+      VC_WEBHOOK_SECRET_AZURE_DEVOPS: ${VC_WEBHOOK_SECRET_AZURE_DEVOPS:-}
+      VC_WEBHOOK_SECRET_GITEA: ${VC_WEBHOOK_SECRET_GITEA:-}
+      NODE_OPTIONS: --max-old-space-size=128
+    volumes:
+      - ./tenant-routing.json:/config/tenant-routing.json:ro
+    networks: [core, edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 192M }
+
+  # ---------------------------------------------------------------- edge, monitoring, backups
+  caddy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    logging: *logging
+    depends_on: [web, api, webhook-bridge, status]
+    environment:
+      VC_DOMAIN: ${VC_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 128M }
+
+  status:
+    image: node:22.23.5-bookworm-slim
+    restart: unless-stopped
+    logging: *logging
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "10001:10001"
+    command: ["node", "/opt/status/status.mjs"]
+    environment:
+      STATUS_TITLE: ${STATUS_TITLE:-cvecatcher}
+      # "name=url" pairs; a trailing ? marks a check whose failure is "degraded", not "down".
+      STATUS_TARGETS: >-
+        app=http://web:8080/healthz,api=http://api:8080/readyz,webhooks=http://webhook-bridge:8080/healthz,scans=http://worker:8080/readyz
+      STATUS_BACKUP_STATE_FILE: /state/backup.json
+      STATUS_DISK_PATH: /state
+      STATUS_HEARTBEAT_URL: ${STATUS_HEARTBEAT_URL:-}
+    volumes:
+      - ./status/status.mjs:/opt/status/status.mjs:ro
+      - backup-state:/state:ro
+    networks: [core, edge]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 64M }
+
+  backup:
+    image: cvecatcher-backup:${VC_IMAGE_TAG:-local}
+    build: { context: ./backup }
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      VC_IMAGE_TAG: ${VC_IMAGE_TAG:-local}
+      BACKUP_TIME: ${BACKUP_TIME:-03:15}
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:?set BACKUP_AGE_RECIPIENT in .env (age public key)}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+      BACKUP_S3_PROVIDER: ${BACKUP_S3_PROVIDER:-Other}
+      BACKUP_S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-}
+      BACKUP_S3_REGION: ${BACKUP_S3_REGION:-}
+      BACKUP_S3_BUCKET: ${BACKUP_S3_BUCKET:-}
+      BACKUP_S3_ACCESS_KEY_ID: ${BACKUP_S3_ACCESS_KEY_ID:-}
+      BACKUP_S3_SECRET_ACCESS_KEY: ${BACKUP_S3_SECRET_ACCESS_KEY:-}
+      BACKUP_HEARTBEAT_URL: ${BACKUP_HEARTBEAT_URL:-}
+    volumes:
+      - backups:/backups
+      - backup-state:/state
+      - pg-wal-archive:/wal-archive
+    networks: [core, egress]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 384M }
+
+  # Temporal web UI, for the operator only: `docker compose --profile ops up -d temporal-ui`, then an SSH tunnel
+  # (ssh -L 8088:127.0.0.1:8088 server). Payloads are encrypted per tenant and show as binary.
+  temporal-ui:
+    image: temporalio/ui:2.31.2
+    profiles: [ops]
+    restart: unless-stopped
+    logging: *logging
+    depends_on: [temporal]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports: ["127.0.0.1:8088:8080"]
+    networks: [core]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://$$(hostname -i):8080/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+networks:
+  # Postgres, Temporal and the internal health endpoints. No route to the internet.
+  core: { internal: true }
+  # Caddy and the services it serves; has internet access (OIDC keys, Git hosts, feeds).
+  edge: {}
+  # Internet access for the worker and backups, without exposing them to Caddy.
+  egress: {}
+
+volumes:
+  pg-data: {}
+  pg-wal-archive: {}
+  worker-work: {}
+  worker-tmp: {}
+  caddy-data: {}
+  caddy-config: {}
+  backups: {}
+  backup-state: {}

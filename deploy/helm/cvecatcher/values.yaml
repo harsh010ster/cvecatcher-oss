@@ -1,0 +1,340 @@
+# cvecatcher Helm values (hosting shape A: self-hosted, single-tenant).
+# Validated by values.schema.json; see deploy/helm/README.md for an annotated walkthrough.
+
+nameOverride: ""
+fullnameOverride: ""
+
+# -------------------------------------------------------------------- images
+image:
+  # Air-gapped: set to your internal registry, e.g. registry.corp.example/cvecatcher
+  registry: ghcr.io/harsh010ster
+  # Final image is <registry>/<prefix><component>:<tag>, e.g. ghcr.io/harsh010ster/cvecatcher-worker:0.1.0
+  prefix: cvecatcher-
+  # Defaults to the chart appVersion.
+  tag: ""
+  # Optional; when set, images are referenced by digest (recommended for production).
+  digests: {}
+  #  worker: sha256:...
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# -------------------------------------------------------------------- tenant (single-tenant install)
+tenant:
+  # Tenant id used for RLS (`db.withTenant`) and per-tenant KMS key naming.
+  id: default
+  name: default
+# Region pin: a tenant's data plane, database, Temporal and AI calls stay in this region.
+region: eu   # eu | us
+
+# Feature entitlements (`detect | watch | fix | comply | vendor`). Without one, the product's
+# workflows don't run and its UI shows a locked preview. Trials may carry an expiry.
+entitlements:
+  - product: detect
+  # - product: fix
+  #   trial: true
+  #   expiresAt: "2027-01-31T00:00:00Z"
+
+# -------------------------------------------------------------------- Temporal
+temporal:
+  # host:port of the Temporal frontend. With bundledTemporal.enabled, point it at that service
+  # (e.g. cvecatcher-temporal-frontend:7233).
+  address: temporal-frontend.temporal.svc.cluster.local:7233
+  # The tenant's Temporal namespace (one namespace per tenant).
+  namespace: cvecatcher-default
+  taskQueue: cvecatcher
+  tls:
+    enabled: false
+    # Secret with tls.crt / tls.key (mTLS client cert) and ca.crt; mounted at /etc/cvecatcher/temporal-tls
+    secretName: ""
+    serverName: ""
+  # Codec endpoint the Temporal Web UI should use to decrypt payloads for authorized users
+  # (served by the api at /codec). Informational: configure it on your Temporal UI.
+  codecEndpoint: ""
+  # CIDRs / selectors the NetworkPolicy allows for Temporal egress (port below).
+  port: 7233
+
+# -------------------------------------------------------------------- Postgres
+postgres:
+  # Name of an existing Secret holding the connection URL (exposed to the apps as DATABASE_URL).
+  # Create it before installing:
+  #   kubectl create secret generic cvecatcher-postgres --from-literal=url='postgres://...?sslmode=verify-full'
+  existingSecret: cvecatcher-postgres
+  secretKey: url
+  # Port allowed by the egress NetworkPolicy.
+  port: 5432
+  # Who runs the migrations.
+  #   start: the worker runs them at every start with the URL above (that login needs CREATE). Default, unchanged.
+  #   job:   a pre-install/pre-upgrade hook Job runs them as the database owner (ownerSecret), then creates the
+  #          least-privilege logins vc_api, vc_worker and vc_bridge (files/roles.mjs, same as deploy/prod). Each app
+  #          logs in with its own Secret (logins below), the worker with VC_MIGRATIONS=external (no CREATE needed).
+  migrations:
+    mode: start   # start | job
+    # Secret with the owner's URL (postgres://<owner>:...@.../cvecatcher). Only the hook Job receives it.
+    ownerSecret: ""
+    ownerSecretKey: url
+    # Secret with keys VC_DB_API_PASSWORD, VC_DB_WORKER_PASSWORD, VC_DB_BRIDGE_PASSWORD (16+ characters each); the Job
+    # sets the logins' passwords from them on every upgrade (that is how they are rotated).
+    rolePasswordsSecret: ""
+    resources:
+      requests: { cpu: 100m, memory: 256Mi }
+      limits: { cpu: "1", memory: 512Mi }
+    backoffLimit: 2
+    activeDeadlineSeconds: 900
+  # mode=job: one Secret per app with its own login URL (postgres://vc_worker:<VC_DB_WORKER_PASSWORD>@...).
+  logins:
+    worker: { existingSecret: "", secretKey: url }
+    api: { existingSecret: "", secretKey: url }
+    webhookBridge: { existingSecret: "", secretKey: url }
+
+# -------------------------------------------------------------------- KMS (per-tenant keys, Temporal payload codec)
+kms:
+  mode: local   # local | aws
+  local:
+    # Secret holding the base64 32-byte master key used to wrap per-tenant data keys.
+    #   kubectl create secret generic cvecatcher-kms --from-literal=master-key="$(openssl rand -base64 32)"
+    existingSecret: cvecatcher-kms
+    secretKey: master-key
+  aws:
+    # KMS key ARN (or alias ARN). Required when mode=aws. Credentials come from IRSA / EKS Pod
+    # Identity: annotate the service account (serviceAccount.annotations).
+    keyArn: ""
+    # Defaults to awsRegion below.
+    region: ""
+
+# AWS region for KMS and (when ai.provider=bedrock-eu) Bedrock. Defaults by region pin.
+awsRegion: ""
+
+# -------------------------------------------------------------------- AI
+ai:
+  provider: disabled   # anthropic-api | bedrock-eu | vertex-eu | disabled
+  # anthropic-api: Secret with the API key (never put keys in values).
+  existingSecret: ""
+  secretKey: api-key
+  bedrock:
+    region: eu-central-1
+  vertex:
+    projectId: ""
+    location: europe-west1
+  # Default monthly token budget for the tenant; 0 disables AI in practice.
+  tokenBudget: 0
+
+# -------------------------------------------------------------------- air-gapped mode
+airgap:
+  # true: AI must be disabled, egress is limited to in-cluster Temporal/Postgres (+ extraEgress),
+  # and advisory feeds come from the offline mirror loaded with deploy/airgap/load.sh.
+  enabled: false
+  feeds:
+    # PVC holding the loaded bundle (layout: bundles/<date>/..., current -> bundles/<date>).
+    existingClaim: cvecatcher-feeds
+    mountPath: /var/lib/cvecatcher/feeds
+
+# -------------------------------------------------------------------- logging
+logLevel: info   # debug | info | warn | error
+
+# Extra env for every component (non-secret only).
+extraEnv: []
+# Extra envFrom (e.g. a Secret with GitHub App / Slack credentials) for every component.
+extraEnvFrom: []
+#  - secretRef:
+#      name: cvecatcher-integrations
+
+# -------------------------------------------------------------------- service account
+serviceAccount:
+  create: true
+  name: ""
+  # e.g. eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/cvecatcher (kms.mode=aws)
+  annotations: {}
+  automountServiceAccountToken: false
+
+# -------------------------------------------------------------------- pod security
+# Every pod satisfies the "restricted" Pod Security Standard. Optionally let the chart
+# create the namespace with enforce=restricted labels (otherwise label it yourself:
+# kubectl label ns <ns> pod-security.kubernetes.io/enforce=restricted).
+namespace:
+  create: false
+  podSecurityLevel: restricted
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  privileged: false
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: RuntimeDefault
+
+# -------------------------------------------------------------------- components
+worker:
+  enabled: true
+  replicas: 2
+  resources:
+    requests: { cpu: 500m, memory: 1Gi, ephemeral-storage: 2Gi }
+    limits: { cpu: "2", memory: 4Gi, ephemeral-storage: 20Gi }
+  # Scratch space for clones, SBOMs, Go/npm/Renovate caches (emptyDir at /work).
+  workDir:
+    sizeLimit: 20Gi
+    medium: ""
+  tmpDir:
+    sizeLimit: 2Gi
+  # Max concurrent activities per worker pod.
+  maxConcurrentActivities: 8
+  terminationGracePeriodSeconds: 300
+  env: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  priorityClassName: ""
+  pdb:
+    enabled: true
+    maxUnavailable: 1
+
+api:
+  enabled: true
+  replicas: 2
+  port: 8080
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+  tmpDir:
+    sizeLimit: 256Mi
+  probes:
+    liveness: /healthz
+    readiness: /readyz
+  service:
+    type: ClusterIP
+    port: 80
+  env: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  priorityClassName: ""
+  pdb:
+    enabled: true
+    maxUnavailable: 1
+
+webhookBridge:
+  enabled: true
+  replicas: 2
+  port: 8080
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+  tmpDir:
+    sizeLimit: 128Mi
+  probes:
+    liveness: /healthz
+    readiness: /readyz
+  service:
+    type: ClusterIP
+    port: 80
+  env: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  priorityClassName: ""
+  pdb:
+    enabled: true
+    maxUnavailable: 1
+
+web:
+  enabled: true
+  replicas: 2
+  port: 8080
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+  tmpDir:
+    sizeLimit: 128Mi
+  probes:
+    liveness: /healthz
+    readiness: /readyz
+  service:
+    type: ClusterIP
+    port: 80
+  env: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  topologySpreadConstraints: []
+  priorityClassName: ""
+  pdb:
+    enabled: true
+    maxUnavailable: 1
+
+# -------------------------------------------------------------------- ingress
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  tls: []
+  #  - secretName: cvecatcher-tls
+  #    hosts: [cvecatcher.example.com, hooks.cvecatcher.example.com]
+  # Dashboard + API (same host; /api routes to the api service).
+  web:
+    host: cvecatcher.example.com
+  # Public webhook endpoint (GitHub App webhooks). Kept on its own host so it can be exposed
+  # to the internet while the dashboard stays internal.
+  webhooks:
+    host: hooks.cvecatcher.example.com
+
+# -------------------------------------------------------------------- network policies
+networkPolicy:
+  enabled: true
+  # Namespace labels of the ingress controller allowed to reach web/api/webhook-bridge.
+  ingressControllerSelector:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: ingress-nginx
+  # Where Temporal and Postgres live. Leave empty to allow the port to any destination;
+  # set peers (namespaceSelector/podSelector/ipBlock) to pin them down.
+  temporalPeers: []
+  postgresPeers: []
+  # DNS egress (kube-dns / CoreDNS).
+  dns:
+    enabled: true
+    peers:
+      - namespaceSelector: {}
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+  # HTTPS egress to the internet (GitHub, advisory feeds, registries, AI providers).
+  # Ignored (always off) when airgap.enabled=true.
+  internetEgress:
+    enabled: true
+    ports: [443]
+    exceptCidrs:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+      - 169.254.169.254/32
+  # Extra egress rules (raw NetworkPolicyEgressRule), e.g. an internal registry mirror or
+  # the AWS KMS VPC endpoint in air-gapped installs.
+  extraEgress: []
+
+# -------------------------------------------------------------------- optional bundled dependencies
+# Disabled by default. For evaluation only; see values-bundled.yaml for a working example.
+bundledTemporal:
+  enabled: false
+bundledPostgresql:
+  enabled: false

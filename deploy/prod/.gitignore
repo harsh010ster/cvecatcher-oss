@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+tenant-routing.json
+.deploy-history
+*.age-identity.txt
+.caddy-config-sum

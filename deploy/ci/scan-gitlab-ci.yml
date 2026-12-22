@@ -1,0 +1,22 @@
+# cvecatcher scan: add to .gitlab-ci.yml (or `include:` this file).
+# Scans the project's dependencies in the job itself. Nothing is uploaded except the report, to the job's own artifacts.
+#
+# CVECATCHER_IMAGE: the CLI image, pinned by digest. Build it from deploy/docker/cli.Dockerfile, or use the one the project
+# publishes.
+cvecatcher:
+  stage: test
+  variables:
+    CVECATCHER_IMAGE: ghcr.io/harsh010ster/cvecatcher:latest
+    GIT_DEPTH: "1"
+  image:
+    name: $CVECATCHER_IMAGE
+    entrypoint: [""]
+  cache: # the advisory data, so only the first run downloads it
+    key: cvecatcher
+    paths: [.cvecatcher-cache/]
+  # Remove --fail-on to report only. Levels: critical, high, medium, low, or kev (actively exploited).
+  script:
+    - cvecatcher scan "$CI_PROJECT_DIR" --db .cvecatcher-cache/advisories --out cvecatcher-report --exclude '.cvecatcher-cache/**' --fail-on critical
+  artifacts:
+    when: always
+    paths: [cvecatcher-report.md, cvecatcher-report.json]

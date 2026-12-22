@@ -1,0 +1,23 @@
+{
+  "name": "@cvecatcher/webhook-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@temporalio/client": "^1.11.0",
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/inventory": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,6 @@
+# Default owner for anything not matched below
+*                       @acme/platform
+
+# Service teams (later rules win)
+/services/payments/     @acme/payments
+/services/search/       @acme/search

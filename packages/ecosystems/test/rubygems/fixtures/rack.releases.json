@@ -1,0 +1,7 @@
+[
+  {"tag_name":"v3.0.0","name":"","draft":false,"body":"Rack 3."},
+  {"tag_name":"v2.2.6.4","name":"","draft":false,"body":"Fix multipart parsing DoS."},
+  {"tag_name":"v2.2.6.3","name":"","draft":false,"body":"Fix header parsing DoS."},
+  {"tag_name":"v2.2.6.2","name":"","draft":false,"body":"Security fixes."},
+  {"tag_name":"v2.2.6","name":"","draft":true,"body":"draft"}
+]

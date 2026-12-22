@@ -1,0 +1,18 @@
+# cvecatcher Fix: auto-merge policy (defaults).
+# Loaded with loadAutoMergePolicy() from @cvecatcher/fix. Unknown keys are rejected.
+# A remediation PR is merged automatically only if EVERY check passes; otherwise it waits for human review.
+version: 1
+
+# Semver bump levels that may merge unattended. Allowed values: patch, minor, major.
+allowedBumps:
+  - patch
+  - minor
+
+# Minimum confidence (0..1) of the release-risk assessment that says "not breaking".
+minRiskConfidence: 0.8
+
+# Without a release-risk assessment, never merge.
+requireRiskAssessment: true
+
+# AI-authored code changes always require human review. This cannot be set to true.
+allowAiAuthored: false

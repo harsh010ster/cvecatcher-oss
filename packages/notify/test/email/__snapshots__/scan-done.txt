@@ -1,0 +1,13 @@
+Subject: Scan of acme/web done: 3 problems, 2 with a fix
+
+Scan of acme/web done: 3 problems, 2 with a fix
+
+The report lists each one and, where there is a fix, the smallest upgrade that fixes it.
+
+Open the report: https://app.cvecatcher.example/repos/repo-0000000000a1
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You get this because you asked cvecatcher to scan this repository and asked for e-mail reminders. One click below turns off all reminders, alerts and summaries.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd

@@ -1,0 +1,37 @@
+cvecatcher {{ .Chart.AppVersion }} installed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+  Tenant:        {{ .Values.tenant.id }} (region {{ .Values.region }})
+  Entitlements:  {{ range $i, $e := .Values.entitlements }}{{ if $i }}, {{ end }}{{ $e.product }}{{ if $e.trial }} (trial){{ end }}{{ end }}
+  Temporal:      {{ .Values.temporal.address }} / namespace {{ .Values.temporal.namespace }}
+  KMS:           {{ .Values.kms.mode }}
+  AI provider:   {{ .Values.ai.provider }}
+  Air-gapped:    {{ .Values.airgap.enabled }}
+
+Before pods become ready, make sure these exist in {{ .Release.Namespace }}:
+  - Secret {{ .Values.postgres.existingSecret }} (key {{ .Values.postgres.secretKey }}): Postgres URL
+{{- if eq .Values.kms.mode "local" }}
+  - Secret {{ .Values.kms.local.existingSecret }} (key {{ .Values.kms.local.secretKey }}): KMS master key
+{{- end }}
+{{- if eq .Values.ai.provider "anthropic-api" }}
+  - Secret {{ .Values.ai.existingSecret }} (key {{ .Values.ai.secretKey }}): AI API key
+{{- end }}
+{{- if .Values.airgap.enabled }}
+  - PVC {{ .Values.airgap.feeds.existingClaim }}: loaded feed bundle (deploy/airgap/load.sh)
+{{- end }}
+  - Temporal namespace {{ .Values.temporal.namespace }}:
+      temporal operator namespace create --address {{ .Values.temporal.address }} {{ .Values.temporal.namespace }}
+
+{{- if not .Values.namespace.create }}
+
+Pod Security: all pods meet the "restricted" standard. Enforce it on the namespace with:
+  kubectl label ns {{ .Release.Namespace }} pod-security.kubernetes.io/enforce=restricted
+{{- end }}
+{{- if .Values.ingress.enabled }}
+
+Dashboard:  https://{{ .Values.ingress.web.host }}
+Webhooks:   https://{{ .Values.ingress.webhooks.host }}  (set as the GitHub App webhook URL)
+{{- else }}
+
+No ingress. Try it locally:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "cvecatcher.fullname" . }}-web 8080:{{ .Values.web.service.port }}
+{{- end }}

@@ -1,0 +1,497 @@
+{
+ "artifactRelationships": [],
+ "artifacts": [
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "pe-binary-package-cataloger",
+   "id": "d60858f6579e7bb1",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/usr/local/lib/python3.11/site-packages/pip/_vendor/distlib/t32.exe",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:84aede4a88e1800b67a8c71dc390bd407f6cd0ac719b412a18792d45ffb91d0a",
+     "path": "/usr/local/lib/python3.11/site-packages/pip/_vendor/distlib/t32.exe"
+    }
+   ],
+   "metadata": {
+    "VersionResources": [
+     {
+      "key": "CompanyName",
+      "value": "Simple Launcher User"
+     },
+     {
+      "key": "FileDescription",
+      "value": "Simple Launcher Executable"
+     },
+     {
+      "key": "FileVersion",
+      "value": "1.1.0.14"
+     },
+     {
+      "key": "InternalName",
+      "value": "t32.exe"
+     },
+     {
+      "key": "LegalCopyright",
+      "value": "Copyright (C) Simple Launcher User"
+     },
+     {
+      "key": "OriginalFilename",
+      "value": "t32.exe"
+     },
+     {
+      "key": "ProductName",
+      "value": "Simple Launcher"
+     },
+     {
+      "key": "ProductVersion",
+      "value": "1.1.0.14"
+     }
+    ]
+   },
+   "metadataType": "pe-binary",
+   "name": "Simple Launcher",
+   "purl": "",
+   "type": "binary",
+   "version": "1.1.0.14"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "pe-binary-package-cataloger",
+   "id": "38d0dd1c94dbae71",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/usr/local/lib/python3.11/site-packages/pip/_vendor/distlib/t64-arm.exe",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:84aede4a88e1800b67a8c71dc390bd407f6cd0ac719b412a18792d45ffb91d0a",
+     "path": "/usr/local/lib/python3.11/site-packages/pip/_vendor/distlib/t64-arm.exe"
+    }
+   ],
+   "metadata": {
+    "VersionResources": [
+     {
+      "key": "CompanyName",
+      "value": "Simple Launcher User"
+     },
+     {
+      "key": "FileDescription",
+      "value": "Simple Launcher Executable"
+     },
+     {
+      "key": "FileVersion",
+      "value": "1.1.0.14"
+     },
+     {
+      "key": "InternalName",
+      "value": "w32.exe"
+     },
+     {
+      "key": "LegalCopyright",
+      "value": "Copyright (C) Simple Launcher User"
+     },
+     {
+      "key": "OriginalFilename",
+      "value": "w32.exe"
+     },
+     {
+      "key": "ProductName",
+      "value": "Simple Launcher"
+     },
+     {
+      "key": "ProductVersion",
+      "value": "1.1.0.14"
+     }
+    ]
+   },
+   "metadataType": "pe-binary",
+   "name": "Simple Launcher",
+   "purl": "",
+   "type": "binary",
+   "version": "1.1.0.14"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:Simple_Launcher:Simple_Launcher:1.1.0.14:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "pe-binary-package-cataloger",
+   "id": "e81ff998e0afb1a5",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/usr/local/lib/python3.11/site-packages/pip/_vendor/distlib/t64.exe",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:84aede4a88e1800b67a8c71dc390bd407f6cd0ac719b412a18792d45ffb91d0a",
+     "path": "/usr/local/lib/python3.11/site-packages/pip/_vendor/distlib/t64.exe"
+    }
+   ],
+   "metadata": {
+    "VersionResources": [
+     {
+      "key": "CompanyName",
+      "value": "Simple Launcher User"
+     },
+     {
+      "key": "FileDescription",
+      "value": "Simple Launcher Executable"
+     },
+     {
+      "key": "FileVersion",
+      "value": "1.1.0.14"
+     },
+     {
+      "key": "InternalName",
+      "value": "t64.exe"
+     },
+     {
+      "key": "LegalCopyright",
+      "value": "Copyright (C) Simple Launcher User"
+     },
+     {
+      "key": "OriginalFilename",
+      "value": "t64.exe"
+     },
+     {
+      "key": "ProductName",
+      "value": "Simple Launcher"
+     },
+     {
+      "key": "ProductVersion",
+      "value": "1.1.0.14"
+     }
+    ]
+   },
+   "metadataType": "pe-binary",
+   "name": "Simple Launcher",
+   "purl": "",
+   "type": "binary",
+   "version": "1.1.0.14"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:libc6:libc6:2.36-9\\+deb12u1:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "dpkg-db-cataloger",
+   "id": "3bdf7463b3db4bf6",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/var/lib/dpkg/status",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:84aede4a88e1800b67a8c71dc390bd407f6cd0ac719b412a18792d45ffb91d0a",
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "metadata": {
+    "architecture": "amd64",
+    "depends": [
+     "libgcc-s1"
+    ],
+    "installedSize": 12986,
+    "maintainer": "GNU Libc Maintainers <debian-glibc@lists.debian.org>",
+    "package": "libc6",
+    "source": "glibc",
+    "sourceVersion": "",
+    "version": "2.36-9+deb12u1"
+   },
+   "metadataType": "dpkg-db-entry",
+   "name": "libc6",
+   "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u1?arch=amd64&distro=debian-12.1&upstream=glibc",
+   "type": "deb",
+   "version": "2.36-9+deb12u1"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:pip_developers_project:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developers_project:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sig_project:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sig_project:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developersproject:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developersproject:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sigproject:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sigproject:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developers_project:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sig_project:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developers:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developers:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developersproject:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils-sig:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils-sig:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sig:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sig:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sigproject:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-pip:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-pip:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_pip:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_pip:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip_developers:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils-sig:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:distutils_sig:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pypa:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pypa:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip:python-pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip:python_pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python-pip:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python_pip:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pypa:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    },
+    {
+     "cpe": "cpe:2.3:a:pip:pip:23.1.2:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "python-installed-package-cataloger",
+   "id": "3287541ac05932dc",
+   "language": "python",
+   "locations": [
+    {
+     "accessPath": "/usr/local/lib/python3.11/site-packages/pip-23.1.2.dist-info/METADATA",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:84aede4a88e1800b67a8c71dc390bd407f6cd0ac719b412a18792d45ffb91d0a",
+     "path": "/usr/local/lib/python3.11/site-packages/pip-23.1.2.dist-info/METADATA"
+    }
+   ],
+   "metadata": {
+    "author": "The pip developers",
+    "authorEmail": "distutils-sig@python.org",
+    "name": "pip",
+    "platform": "",
+    "requiresPython": ">=3.7",
+    "sitePackagesRootPath": "/usr/local/lib/python3.11/site-packages",
+    "topLevelPackages": [
+     "pip"
+    ],
+    "version": "23.1.2"
+   },
+   "metadataType": "python-package",
+   "name": "pip",
+   "purl": "pkg:pypi/pip@23.1.2",
+   "type": "python",
+   "version": "23.1.2"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:python_software_foundation:python:3.11.4:*:*:*:*:*:*:*",
+     "source": "nvd-cpe-dictionary"
+    },
+    {
+     "cpe": "cpe:2.3:a:python:python:3.11.4:*:*:*:*:*:*:*",
+     "source": "nvd-cpe-dictionary"
+    }
+   ],
+   "foundBy": "binary-classifier-cataloger",
+   "id": "c090f54eab8344ca",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/usr/local/bin/python3.11",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:c01ec0304ec873e82bd94b3e88e9d4d14388a173f604271e8dcf02b489dfddca",
+     "path": "/usr/local/bin/python3.11"
+    }
+   ],
+   "metadata": {
+    "matches": [
+     {
+      "classifier": "python-binary",
+      "location": {
+       "accessPath": "/usr/local/bin/python3.11",
+       "annotations": {
+        "evidence": "primary"
+       },
+       "layerID": "sha256:c01ec0304ec873e82bd94b3e88e9d4d14388a173f604271e8dcf02b489dfddca",
+       "path": "/usr/local/bin/python3.11"
+      }
+     },
+     {
+      "classifier": "python-binary",
+      "location": {
+       "accessPath": "/usr/local/lib/libpython3.11.so.1.0",
+       "annotations": {
+        "evidence": "supporting"
+       },
+       "layerID": "sha256:c01ec0304ec873e82bd94b3e88e9d4d14388a173f604271e8dcf02b489dfddca",
+       "path": "/usr/local/lib/libpython3.11.so.1.0"
+      }
+     }
+    ]
+   },
+   "metadataType": "binary-signature",
+   "name": "python",
+   "purl": "pkg:generic/python@3.11.4",
+   "type": "binary",
+   "version": "3.11.4"
+  }
+ ],
+ "descriptor": {
+  "name": "syft",
+  "version": "1.57.1"
+ },
+ "distro": {
+  "id": "debian",
+  "name": "Debian GNU/Linux",
+  "prettyName": "Debian GNU/Linux 12 (bookworm)",
+  "version": "12 (bookworm)",
+  "versionCodename": "bookworm",
+  "versionID": "12.1"
+ },
+ "schema": {
+  "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.13.json",
+  "version": "16.1.13"
+ },
+ "source": {
+  "id": "0275089b5b654bb33931fc239a447db9fdd1628bc9d1482788754785d6d9e464",
+  "metadata": {
+   "architecture": "amd64",
+   "imageID": "sha256:596e0d6b34dfaa7ed330941075bcd38b376b3eba8e5b63a1da38bf04fe08bdd3",
+   "manifestDigest": "sha256:0275089b5b654bb33931fc239a447db9fdd1628bc9d1482788754785d6d9e464",
+   "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+   "os": "linux",
+   "repoDigests": [
+    "index.docker.io/library/python@sha256:0275089b5b654bb33931fc239a447db9fdd1628bc9d1482788754785d6d9e464"
+   ],
+   "tags": [],
+   "userInput": "docker.io/library/python@sha256:0275089b5b654bb33931fc239a447db9fdd1628bc9d1482788754785d6d9e464"
+  },
+  "name": "docker.io/library/python",
+  "type": "image",
+  "version": "sha256:0275089b5b654bb33931fc239a447db9fdd1628bc9d1482788754785d6d9e464"
+ }
+}

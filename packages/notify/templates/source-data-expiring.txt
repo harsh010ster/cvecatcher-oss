@@ -1,0 +1,7 @@
+Your {{provider}} data will be deleted
+
+The {{provider}} connection of your workspace was removed. The data we kept for {{reposText}} from it will be deleted on {{when}}.
+
+Reconnect {{provider}} before then if you want to keep it. If you do nothing, it is deleted.
+
+Reconnect {{provider}}: {{reconnectUrl}}

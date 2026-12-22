@@ -1,0 +1,455 @@
+# cvecatcher on your own computer: the whole platform on localhost.
+#
+#   deploy/local/up.sh        start (first run: makes .env with random secrets, builds the images)
+#   deploy/local/down.sh      stop (keeps your data)
+#   deploy/local/reset.sh     stop and delete all local data
+#   deploy/local/smoke.sh     check that everything answers and that signing in by e-mail link works
+#
+# Plain-language guide: docs/local-testing.md.
+#
+# Built from deploy/prod/docker-compose.yml: the same images (same Dockerfiles), the same settings (VC_HOSTED=1), the
+# same database logins and one-shot migrate service (deploy/prod/postgres, deploy/prod/migrate are mounted from there,
+# not copied). What is different, and why:
+#   - no TLS and no domain: every URL is http://localhost:<port>; ports are published on 127.0.0.1 only, so nothing is
+#     reachable from your network. One Caddy ("edge") does the routing prod's Caddy does, per port instead of per
+#     subdomain: app 3000, api 3001, webhooks 3004.
+#   - e-mail goes to Mailpit (http://localhost:8025), never to the internet. The mailer insists on STARTTLS, so the
+#     one-shot "certs" service makes a local CA and a certificate for Mailpit, and the apps trust that CA only through
+#     NODE_EXTRA_CA_CERTS.
+#   - no backups, no status page, no WAL archiving, smaller Postgres buffers; the Temporal UI runs by default.
+name: cvecatcher-local
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+x-app: &app
+  restart: unless-stopped
+  logging: *logging
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 30s
+  tmpfs: ["/tmp:size=256m,uid=10001,gid=10001,mode=1777"]
+
+x-node-health: &node-health
+  interval: 10s
+  timeout: 5s
+  retries: 6
+  start_period: 60s
+
+x-platform-env: &platform-env
+  VC_HOSTING_SHAPE: A
+  VC_TENANT_ID: ${VC_TENANT_ID:-t-local}
+  VC_TENANT_NAME: ${VC_TENANT_NAME:-local}
+  VC_REGION: ${VC_REGION:-eu}
+  VC_ENTITLEMENTS: ${VC_ENTITLEMENTS:-[{"product":"detect"},{"product":"watch"},{"product":"fix"}]}
+  VC_TEMPORAL_ADDRESS: temporal:7233
+  VC_TEMPORAL_NAMESPACE: default
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+# Public URLs on localhost. Sign-in callbacks: http://localhost:3000/v1/auth/<provider>/callback (through the web app,
+# which holds the session cookie, as app.<domain> in prod); connect callback: http://localhost:3000/connect/callback
+# (docs/local-testing.md lists every field to register).
+x-hosted-env: &hosted-env
+  VC_HOSTED: "1"
+  VC_PUBLIC_API_URL: http://localhost:3001
+  VC_PUBLIC_APP_URL: http://localhost:3000
+  # Links in e-mail; localhost:3000/email/* is routed to the API by the edge Caddy (as app.<domain>/email/* in prod).
+  VC_APP_BASE_URL: http://localhost:3000
+  VC_EMAIL_COMPANY_NAME: ${VC_EMAIL_COMPANY_NAME:-cvecatcher (local test)}
+  VC_EMAIL_POSTAL_ADDRESS: ${VC_EMAIL_POSTAL_ADDRESS:-}
+  VC_GITHUB_API_URL: ""
+
+# Optional limits per workspace, and Git servers on private addresses (deploy/prod/.env.example explains both).
+x-limits-env: &limits-env
+  VC_LIMITS: ${VC_LIMITS:-}
+  VC_ALLOW_PRIVATE_GIT_HOSTS: ${VC_ALLOW_PRIVATE_GIT_HOSTS:-}
+
+# Every e-mail goes to Mailpit over STARTTLS with the local CA.
+x-email-env: &email-env
+  VC_EMAIL_PROVIDER: smtp
+  VC_EMAIL_FROM: ${VC_EMAIL_FROM:-hello@cvecatcher.test}
+  VC_EMAIL_FROM_NAME: ${VC_EMAIL_FROM_NAME:-cvecatcher (local)}
+  VC_EMAIL_REPLY_TO: ""
+  VC_EMAIL_UNSUBSCRIBE_SECRETS: ${VC_EMAIL_UNSUBSCRIBE_SECRETS:?run deploy/local/up.sh (it writes .env)}
+  VC_SMTP_HOST: mailpit
+  VC_SMTP_PORT: "1025"
+  VC_SMTP_SECURE: "false"
+  NODE_EXTRA_CA_CERTS: /certs/ca.crt
+
+services:
+  # ---------------------------------------------------------------- local-only helpers
+  # One-shot: a local CA and a certificate for "mailpit", kept in the certs volume (reset.sh deletes them).
+  certs:
+    image: postgres:16.4
+    restart: "no"
+    logging: *logging
+    network_mode: none
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        cd /certs
+        if [ ! -s mailpit.crt ]; then
+          openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=cvecatcher local CA" -keyout ca.key -out ca.crt 2>/dev/null
+          printf 'subjectAltName=DNS:mailpit\nextendedKeyUsage=serverAuth\n' > ext.cnf
+          openssl req -newkey rsa:2048 -nodes -subj "/CN=mailpit" -keyout mailpit.key -out mailpit.csr 2>/dev/null
+          openssl x509 -req -in mailpit.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 3650 -extfile ext.cnf -out mailpit.crt 2>/dev/null
+          rm -f ca.key mailpit.csr ext.cnf ca.srl
+          chmod 644 ca.crt mailpit.crt mailpit.key
+          echo "made the local CA and the Mailpit certificate"
+        fi
+    volumes:
+      - certs:/certs
+
+  mailpit:
+    image: axllent/mailpit:v1.21.8
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      certs: { condition: service_completed_successfully }
+    environment:
+      MP_SMTP_TLS_CERT: /certs/mailpit.crt
+      MP_SMTP_TLS_KEY: /certs/mailpit.key
+      MP_SMTP_REQUIRE_STARTTLS: "true"
+      MP_MAX_MESSAGES: "2000"
+    ports: ["127.0.0.1:8025:8025"]
+    volumes:
+      - certs:/certs:ro
+    networks: [core, edge]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 128M }
+
+  # ---------------------------------------------------------------- data (as deploy/prod, smaller)
+  postgres:
+    image: postgres:16.4
+    restart: unless-stopped
+    logging: *logging
+    shm_size: 128m
+    environment:
+      POSTGRES_USER: cvecatcher
+      POSTGRES_DB: cvecatcher
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy/local/up.sh (it writes .env)}
+      POSTGRES_INITDB_ARGS: --data-checksums
+      TEMPORAL_DB_PASSWORD: ${TEMPORAL_DB_PASSWORD:?run deploy/local/up.sh}
+      VC_DB_API_PASSWORD: ${VC_DB_API_PASSWORD:?run deploy/local/up.sh}
+      VC_DB_WORKER_PASSWORD: ${VC_DB_WORKER_PASSWORD:?run deploy/local/up.sh}
+      VC_DB_BRIDGE_PASSWORD: ${VC_DB_BRIDGE_PASSWORD:?run deploy/local/up.sh}
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=150", "-c", "log_min_duration_statement=2000"]
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ../prod/postgres/10-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    networks: [core]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cvecatcher -d cvecatcher"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 768M }
+
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: temporal
+      POSTGRES_PWD: ${TEMPORAL_DB_PASSWORD}
+      DBNAME: temporal
+      VISIBILITY_DBNAME: temporal_visibility
+      SKIP_DB_CREATE: "true"
+      DEFAULT_NAMESPACE: default
+      DEFAULT_NAMESPACE_RETENTION: 72h
+      SKIP_ADD_CUSTOM_SEARCH_ATTRIBUTES: "true"
+    networks: [core]
+    healthcheck:
+      test: ["CMD-SHELL", "temporal operator cluster health --address $$(hostname -i):7233 | grep -q SERVING"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+
+  temporal-ui:
+    image: temporalio/ui:2.31.2
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      temporal: { condition: service_healthy }
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports: ["127.0.0.1:8088:8080"]
+    networks: [core, edge]
+    healthcheck:
+      # 127.0.0.1, not prod's hostname -i: on two networks that expands to two addresses and the URL loses its port.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  # ---------------------------------------------------------------- apps (the same images as deploy/prod)
+  migrate:
+    <<: *app
+    restart: "no"
+    image: cvecatcher-worker:${VC_IMAGE_TAG:-local}
+    pull_policy: never
+    depends_on:
+      postgres: { condition: service_healthy }
+    command: ["vc-migrate.mjs"]
+    environment:
+      DATABASE_URL: postgres://cvecatcher:${POSTGRES_PASSWORD}@postgres:5432/cvecatcher
+      VC_DB_API_PASSWORD: ${VC_DB_API_PASSWORD}
+      VC_DB_WORKER_PASSWORD: ${VC_DB_WORKER_PASSWORD}
+      VC_DB_BRIDGE_PASSWORD: ${VC_DB_BRIDGE_PASSWORD}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      NODE_OPTIONS: --max-old-space-size=384
+    volumes:
+      - ../prod/migrate/migrate.mjs:/app/vc-migrate.mjs:ro
+      - ../prod/migrate/roles.mjs:/app/vc-roles.mjs:ro
+    networks: [core]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+
+  worker:
+    <<: *app
+    image: cvecatcher-worker:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/worker.Dockerfile }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      temporal: { condition: service_healthy }
+      mailpit: { condition: service_healthy }
+    environment:
+      <<: [*platform-env, *hosted-env, *limits-env, *email-env]
+      VC_COMPONENT: worker
+      # As in prod: the one-shot migrate service applies migrations; the worker login may not create tables.
+      VC_MIGRATIONS: external
+      DATABASE_URL: postgres://vc_worker:${VC_DB_WORKER_PASSWORD}@postgres:5432/cvecatcher
+      VC_KMS_MODE: local
+      VC_KMS_LOCAL_MASTER_KEY: ${VC_KMS_LOCAL_MASTER_KEY:?run deploy/local/up.sh}
+      VC_AI_PROVIDER: disabled
+      VC_AI_TOKEN_BUDGET: "0"
+      VC_WORKER_MAX_CONCURRENT_ACTIVITIES: ${VC_WORKER_MAX_CONCURRENT_ACTIVITIES:-2}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+      # As deploy/prod: the deletion ledger's file copy, outside the database.
+      VC_ERASURE_LEDGER_PATH: /work/erasure/ledger.jsonl
+      NODE_OPTIONS: --max-old-space-size=1536
+    entrypoint: ["/usr/bin/tini", "--", "/bin/sh", "-c", "find /tmp -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + ; exec node --enable-source-maps --import /opt/tsx/node_modules/tsx/dist/loader.mjs src/main.ts"]
+    command: []
+    tmpfs: []
+    volumes:
+      - worker-work:/work
+      - worker-tmp:/tmp
+      - certs:/certs:ro
+    networks: [core, egress]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      start_period: 180s
+    deploy:
+      resources:
+        limits: { cpus: "3", memory: 2560M }
+
+  api:
+    <<: *app
+    image: cvecatcher-api:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/api.Dockerfile }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      worker: { condition: service_healthy }
+      mailpit: { condition: service_healthy }
+    environment:
+      <<: [*platform-env, *hosted-env, *limits-env, *email-env]
+      VC_COMPONENT: api
+      DATABASE_URL: postgres://vc_api:${VC_DB_API_PASSWORD}@postgres:5432/cvecatcher
+      VC_KMS_MODE: local
+      VC_KMS_LOCAL_MASTER_KEY: ${VC_KMS_LOCAL_MASTER_KEY}
+      VC_API_CORS_ORIGINS: http://localhost:3000
+      # The edge Caddy sets X-Forwarded-For to the client address (127.0.0.1 here).
+      VC_TRUST_PROXY: "true"
+      # Sign-in goes through the web app on :3000 (it forwards /v1), where the session cookie lives.
+      VC_AUTH_CALLBACK_BASE_URL: http://localhost:3000
+      # Your own sign-in e-mail address here (in .env) opens http://localhost:3000/admin/insights and /admin/flags.
+      VC_PLATFORM_ADMIN_EMAILS: ${VC_PLATFORM_ADMIN_EMAILS:-}
+      # Who may create an account (addresses or @domains, comma-separated); empty = anyone who can open localhost.
+      VC_SIGNUP_ALLOWED: ${VC_SIGNUP_ALLOWED:-}
+      # Sign-in: an e-mail link (it arrives in Mailpit) works without registering anything; GitHub and Google are optional.
+      VC_AUTH_GITHUB_CLIENT_ID: ${VC_AUTH_GITHUB_CLIENT_ID:-}
+      VC_AUTH_GITHUB_CLIENT_SECRET: ${VC_AUTH_GITHUB_CLIENT_SECRET:-}
+      VC_AUTH_GOOGLE_CLIENT_ID: ${VC_AUTH_GOOGLE_CLIENT_ID:-}
+      VC_AUTH_GOOGLE_CLIENT_SECRET: ${VC_AUTH_GOOGLE_CLIENT_SECRET:-}
+      # Connecting GitHub repositories: the GitHub App (docs/local-testing.md, way 2).
+      VC_CONNECT_REDIRECT_URI: http://localhost:3000/connect/callback
+      VC_GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      VC_GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      VC_GITHUB_APP_SLUG: ${VC_GITHUB_APP_SLUG:-}
+      VC_GITHUB_APP_CLIENT_ID: ${VC_GITHUB_APP_CLIENT_ID:-}
+      VC_GITHUB_APP_CLIENT_SECRET: ${VC_GITHUB_APP_CLIENT_SECRET:-}
+      VC_GITHUB_APP_READ_ONLY: ${VC_GITHUB_APP_READ_ONLY:-on}
+      NODE_OPTIONS: --max-old-space-size=256
+    volumes:
+      - certs:/certs:ro
+    networks: [core, edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 384M }
+
+  web:
+    <<: *app
+    image: cvecatcher-web:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/web.Dockerfile }
+    environment:
+      VC_COMPONENT: web
+      VC_TENANT_ID: ${VC_TENANT_ID:-t-local}
+      VC_REGION: ${VC_REGION:-eu}
+      VC_API_URL: http://api:8080
+      # The edge Caddy sets X-Forwarded-For; passed on to the api for its sign-in rate limits.
+      VC_TRUST_PROXY: "true"
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      NODE_OPTIONS: --max-old-space-size=160
+    networks: [edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  # ---------------------------------------------------------------- demo: every signed-in page with sample data, no sign-in
+  # http://localhost:3005 runs the web app against its built-in mock API (a demo workspace with findings), so you
+  # can click through the product before registering GitHub or Google sign-in. "Sign out" there shows the sign-in page;
+  # nothing in it reaches the real stack. Local only: deploy/prod has no such service.
+  demo:
+    <<: *app
+    image: cvecatcher-web:${VC_IMAGE_TAG:-local}
+    read_only: false
+    command: ["src/dev.ts", "--operator", "--host=0.0.0.0", "--port=8080"]
+    ports: ["127.0.0.1:3005:8080"]
+    networks: [edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+
+  webhook-bridge:
+    <<: *app
+    image: cvecatcher-webhook-bridge:${VC_IMAGE_TAG:-local}
+    build: { context: ../.., dockerfile: deploy/docker/webhook-bridge.Dockerfile }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      temporal: { condition: service_healthy }
+      api: { condition: service_healthy }
+    environment:
+      <<: [*platform-env, *hosted-env]
+      VC_COMPONENT: webhook-bridge
+      DATABASE_URL: postgres://vc_bridge:${VC_DB_BRIDGE_PASSWORD}@postgres:5432/cvecatcher
+      VC_KMS_MODE: local
+      VC_KMS_LOCAL_MASTER_KEY: ${VC_KMS_LOCAL_MASTER_KEY}
+      VC_WEBHOOK_PUBLIC_HOST: localhost:3004
+      TENANT_ROUTING_FILE: /config/tenant-routing.json
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+      GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      VC_WEBHOOK_SECRET_GITHUB: ${GITHUB_WEBHOOK_SECRET:-}
+      VC_GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+      VC_GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+      NODE_OPTIONS: --max-old-space-size=128
+    volumes:
+      - ./tenant-routing.json:/config/tenant-routing.json:ro
+    networks: [core, edge]
+    healthcheck:
+      <<: *node-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 192M }
+
+  # ---------------------------------------------------------------- edge: every URL you open, on 127.0.0.1 only
+  edge:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    # --watch: a changed Caddyfile (git pull) takes effect without recreating the container; compose does not
+    # recreate it for a bind-mounted file's content, so without this the old routes kept being served.
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile", "--watch"]
+    logging: *logging
+    depends_on: [web, api, webhook-bridge]
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3001:3001"
+      - "127.0.0.1:3004:3004"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks: [edge]
+    cap_drop: [ALL]
+    # The caddy binary carries this file capability; without it exec fails ("operation not permitted"). As in prod.
+    cap_add: [NET_BIND_SERVICE]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 128M }
+
+  # ---------------------------------------------------------------- optional: GitHub push webhooks via smee.io
+  # docs/local-testing.md, way 3. Starts only with `up.sh` when SMEE_URL is set in .env (profile "webhooks").
+  smee:
+    image: node:22.23.5-bookworm-slim
+    profiles: [webhooks]
+    restart: unless-stopped
+    logging: *logging
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "10001:10001"
+    tmpfs: ["/tmp:size=64m,uid=10001,gid=10001,mode=1777"]
+    environment:
+      HOME: /tmp
+      npm_config_cache: /tmp/npm
+      npm_config_update_notifier: "false"
+    command: ["npx", "--yes", "smee-client@2.0.4", "--url", "${SMEE_URL:-}", "--target", "http://edge:3004/webhooks/github"]
+    networks: [edge]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 128M }
+
+networks:
+  core: { internal: true }
+  edge: {}
+  egress: {}
+
+volumes:
+  pg-data: {}
+  worker-work: {}
+  worker-tmp: {}
+  caddy-data: {}
+  certs: {}

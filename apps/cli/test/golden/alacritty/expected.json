@@ -1,0 +1,37 @@
+{
+  "components": 287,
+  "componentsByEcosystem": {
+    "cargo": 287
+  },
+  "coverage": {
+    "checked": 287,
+    "total": 287,
+    "byEcosystem": [
+      {
+        "key": "cargo",
+        "checked": 287,
+        "total": 287
+      }
+    ]
+  },
+  "coverageGaps": [
+    "Cargo.lock: 1 crates from git have no crates.io release and were not checked (x11-clipboard)"
+  ],
+  "findings": 6,
+  "rows": [
+    "Cargo.lock | cargo | bytes@1.10.1 | CVE-2026-25541 | medium transitive",
+    "Cargo.lock | cargo | memmap2@0.9.8 | RUSTSEC-2026-0186 | low transitive",
+    "Cargo.lock | cargo | quick-xml@0.37.5 | RUSTSEC-2026-0194 | medium transitive",
+    "Cargo.lock | cargo | quick-xml@0.37.5 | RUSTSEC-2026-0195 | medium transitive",
+    "Cargo.lock | cargo | rustix@1.1.2 | GHSA-jh2m-fhpj-3vr7 | medium",
+    "Cargo.lock | cargo | unsafe-libyaml@0.2.11 | RUSTSEC-2024-0449 | low transitive"
+  ],
+  "fixes": [
+    "Cargo.lock | bytes@1.10.1 | CVE-2026-25541 -> 1.11.1 (minor)",
+    "Cargo.lock | memmap2@0.9.8 | RUSTSEC-2026-0186 -> 0.9.11 (patch)",
+    "Cargo.lock | quick-xml@0.37.5 | RUSTSEC-2026-0194 -> 0.41.0 (major)",
+    "Cargo.lock | quick-xml@0.37.5 | RUSTSEC-2026-0195 -> 0.41.0 (major)",
+    "Cargo.lock | rustix@1.1.2 | GHSA-jh2m-fhpj-3vr7 -> 1.1.6 (patch)",
+    "Cargo.lock | unsafe-libyaml@0.2.11 | RUSTSEC-2024-0449 -> no fix released"
+  ]
+}

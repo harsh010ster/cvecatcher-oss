@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "source": { "path": "/work/checkout/go.mod", "type": "lockfile" },
+      "packages": [
+        {
+          "package": { "name": "golang.org/x/text", "version": "0.3.5", "ecosystem": "Go" },
+          "vulnerabilities": [
+            { "id": "GO-2021-0113", "aliases": ["CVE-2021-38561", "GHSA-ppp9-7jff-5vj2"], "summary": "Out-of-bounds read in golang.org/x/text/language" },
+            { "id": "GO-2022-1059", "aliases": ["CVE-2022-32149", "GHSA-69ch-w2m2-3vjp"], "summary": "Denial of service via crafted Accept-Language header" }
+          ],
+          "groups": [
+            { "ids": ["GO-2021-0113"], "aliases": ["CVE-2021-38561", "GHSA-ppp9-7jff-5vj2", "GO-2021-0113"], "experimentalAnalysis": { "GO-2021-0113": { "called": true, "unimported": false } }, "max_severity": "7.5" },
+            { "ids": ["GO-2022-1059"], "aliases": ["CVE-2022-32149", "GHSA-69ch-w2m2-3vjp", "GO-2022-1059"], "experimentalAnalysis": { "GO-2022-1059": { "called": false, "unimported": false } }, "max_severity": "7.5" }
+          ]
+        },
+        {
+          "package": { "name": "golang.org/x/net", "version": "0.7.0", "ecosystem": "Go" },
+          "vulnerabilities": [ { "id": "GO-2023-1988", "aliases": ["CVE-2023-3978", "GHSA-2wrh-6pvc-2jm9"] } ],
+          "groups": [
+            { "ids": ["GO-2023-1988"], "aliases": ["CVE-2023-3978", "GHSA-2wrh-6pvc-2jm9", "GO-2023-1988"], "experimentalAnalysis": { "GO-2023-1988": { "called": false, "unimported": true } }, "max_severity": "6.1" }
+          ]
+        }
+      ]
+    },
+    {
+      "source": { "path": "/work/checkout/Cargo.lock", "type": "lockfile" },
+      "packages": [
+        {
+          "package": { "name": "time", "version": "0.1.43", "ecosystem": "crates.io" },
+          "vulnerabilities": [ { "id": "RUSTSEC-2020-0071", "aliases": ["CVE-2020-26235", "GHSA-wcg3-cvx6-7396"] } ],
+          "groups": [
+            { "ids": ["RUSTSEC-2020-0071"], "aliases": ["CVE-2020-26235", "GHSA-wcg3-cvx6-7396", "RUSTSEC-2020-0071"], "experimentalAnalysis": { "RUSTSEC-2020-0071": { "called": false } }, "max_severity": "6.2" }
+          ]
+        },
+        {
+          "package": { "name": "smallvec", "version": "1.6.0", "ecosystem": "crates.io" },
+          "vulnerabilities": [ { "id": "RUSTSEC-2021-0003", "aliases": ["CVE-2021-25900", "GHSA-43w2-9j62-hq99"] } ],
+          "groups": [
+            { "ids": ["RUSTSEC-2021-0003"], "aliases": ["CVE-2021-25900", "GHSA-43w2-9j62-hq99", "RUSTSEC-2021-0003"], "experimentalAnalysis": { "RUSTSEC-2021-0003": { "called": true } }, "max_severity": "9.8" }
+          ]
+        },
+        {
+          "package": { "name": "openssl", "version": "0.10.38", "ecosystem": "crates.io" },
+          "vulnerabilities": [ { "id": "RUSTSEC-2023-0044", "aliases": ["CVE-2023-0464", "GHSA-hjpc-5f2x-29hq"] } ],
+          "groups": [
+            { "ids": ["RUSTSEC-2023-0044"], "aliases": ["CVE-2023-0464", "GHSA-hjpc-5f2x-29hq", "RUSTSEC-2023-0044"], "max_severity": "7.5" }
+          ]
+        }
+      ]
+    }
+  ]
+}

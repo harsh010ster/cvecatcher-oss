@@ -1,0 +1,3848 @@
+{
+ "artifacts": [
+  {
+   "id": "310fd11b00a31c6d",
+   "name": "alternatives",
+   "version": "1.24-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/alternatives@1.24-1.el9?arch=x86_64&distro=rocky-9.3&upstream=chkconfig-1.24-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:alternatives:1.24-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "80083a9ab47023ba",
+   "name": "audit-libs",
+   "version": "3.0.7-104.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/audit-libs@3.0.7-104.el9?arch=x86_64&distro=rocky-9.3&upstream=audit-3.0.7-104.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:audit-libs:3.0.7-104.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0c71dcc85c2c8b32",
+   "name": "basesystem",
+   "version": "11-13.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/basesystem@11-13.el9?arch=noarch&distro=rocky-9.3&upstream=basesystem-11-13.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:basesystem:11-13.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3f8e7445f19bcb7c",
+   "name": "bash",
+   "version": "5.1.8-6.el9_1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/bash@5.1.8-6.el9_1?arch=x86_64&distro=rocky-9.3&upstream=bash-5.1.8-6.el9_1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:bash:5.1.8-6.el9_1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "da99de4ca98634c0",
+   "name": "bzip2-libs",
+   "version": "1.0.8-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/bzip2-libs@1.0.8-8.el9?arch=x86_64&distro=rocky-9.3&upstream=bzip2-1.0.8-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:bzip2-libs:1.0.8-8.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "40cfce2479507839",
+   "name": "ca-certificates",
+   "version": "2023.2.60_v7.0.306-90.1.el9_2",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/ca-certificates@2023.2.60_v7.0.306-90.1.el9_2?arch=noarch&distro=rocky-9.3&upstream=ca-certificates-2023.2.60_v7.0.306-90.1.el9_2.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:ca-certificates:2023.2.60_v7.0.306-90.1.el9_2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "aa2e323bc719681f",
+   "name": "coreutils-single",
+   "version": "8.32-34.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/coreutils-single@8.32-34.el9?arch=x86_64&distro=rocky-9.3&upstream=coreutils-8.32-34.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:coreutils-single:8.32-34.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3b1ffb0e794d5633",
+   "name": "cracklib",
+   "version": "2.9.6-27.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/cracklib@2.9.6-27.el9?arch=x86_64&distro=rocky-9.3&upstream=cracklib-2.9.6-27.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:cracklib:2.9.6-27.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "e416f3c143bbcdf1",
+   "name": "cracklib-dicts",
+   "version": "2.9.6-27.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/cracklib-dicts@2.9.6-27.el9?arch=x86_64&distro=rocky-9.3&upstream=cracklib-2.9.6-27.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:cracklib-dicts:2.9.6-27.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a4521e058977d568",
+   "name": "crypto-policies",
+   "version": "20230731-1.git94f0e2c.el9_3.1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/crypto-policies@20230731-1.git94f0e2c.el9_3.1?arch=noarch&distro=rocky-9.3&upstream=crypto-policies-20230731-1.git94f0e2c.el9_3.1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:crypto-policies:20230731-1.git94f0e2c.el9_3.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0129ecebbf712c30",
+   "name": "curl",
+   "version": "7.76.1-26.el9_3.2.0.1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/curl@7.76.1-26.el9_3.2.0.1?arch=x86_64&distro=rocky-9.3&upstream=curl-7.76.1-26.el9_3.2.0.1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:curl:7.76.1-26.el9_3.2.0.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "487cd1db5874c0d2",
+   "name": "cyrus-sasl-lib",
+   "version": "2.1.27-21.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/cyrus-sasl-lib@2.1.27-21.el9?arch=x86_64&distro=rocky-9.3&upstream=cyrus-sasl-2.1.27-21.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:cyrus-sasl-lib:2.1.27-21.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7b06819113250604",
+   "name": "dejavu-sans-fonts",
+   "version": "2.37-18.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/dejavu-sans-fonts@2.37-18.el9?arch=noarch&distro=rocky-9.3&upstream=dejavu-fonts-2.37-18.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:dejavu-sans-fonts:2.37-18.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "66b3699939bd917f",
+   "name": "dnf-data",
+   "version": "4.14.0-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/dnf-data@4.14.0-8.el9?arch=noarch&distro=rocky-9.3&upstream=dnf-4.14.0-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:dnf-data:4.14.0-8.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "51ec9ed5512c9ba0",
+   "name": "file-libs",
+   "version": "5.39-14.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/file-libs@5.39-14.el9?arch=x86_64&distro=rocky-9.3&upstream=file-5.39-14.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:file-libs:5.39-14.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "e7c936ec1577cea2",
+   "name": "filesystem",
+   "version": "3.16-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/filesystem@3.16-2.el9?arch=x86_64&distro=rocky-9.3&upstream=filesystem-3.16-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:filesystem:3.16-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "3ef9208251f7e9e1",
+   "name": "fonts-filesystem",
+   "version": "1:2.0.5-7.el9.1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/fonts-filesystem@2.0.5-7.el9.1?arch=noarch&distro=rocky-9.3&epoch=1&upstream=fonts-rpm-macros-2.0.5-7.el9.1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:fonts-filesystem:1\\:2.0.5-7.el9.1:*:*:*:*:*:*:*"
+   ],
+   "metadata": {
+    "epoch": 1
+   }
+  },
+  {
+   "id": "1d725537625faae4",
+   "name": "gawk",
+   "version": "5.1.0-6.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gawk@5.1.0-6.el9?arch=x86_64&distro=rocky-9.3&upstream=gawk-5.1.0-6.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gawk:5.1.0-6.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7fcbe223dfdc92c6",
+   "name": "gdbm-libs",
+   "version": "1:1.19-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gdbm-libs@1.19-4.el9?arch=x86_64&distro=rocky-9.3&epoch=1&upstream=gdbm-1.19-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gdbm-libs:1\\:1.19-4.el9:*:*:*:*:*:*:*"
+   ],
+   "metadata": {
+    "epoch": 1
+   }
+  },
+  {
+   "id": "9d1608e66686052b",
+   "name": "glib2",
+   "version": "2.68.4-11.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/glib2@2.68.4-11.el9?arch=x86_64&distro=rocky-9.3&upstream=glib2-2.68.4-11.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:glib2:2.68.4-11.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5e040f316e9c67a4",
+   "name": "glibc",
+   "version": "2.34-83.el9.7",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/glibc@2.34-83.el9.7?arch=x86_64&distro=rocky-9.3&upstream=glibc-2.34-83.el9.7.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:glibc:2.34-83.el9.7:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f4650443aae3243c",
+   "name": "glibc-common",
+   "version": "2.34-83.el9.7",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/glibc-common@2.34-83.el9.7?arch=x86_64&distro=rocky-9.3&upstream=glibc-2.34-83.el9.7.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:glibc-common:2.34-83.el9.7:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fab4c6301e0b2d9a",
+   "name": "glibc-minimal-langpack",
+   "version": "2.34-83.el9.7",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/glibc-minimal-langpack@2.34-83.el9.7?arch=x86_64&distro=rocky-9.3&upstream=glibc-2.34-83.el9.7.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:glibc-minimal-langpack:2.34-83.el9.7:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "c304b8b5ecff9335",
+   "name": "gmp",
+   "version": "1:6.2.0-13.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gmp@6.2.0-13.el9?arch=x86_64&distro=rocky-9.3&epoch=1&upstream=gmp-6.2.0-13.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gmp:1\\:6.2.0-13.el9:*:*:*:*:*:*:*"
+   ],
+   "metadata": {
+    "epoch": 1
+   }
+  },
+  {
+   "id": "8f76856ec25a2f67",
+   "name": "gnupg2",
+   "version": "2.3.3-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gnupg2@2.3.3-4.el9?arch=x86_64&distro=rocky-9.3&upstream=gnupg2-2.3.3-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gnupg2:2.3.3-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "846862f82bfd8656",
+   "name": "gnutls",
+   "version": "3.7.6-23.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gnutls@3.7.6-23.el9?arch=x86_64&distro=rocky-9.3&upstream=gnutls-3.7.6-23.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gnutls:3.7.6-23.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5f4b2f6924847deb",
+   "name": "gobject-introspection",
+   "version": "1.68.0-11.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gobject-introspection@1.68.0-11.el9?arch=x86_64&distro=rocky-9.3&upstream=gobject-introspection-1.68.0-11.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gobject-introspection:1.68.0-11.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "523beb5b6fd5d27e",
+   "name": "gpgme",
+   "version": "1.15.1-6.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gpgme@1.15.1-6.el9?arch=x86_64&distro=rocky-9.3&upstream=gpgme-1.15.1-6.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gpgme:1.15.1-6.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4cc1a07ee8da6e12",
+   "name": "grep",
+   "version": "3.6-5.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/grep@3.6-5.el9?arch=x86_64&distro=rocky-9.3&upstream=grep-3.6-5.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:grep:3.6-5.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a731afa30887db01",
+   "name": "gzip",
+   "version": "1.12-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/gzip@1.12-1.el9?arch=x86_64&distro=rocky-9.3&upstream=gzip-1.12-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:gzip:1.12-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8b8bdadc69511fac",
+   "name": "json-c",
+   "version": "0.14-11.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/json-c@0.14-11.el9?arch=x86_64&distro=rocky-9.3&upstream=json-c-0.14-11.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:json-c:0.14-11.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4763784406708eb4",
+   "name": "keyutils-libs",
+   "version": "1.6.3-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/keyutils-libs@1.6.3-1.el9?arch=x86_64&distro=rocky-9.3&upstream=keyutils-1.6.3-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:keyutils-libs:1.6.3-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "74b0a2730aa00b6a",
+   "name": "krb5-libs",
+   "version": "1.21.1-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/krb5-libs@1.21.1-1.el9?arch=x86_64&distro=rocky-9.3&upstream=krb5-1.21.1-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:krb5-libs:1.21.1-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ab842d9dbd4b5300",
+   "name": "langpacks-core-en",
+   "version": "3.0-16.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/langpacks-core-en@3.0-16.el9?arch=noarch&distro=rocky-9.3&upstream=langpacks-3.0-16.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:langpacks-core-en:3.0-16.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "35fdefc4cf108ef6",
+   "name": "langpacks-core-font-en",
+   "version": "3.0-16.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/langpacks-core-font-en@3.0-16.el9?arch=noarch&distro=rocky-9.3&upstream=langpacks-3.0-16.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:langpacks-core-font-en:3.0-16.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1d5878affa62982b",
+   "name": "langpacks-en",
+   "version": "3.0-16.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/langpacks-en@3.0-16.el9?arch=noarch&distro=rocky-9.3&upstream=langpacks-3.0-16.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:langpacks-en:3.0-16.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fa087f559d57d505",
+   "name": "libacl",
+   "version": "2.3.1-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libacl@2.3.1-3.el9?arch=x86_64&distro=rocky-9.3&upstream=acl-2.3.1-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libacl:2.3.1-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5dad6cd9b6431c55",
+   "name": "libarchive",
+   "version": "3.5.3-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libarchive@3.5.3-4.el9?arch=x86_64&distro=rocky-9.3&upstream=libarchive-3.5.3-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libarchive:3.5.3-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "655ac5250e69916a",
+   "name": "libassuan",
+   "version": "2.5.5-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libassuan@2.5.5-3.el9?arch=x86_64&distro=rocky-9.3&upstream=libassuan-2.5.5-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libassuan:2.5.5-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ec202ded26478774",
+   "name": "libattr",
+   "version": "2.5.1-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libattr@2.5.1-3.el9?arch=x86_64&distro=rocky-9.3&upstream=attr-2.5.1-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libattr:2.5.1-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6d23cf23b9a337f3",
+   "name": "libblkid",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libblkid@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libblkid:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ca9b7d196450a43a",
+   "name": "libbrotli",
+   "version": "1.0.9-6.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libbrotli@1.0.9-6.el9?arch=x86_64&distro=rocky-9.3&upstream=brotli-1.0.9-6.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libbrotli:1.0.9-6.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "acc9c619c2b8b9d6",
+   "name": "libcap",
+   "version": "2.48-9.el9_2",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libcap@2.48-9.el9_2?arch=x86_64&distro=rocky-9.3&upstream=libcap-2.48-9.el9_2.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libcap:2.48-9.el9_2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "63829ce5ee6fe9b5",
+   "name": "libcap-ng",
+   "version": "0.8.2-7.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libcap-ng@0.8.2-7.el9?arch=x86_64&distro=rocky-9.3&upstream=libcap-ng-0.8.2-7.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libcap-ng:0.8.2-7.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8f7e28c0cb9437fd",
+   "name": "libcom_err",
+   "version": "1.46.5-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libcom_err@1.46.5-3.el9?arch=x86_64&distro=rocky-9.3&upstream=e2fsprogs-1.46.5-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libcom-err:1.46.5-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a85261eb7369babb",
+   "name": "libcurl",
+   "version": "7.76.1-26.el9_3.2.0.1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libcurl@7.76.1-26.el9_3.2.0.1?arch=x86_64&distro=rocky-9.3&upstream=curl-7.76.1-26.el9_3.2.0.1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libcurl:7.76.1-26.el9_3.2.0.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "64a8ba98ffe9304a",
+   "name": "libdb",
+   "version": "5.3.28-53.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libdb@5.3.28-53.el9?arch=x86_64&distro=rocky-9.3&upstream=libdb-5.3.28-53.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libdb:5.3.28-53.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f6c848704bc4a02b",
+   "name": "libdnf",
+   "version": "0.69.0-6.el9_3",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libdnf@0.69.0-6.el9_3?arch=x86_64&distro=rocky-9.3&upstream=libdnf-0.69.0-6.el9_3.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libdnf:0.69.0-6.el9_3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "c148126964adae5f",
+   "name": "libeconf",
+   "version": "0.4.1-3.el9_2",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libeconf@0.4.1-3.el9_2?arch=x86_64&distro=rocky-9.3&upstream=libeconf-0.4.1-3.el9_2.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libeconf:0.4.1-3.el9_2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5e40c65beff43aee",
+   "name": "libevent",
+   "version": "2.1.12-6.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libevent@2.1.12-6.el9?arch=x86_64&distro=rocky-9.3&upstream=libevent-2.1.12-6.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libevent:2.1.12-6.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fbb0ab7b0d7197a6",
+   "name": "libfdisk",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libfdisk@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libfdisk:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a79a643cc62001b0",
+   "name": "libffi",
+   "version": "3.4.2-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libffi@3.4.2-8.el9?arch=x86_64&distro=rocky-9.3&upstream=libffi-3.4.2-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libffi:3.4.2-8.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1102fe73f250c2b7",
+   "name": "libgcc",
+   "version": "11.4.1-2.1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libgcc@11.4.1-2.1.el9?arch=x86_64&distro=rocky-9.3&upstream=gcc-11.4.1-2.1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libgcc:11.4.1-2.1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2eec8e8a7004bb39",
+   "name": "libgcrypt",
+   "version": "1.10.0-10.el9_2",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libgcrypt@1.10.0-10.el9_2?arch=x86_64&distro=rocky-9.3&upstream=libgcrypt-1.10.0-10.el9_2.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libgcrypt:1.10.0-10.el9_2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d9cd4180cf76fbc2",
+   "name": "libgpg-error",
+   "version": "1.42-5.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libgpg-error@1.42-5.el9?arch=x86_64&distro=rocky-9.3&upstream=libgpg-error-1.42-5.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libgpg-error:1.42-5.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2ea89d38deaa35fc",
+   "name": "libidn2",
+   "version": "2.3.0-7.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libidn2@2.3.0-7.el9?arch=x86_64&distro=rocky-9.3&upstream=libidn2-2.3.0-7.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libidn2:2.3.0-7.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "e57e7ab8b9302a9a",
+   "name": "libksba",
+   "version": "1.5.1-6.el9_1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libksba@1.5.1-6.el9_1?arch=x86_64&distro=rocky-9.3&upstream=libksba-1.5.1-6.el9_1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libksba:1.5.1-6.el9_1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8c4f994f7488c75b",
+   "name": "libmodulemd",
+   "version": "2.13.0-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libmodulemd@2.13.0-2.el9?arch=x86_64&distro=rocky-9.3&upstream=libmodulemd-2.13.0-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libmodulemd:2.13.0-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "74c6679e02be22f0",
+   "name": "libmount",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libmount@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libmount:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "645fbf478f969629",
+   "name": "libnghttp2",
+   "version": "1.43.0-5.el9_3.1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libnghttp2@1.43.0-5.el9_3.1?arch=x86_64&distro=rocky-9.3&upstream=nghttp2-1.43.0-5.el9_3.1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libnghttp2:1.43.0-5.el9_3.1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1885533d9ec8dbc3",
+   "name": "libpeas",
+   "version": "1.30.0-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libpeas@1.30.0-4.el9?arch=x86_64&distro=rocky-9.3&upstream=libpeas-1.30.0-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libpeas:1.30.0-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6fb39ccc8a0829b6",
+   "name": "libpsl",
+   "version": "0.21.1-5.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libpsl@0.21.1-5.el9?arch=x86_64&distro=rocky-9.3&upstream=libpsl-0.21.1-5.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libpsl:0.21.1-5.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "5fe9a78b5bee8fe6",
+   "name": "libpwquality",
+   "version": "1.4.4-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libpwquality@1.4.4-8.el9?arch=x86_64&distro=rocky-9.3&upstream=libpwquality-1.4.4-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libpwquality:1.4.4-8.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b15aead08c9527b6",
+   "name": "librepo",
+   "version": "1.14.5-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/librepo@1.14.5-1.el9?arch=x86_64&distro=rocky-9.3&upstream=librepo-1.14.5-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:librepo:1.14.5-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "2555c95b1e282e2f",
+   "name": "libreport-filesystem",
+   "version": "2.15.2-6.el9.rocky.0.2",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libreport-filesystem@2.15.2-6.el9.rocky.0.2?arch=noarch&distro=rocky-9.3&upstream=libreport-2.15.2-6.el9.rocky.0.2.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libreport-filesystem:2.15.2-6.el9.rocky.0.2:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b79d86c73a90ff48",
+   "name": "libselinux",
+   "version": "3.5-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libselinux@3.5-1.el9?arch=x86_64&distro=rocky-9.3&upstream=libselinux-3.5-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libselinux:3.5-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a1e76e08c97e00d6",
+   "name": "libsemanage",
+   "version": "3.5-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libsemanage@3.5-2.el9?arch=x86_64&distro=rocky-9.3&upstream=libsemanage-3.5-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libsemanage:3.5-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "425bd2c8c1ce43bb",
+   "name": "libsepol",
+   "version": "3.5-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libsepol@3.5-1.el9?arch=x86_64&distro=rocky-9.3&upstream=libsepol-3.5-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libsepol:3.5-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a25c522f67e33cbd",
+   "name": "libsigsegv",
+   "version": "2.13-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libsigsegv@2.13-4.el9?arch=x86_64&distro=rocky-9.3&upstream=libsigsegv-2.13-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libsigsegv:2.13-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fc34c8abd0119718",
+   "name": "libsmartcols",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libsmartcols@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libsmartcols:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "38b857ee005643c0",
+   "name": "libsolv",
+   "version": "0.7.24-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libsolv@0.7.24-2.el9?arch=x86_64&distro=rocky-9.3&upstream=libsolv-0.7.24-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libsolv:0.7.24-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f577a15daa17139e",
+   "name": "libssh",
+   "version": "0.10.4-11.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libssh@0.10.4-11.el9?arch=x86_64&distro=rocky-9.3&upstream=libssh-0.10.4-11.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libssh:0.10.4-11.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a2d9fd2ee010cc53",
+   "name": "libssh-config",
+   "version": "0.10.4-11.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libssh-config@0.10.4-11.el9?arch=noarch&distro=rocky-9.3&upstream=libssh-0.10.4-11.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libssh-config:0.10.4-11.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "96ea1e7fd68c9b73",
+   "name": "libstdc++",
+   "version": "11.4.1-2.1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libstdc%2B%2B@11.4.1-2.1.el9?arch=x86_64&distro=rocky-9.3&upstream=gcc-11.4.1-2.1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libstdc\\+\\+:11.4.1-2.1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "603a3b89666dc40a",
+   "name": "libtasn1",
+   "version": "4.16.0-8.el9_1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libtasn1@4.16.0-8.el9_1?arch=x86_64&distro=rocky-9.3&upstream=libtasn1-4.16.0-8.el9_1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libtasn1:4.16.0-8.el9_1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "189b55bcfecee97f",
+   "name": "libunistring",
+   "version": "0.9.10-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libunistring@0.9.10-15.el9?arch=x86_64&distro=rocky-9.3&upstream=libunistring-0.9.10-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libunistring:0.9.10-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a6f87c180c90e3dd",
+   "name": "libutempter",
+   "version": "1.2.1-6.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libutempter@1.2.1-6.el9?arch=x86_64&distro=rocky-9.3&upstream=libutempter-1.2.1-6.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libutempter:1.2.1-6.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "50a1fecf83967981",
+   "name": "libuuid",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libuuid@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libuuid:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9585a5fc47233640",
+   "name": "libverto",
+   "version": "0.3.2-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libverto@0.3.2-3.el9?arch=x86_64&distro=rocky-9.3&upstream=libverto-0.3.2-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libverto:0.3.2-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4ccd9f2ececc0308",
+   "name": "libxcrypt",
+   "version": "4.4.18-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libxcrypt@4.4.18-3.el9?arch=x86_64&distro=rocky-9.3&upstream=libxcrypt-4.4.18-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libxcrypt:4.4.18-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "62d849096afac16f",
+   "name": "libxml2",
+   "version": "2.9.13-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libxml2@2.9.13-4.el9?arch=x86_64&distro=rocky-9.3&upstream=libxml2-2.9.13-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libxml2:2.9.13-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d13d3246491f24f1",
+   "name": "libyaml",
+   "version": "0.2.5-7.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libyaml@0.2.5-7.el9?arch=x86_64&distro=rocky-9.3&upstream=libyaml-0.2.5-7.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libyaml:0.2.5-7.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "d188ae61827264c9",
+   "name": "libzstd",
+   "version": "1.5.1-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/libzstd@1.5.1-2.el9?arch=x86_64&distro=rocky-9.3&upstream=zstd-1.5.1-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:libzstd:1.5.1-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "18648d121e002e7f",
+   "name": "lua-libs",
+   "version": "5.4.4-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/lua-libs@5.4.4-4.el9?arch=x86_64&distro=rocky-9.3&upstream=lua-5.4.4-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:lua-libs:5.4.4-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "677bdef75496bb78",
+   "name": "lz4-libs",
+   "version": "1.9.3-5.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/lz4-libs@1.9.3-5.el9?arch=x86_64&distro=rocky-9.3&upstream=lz4-1.9.3-5.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:lz4-libs:1.9.3-5.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1b640e04a0c6dd01",
+   "name": "microdnf",
+   "version": "3.9.1-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/microdnf@3.9.1-3.el9?arch=x86_64&distro=rocky-9.3&upstream=microdnf-3.9.1-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:microdnf:3.9.1-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6d582229d327b0e8",
+   "name": "mpfr",
+   "version": "4.1.0-7.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/mpfr@4.1.0-7.el9?arch=x86_64&distro=rocky-9.3&upstream=mpfr-4.1.0-7.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:mpfr:4.1.0-7.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "ca2b856eaf68a580",
+   "name": "ncurses-base",
+   "version": "6.2-10.20210508.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/ncurses-base@6.2-10.20210508.el9?arch=noarch&distro=rocky-9.3&upstream=ncurses-6.2-10.20210508.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:ncurses-base:6.2-10.20210508.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7bc7758c984ffd50",
+   "name": "ncurses-libs",
+   "version": "6.2-10.20210508.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/ncurses-libs@6.2-10.20210508.el9?arch=x86_64&distro=rocky-9.3&upstream=ncurses-6.2-10.20210508.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:ncurses-libs:6.2-10.20210508.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7cf44349c126054b",
+   "name": "nettle",
+   "version": "3.8-3.el9_0",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/nettle@3.8-3.el9_0?arch=x86_64&distro=rocky-9.3&upstream=nettle-3.8-3.el9_0.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:nettle:3.8-3.el9_0:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "f7b8002b9ff5d732",
+   "name": "npth",
+   "version": "1.6-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/npth@1.6-8.el9?arch=x86_64&distro=rocky-9.3&upstream=npth-1.6-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:npth:1.6-8.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a617f836a996254c",
+   "name": "openldap",
+   "version": "2.6.3-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/openldap@2.6.3-1.el9?arch=x86_64&distro=rocky-9.3&upstream=openldap-2.6.3-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:openldap:2.6.3-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "fd8b56bc9b91f24b",
+   "name": "openssl",
+   "version": "1:3.0.7-24.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/openssl@3.0.7-24.el9?arch=x86_64&distro=rocky-9.3&epoch=1&upstream=openssl-3.0.7-24.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:openssl:1\\:3.0.7-24.el9:*:*:*:*:*:*:*"
+   ],
+   "metadata": {
+    "epoch": 1
+   }
+  },
+  {
+   "id": "a1dacffaaa846250",
+   "name": "openssl-libs",
+   "version": "1:3.0.7-24.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/openssl-libs@3.0.7-24.el9?arch=x86_64&distro=rocky-9.3&epoch=1&upstream=openssl-3.0.7-24.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:openssl-libs:1\\:3.0.7-24.el9:*:*:*:*:*:*:*"
+   ],
+   "metadata": {
+    "epoch": 1
+   }
+  },
+  {
+   "id": "c15bdfce67a6ace2",
+   "name": "p11-kit",
+   "version": "0.24.1-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/p11-kit@0.24.1-2.el9?arch=x86_64&distro=rocky-9.3&upstream=p11-kit-0.24.1-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:p11-kit:0.24.1-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "aeb9e0643ad2357e",
+   "name": "p11-kit-trust",
+   "version": "0.24.1-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/p11-kit-trust@0.24.1-2.el9?arch=x86_64&distro=rocky-9.3&upstream=p11-kit-0.24.1-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:p11-kit-trust:0.24.1-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a9495817d08df97f",
+   "name": "pam",
+   "version": "1.5.1-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/pam@1.5.1-15.el9?arch=x86_64&distro=rocky-9.3&upstream=pam-1.5.1-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:pam:1.5.1-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "8a0ccca76a08f790",
+   "name": "pcre",
+   "version": "8.44-3.el9.3",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/pcre@8.44-3.el9.3?arch=x86_64&distro=rocky-9.3&upstream=pcre-8.44-3.el9.3.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:pcre:8.44-3.el9.3:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4c2f97006b234c1b",
+   "name": "pcre2",
+   "version": "10.40-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/pcre2@10.40-2.el9?arch=x86_64&distro=rocky-9.3&upstream=pcre2-10.40-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:pcre2:10.40-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "805675275ae337a9",
+   "name": "pcre2-syntax",
+   "version": "10.40-2.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/pcre2-syntax@10.40-2.el9?arch=noarch&distro=rocky-9.3&upstream=pcre2-10.40-2.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:pcre2-syntax:10.40-2.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a19b8009c80f035c",
+   "name": "popt",
+   "version": "1.18-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/popt@1.18-8.el9?arch=x86_64&distro=rocky-9.3&upstream=popt-1.18-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:popt:1.18-8.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "a8b9204f471c201c",
+   "name": "publicsuffix-list-dafsa",
+   "version": "20210518-3.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/publicsuffix-list-dafsa@20210518-3.el9?arch=noarch&distro=rocky-9.3&upstream=publicsuffix-list-20210518-3.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:publicsuffix-list-dafsa:20210518-3.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "123227a6fe3e4798",
+   "name": "readline",
+   "version": "8.1-4.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/readline@8.1-4.el9?arch=x86_64&distro=rocky-9.3&upstream=readline-8.1-4.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:readline:8.1-4.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "4ee5a09902547a90",
+   "name": "rocky-gpg-keys",
+   "version": "9.3-1.1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/rocky-gpg-keys@9.3-1.1.el9?arch=noarch&distro=rocky-9.3&upstream=rocky-release-9.3-1.1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:rocky-gpg-keys:9.3-1.1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7396fc4f3ca9f4e7",
+   "name": "rocky-release",
+   "version": "9.3-1.1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/rocky-release@9.3-1.1.el9?arch=noarch&distro=rocky-9.3&upstream=rocky-release-9.3-1.1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:rocky-release:9.3-1.1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0c810d86c51af89a",
+   "name": "rocky-repos",
+   "version": "9.3-1.1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/rocky-repos@9.3-1.1.el9?arch=noarch&distro=rocky-9.3&upstream=rocky-release-9.3-1.1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:rocky-repos:9.3-1.1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "c8ef6e0606b41d9d",
+   "name": "rpm",
+   "version": "4.16.1.3-25.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/rpm@4.16.1.3-25.el9?arch=x86_64&distro=rocky-9.3&upstream=rpm-4.16.1.3-25.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:rpm:4.16.1.3-25.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "7873e9846c7389dd",
+   "name": "rpm-libs",
+   "version": "4.16.1.3-25.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/rpm-libs@4.16.1.3-25.el9?arch=x86_64&distro=rocky-9.3&upstream=rpm-4.16.1.3-25.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:rpm-libs:4.16.1.3-25.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "aebebbe0d7512d95",
+   "name": "sed",
+   "version": "4.8-9.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/sed@4.8-9.el9?arch=x86_64&distro=rocky-9.3&upstream=sed-4.8-9.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:sed:4.8-9.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "6dbebe2b80320259",
+   "name": "setup",
+   "version": "2.13.7-9.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/setup@2.13.7-9.el9?arch=noarch&distro=rocky-9.3&upstream=setup-2.13.7-9.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:setup:2.13.7-9.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b37d51e0c600eae9",
+   "name": "shadow-utils",
+   "version": "2:4.9-8.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/shadow-utils@4.9-8.el9?arch=x86_64&distro=rocky-9.3&epoch=2&upstream=shadow-utils-4.9-8.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:shadow-utils:2\\:4.9-8.el9:*:*:*:*:*:*:*"
+   ],
+   "metadata": {
+    "epoch": 2
+   }
+  },
+  {
+   "id": "c24c913508d13c03",
+   "name": "sqlite-libs",
+   "version": "3.34.1-6.el9_1",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/sqlite-libs@3.34.1-6.el9_1?arch=x86_64&distro=rocky-9.3&upstream=sqlite-3.34.1-6.el9_1.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:sqlite-libs:3.34.1-6.el9_1:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0b22c68cd3fae8ee",
+   "name": "systemd-libs",
+   "version": "252-18.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/systemd-libs@252-18.el9?arch=x86_64&distro=rocky-9.3&upstream=systemd-252-18.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:systemd-libs:252-18.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "9f9f93453c5a7bd2",
+   "name": "tzdata",
+   "version": "2023c-1.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/tzdata@2023c-1.el9?arch=noarch&distro=rocky-9.3&upstream=tzdata-2023c-1.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:tzdata:2023c-1.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "b4f476729d62a6b8",
+   "name": "util-linux",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/util-linux@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:util-linux:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "07575758ff205d93",
+   "name": "util-linux-core",
+   "version": "2.37.4-15.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/util-linux-core@2.37.4-15.el9?arch=x86_64&distro=rocky-9.3&upstream=util-linux-2.37.4-15.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:util-linux-core:2.37.4-15.el9:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "0816f1d28c89e3ad",
+   "name": "xz-libs",
+   "version": "5.2.5-8.el9_0",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/xz-libs@5.2.5-8.el9_0?arch=x86_64&distro=rocky-9.3&upstream=xz-5.2.5-8.el9_0.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:xz-libs:5.2.5-8.el9_0:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "id": "1af911ed103d1ae6",
+   "name": "zlib",
+   "version": "1.2.11-40.el9",
+   "type": "rpm",
+   "foundBy": "rpm-db-cataloger",
+   "locations": [
+    {
+     "path": "/var/lib/rpm/rpmdb.sqlite"
+    }
+   ],
+   "purl": "pkg:rpm/rocky/zlib@1.2.11-40.el9?arch=x86_64&distro=rocky-9.3&upstream=zlib-1.2.11-40.el9.src.rpm",
+   "cpes": [
+    "cpe:2.3:a:rockyenterprisesoftwarefoundation:zlib:1.2.11-40.el9:*:*:*:*:*:*:*"
+   ]
+  }
+ ],
+ "artifactRelationships": [
+  {
+   "parent": "0129ecebbf712c30",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "07575758ff205d93",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0816f1d28c89e3ad",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0816f1d28c89e3ad",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0816f1d28c89e3ad",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0816f1d28c89e3ad",
+   "child": "62d849096afac16f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0816f1d28c89e3ad",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0b22c68cd3fae8ee",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0b22c68cd3fae8ee",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0c71dcc85c2c8b32",
+   "child": "5e040f316e9c67a4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "0c810d86c51af89a",
+   "child": "7396fc4f3ca9f4e7",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "5e040f316e9c67a4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "8c4f994f7488c75b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "96ea1e7fd68c9b73",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "acc9c619c2b8b9d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1102fe73f250c2b7",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "123227a6fe3e4798",
+   "child": "1d725537625faae4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "123227a6fe3e4798",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "123227a6fe3e4798",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "18648d121e002e7f",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1885533d9ec8dbc3",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "189b55bcfecee97f",
+   "child": "2ea89d38deaa35fc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "189b55bcfecee97f",
+   "child": "6fb39ccc8a0829b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "189b55bcfecee97f",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "0129ecebbf712c30",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "3b1ffb0e794d5633",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "51ec9ed5512c9ba0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "62d849096afac16f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "a1dacffaaa846250",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "c24c913508d13c03",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1af911ed103d1ae6",
+   "child": "f577a15daa17139e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "1d725537625faae4",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2555c95b1e282e2f",
+   "child": "66b3699939bd917f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2ea89d38deaa35fc",
+   "child": "6fb39ccc8a0829b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2ea89d38deaa35fc",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2ea89d38deaa35fc",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2eec8e8a7004bb39",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "2eec8e8a7004bb39",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "310fd11b00a31c6d",
+   "child": "aeb9e0643ad2357e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "35fdefc4cf108ef6",
+   "child": "ab842d9dbd4b5300",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "38b857ee005643c0",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3b1ffb0e794d5633",
+   "child": "5fe9a78b5bee8fe6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3b1ffb0e794d5633",
+   "child": "e416f3c143bbcdf1",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3ef9208251f7e9e1",
+   "child": "7b06819113250604",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "3b1ffb0e794d5633",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "40cfce2479507839",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "4cc1a07ee8da6e12",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "6d23cf23b9a337f3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "a6f87c180c90e3dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "a731afa30887db01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "aeb9e0643ad2357e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "e7c936ec1577cea2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "f4650443aae3243c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "3f8e7445f19bcb7c",
+   "child": "fd8b56bc9b91f24b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "40cfce2479507839",
+   "child": "a1dacffaaa846250",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "425bd2c8c1ce43bb",
+   "child": "a1e76e08c97e00d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "425bd2c8c1ce43bb",
+   "child": "b79d86c73a90ff48",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4763784406708eb4",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "487cd1db5874c0d2",
+   "child": "a617f836a996254c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4c2f97006b234c1b",
+   "child": "b79d86c73a90ff48",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4cc1a07ee8da6e12",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4cc1a07ee8da6e12",
+   "child": "40cfce2479507839",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4cc1a07ee8da6e12",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ccd9f2ececc0308",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ccd9f2ececc0308",
+   "child": "487cd1db5874c0d2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ccd9f2ececc0308",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ccd9f2ececc0308",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ccd9f2ececc0308",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "4ee5a09902547a90",
+   "child": "0c810d86c51af89a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "50a1fecf83967981",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "50a1fecf83967981",
+   "child": "6d23cf23b9a337f3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "50a1fecf83967981",
+   "child": "74c6679e02be22f0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "50a1fecf83967981",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "50a1fecf83967981",
+   "child": "fbb0ab7b0d7197a6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "51ec9ed5512c9ba0",
+   "child": "8c4f994f7488c75b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "523beb5b6fd5d27e",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "523beb5b6fd5d27e",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5dad6cd9b6431c55",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "0129ecebbf712c30",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "0816f1d28c89e3ad",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "123227a6fe3e4798",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "18648d121e002e7f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "1885533d9ec8dbc3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "189b55bcfecee97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "1af911ed103d1ae6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "1d725537625faae4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "2ea89d38deaa35fc",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "2eec8e8a7004bb39",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "310fd11b00a31c6d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "3b1ffb0e794d5633",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "3f8e7445f19bcb7c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "425bd2c8c1ce43bb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "4763784406708eb4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "487cd1db5874c0d2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "4c2f97006b234c1b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "4cc1a07ee8da6e12",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "4ccd9f2ececc0308",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "50a1fecf83967981",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "51ec9ed5512c9ba0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "523beb5b6fd5d27e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "5e40c65beff43aee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "5f4b2f6924847deb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "5fe9a78b5bee8fe6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "603a3b89666dc40a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "62d849096afac16f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "63829ce5ee6fe9b5",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "645fbf478f969629",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "64a8ba98ffe9304a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "655ac5250e69916a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "677bdef75496bb78",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "6d23cf23b9a337f3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "6d582229d327b0e8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "6fb39ccc8a0829b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "74c6679e02be22f0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "7bc7758c984ffd50",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "7cf44349c126054b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "7fcbe223dfdc92c6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "80083a9ab47023ba",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "8a0ccca76a08f790",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "8b8bdadc69511fac",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "8c4f994f7488c75b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "8f7e28c0cb9437fd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "9585a5fc47233640",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "96ea1e7fd68c9b73",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a19b8009c80f035c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a1dacffaaa846250",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a1e76e08c97e00d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a25c522f67e33cbd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a617f836a996254c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a6f87c180c90e3dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a731afa30887db01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a79a643cc62001b0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "aa2e323bc719681f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "acc9c619c2b8b9d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "aeb9e0643ad2357e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "aebebbe0d7512d95",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "b79d86c73a90ff48",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "c148126964adae5f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "c15bdfce67a6ace2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "c24c913508d13c03",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "c304b8b5ecff9335",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "ca9b7d196450a43a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "d13d3246491f24f1",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "d188ae61827264c9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "d9cd4180cf76fbc2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "da99de4ca98634c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "e57e7ab8b9302a9a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "ec202ded26478774",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "f4650443aae3243c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "f577a15daa17139e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "f7b8002b9ff5d732",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "fa087f559d57d505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "fab4c6301e0b2d9a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "fbb0ab7b0d7197a6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "fc34c8abd0119718",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e040f316e9c67a4",
+   "child": "fd8b56bc9b91f24b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5e40c65beff43aee",
+   "child": "a617f836a996254c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5f4b2f6924847deb",
+   "child": "1885533d9ec8dbc3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "5fe9a78b5bee8fe6",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "603a3b89666dc40a",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "603a3b89666dc40a",
+   "child": "aeb9e0643ad2357e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "62d849096afac16f",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "62d849096afac16f",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "62d849096afac16f",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "63829ce5ee6fe9b5",
+   "child": "80083a9ab47023ba",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "63829ce5ee6fe9b5",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "645fbf478f969629",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "64a8ba98ffe9304a",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "655ac5250e69916a",
+   "child": "523beb5b6fd5d27e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "655ac5250e69916a",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "66b3699939bd917f",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "677bdef75496bb78",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "677bdef75496bb78",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6d23cf23b9a337f3",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6d23cf23b9a337f3",
+   "child": "74c6679e02be22f0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6d23cf23b9a337f3",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6d23cf23b9a337f3",
+   "child": "fbb0ab7b0d7197a6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6d582229d327b0e8",
+   "child": "1d725537625faae4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6dbebe2b80320259",
+   "child": "0c71dcc85c2c8b32",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6dbebe2b80320259",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6dbebe2b80320259",
+   "child": "e7c936ec1577cea2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "6fb39ccc8a0829b6",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7396fc4f3ca9f4e7",
+   "child": "0c810d86c51af89a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7396fc4f3ca9f4e7",
+   "child": "6dbebe2b80320259",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "74b0a2730aa00b6a",
+   "child": "487cd1db5874c0d2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "74b0a2730aa00b6a",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "74b0a2730aa00b6a",
+   "child": "f577a15daa17139e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "74c6679e02be22f0",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "74c6679e02be22f0",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "74c6679e02be22f0",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7873e9846c7389dd",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7873e9846c7389dd",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7873e9846c7389dd",
+   "child": "8c4f994f7488c75b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7873e9846c7389dd",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7873e9846c7389dd",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7b06819113250604",
+   "child": "35fdefc4cf108ef6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7bc7758c984ffd50",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7bc7758c984ffd50",
+   "child": "123227a6fe3e4798",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7bc7758c984ffd50",
+   "child": "3f8e7445f19bcb7c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7bc7758c984ffd50",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7cf44349c126054b",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "7fcbe223dfdc92c6",
+   "child": "487cd1db5874c0d2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "80083a9ab47023ba",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "80083a9ab47023ba",
+   "child": "a1e76e08c97e00d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "80083a9ab47023ba",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "80083a9ab47023ba",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "80083a9ab47023ba",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "805675275ae337a9",
+   "child": "4c2f97006b234c1b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "846862f82bfd8656",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "846862f82bfd8656",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8a0ccca76a08f790",
+   "child": "4cc1a07ee8da6e12",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8a0ccca76a08f790",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8b8bdadc69511fac",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8c4f994f7488c75b",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8f76856ec25a2f67",
+   "child": "523beb5b6fd5d27e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8f7e28c0cb9437fd",
+   "child": "487cd1db5874c0d2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8f7e28c0cb9437fd",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "8f7e28c0cb9437fd",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9585a5fc47233640",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "96ea1e7fd68c9b73",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9d1608e66686052b",
+   "child": "1885533d9ec8dbc3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9d1608e66686052b",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9d1608e66686052b",
+   "child": "5f4b2f6924847deb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9d1608e66686052b",
+   "child": "8c4f994f7488c75b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9d1608e66686052b",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9d1608e66686052b",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "9f9f93453c5a7bd2",
+   "child": "f4650443aae3243c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a19b8009c80f035c",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a19b8009c80f035c",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "5e40c65beff43aee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "a617f836a996254c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "f577a15daa17139e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1dacffaaa846250",
+   "child": "fd8b56bc9b91f24b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a1e76e08c97e00d6",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a25c522f67e33cbd",
+   "child": "1d725537625faae4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a25c522f67e33cbd",
+   "child": "4cc1a07ee8da6e12",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a2d9fd2ee010cc53",
+   "child": "f577a15daa17139e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a4521e058977d568",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a4521e058977d568",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a4521e058977d568",
+   "child": "a1dacffaaa846250",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a4521e058977d568",
+   "child": "f577a15daa17139e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a617f836a996254c",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a617f836a996254c",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a6f87c180c90e3dd",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a731afa30887db01",
+   "child": "3b1ffb0e794d5633",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a79a643cc62001b0",
+   "child": "5f4b2f6924847deb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a79a643cc62001b0",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a79a643cc62001b0",
+   "child": "c15bdfce67a6ace2",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a85261eb7369babb",
+   "child": "0129ecebbf712c30",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a85261eb7369babb",
+   "child": "b15aead08c9527b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a8b9204f471c201c",
+   "child": "6fb39ccc8a0829b6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a9495817d08df97f",
+   "child": "5fe9a78b5bee8fe6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "a9495817d08df97f",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "40cfce2479507839",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "6d23cf23b9a337f3",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "a731afa30887db01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "c8ef6e0606b41d9d",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aa2e323bc719681f",
+   "child": "fd8b56bc9b91f24b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ab842d9dbd4b5300",
+   "child": "1d5878affa62982b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "acc9c619c2b8b9d6",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "acc9c619c2b8b9d6",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "acc9c619c2b8b9d6",
+   "child": "aa2e323bc719681f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aeb9e0643ad2357e",
+   "child": "40cfce2479507839",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aeb9e0643ad2357e",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aebebbe0d7512d95",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aebebbe0d7512d95",
+   "child": "40cfce2479507839",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "aebebbe0d7512d95",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b15aead08c9527b6",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b37d51e0c600eae9",
+   "child": "a6f87c180c90e3dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "74b0a2730aa00b6a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "74c6679e02be22f0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "9d1608e66686052b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "a1e76e08c97e00d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "aa2e323bc719681f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "aebebbe0d7512d95",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "b79d86c73a90ff48",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c148126964adae5f",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c15bdfce67a6ace2",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c15bdfce67a6ace2",
+   "child": "40cfce2479507839",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c15bdfce67a6ace2",
+   "child": "846862f82bfd8656",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c15bdfce67a6ace2",
+   "child": "aeb9e0643ad2357e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c24c913508d13c03",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c24c913508d13c03",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c24c913508d13c03",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c304b8b5ecff9335",
+   "child": "1d725537625faae4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c304b8b5ecff9335",
+   "child": "6d582229d327b0e8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "c8ef6e0606b41d9d",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ca2b856eaf68a580",
+   "child": "7bc7758c984ffd50",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ca9b7d196450a43a",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d13d3246491f24f1",
+   "child": "8c4f994f7488c75b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d188ae61827264c9",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d188ae61827264c9",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d188ae61827264c9",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d188ae61827264c9",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d9cd4180cf76fbc2",
+   "child": "2eec8e8a7004bb39",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d9cd4180cf76fbc2",
+   "child": "523beb5b6fd5d27e",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d9cd4180cf76fbc2",
+   "child": "655ac5250e69916a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d9cd4180cf76fbc2",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "d9cd4180cf76fbc2",
+   "child": "e57e7ab8b9302a9a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "da99de4ca98634c0",
+   "child": "38b857ee005643c0",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "da99de4ca98634c0",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "da99de4ca98634c0",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "da99de4ca98634c0",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "da99de4ca98634c0",
+   "child": "a1e76e08c97e00d6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e416f3c143bbcdf1",
+   "child": "5fe9a78b5bee8fe6",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e57e7ab8b9302a9a",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e7c936ec1577cea2",
+   "child": "0c71dcc85c2c8b32",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e7c936ec1577cea2",
+   "child": "1d725537625faae4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "e7c936ec1577cea2",
+   "child": "3f8e7445f19bcb7c",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ec202ded26478774",
+   "child": "aa2e323bc719681f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ec202ded26478774",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "ec202ded26478774",
+   "child": "fa087f559d57d505",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f4650443aae3243c",
+   "child": "0b22c68cd3fae8ee",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f4650443aae3243c",
+   "child": "5e040f316e9c67a4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f4650443aae3243c",
+   "child": "fab4c6301e0b2d9a",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f577a15daa17139e",
+   "child": "a85261eb7369babb",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f6c848704bc4a02b",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "f7b8002b9ff5d732",
+   "child": "8f76856ec25a2f67",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fa087f559d57d505",
+   "child": "5dad6cd9b6431c55",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fa087f559d57d505",
+   "child": "7873e9846c7389dd",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fa087f559d57d505",
+   "child": "aa2e323bc719681f",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fa087f559d57d505",
+   "child": "aebebbe0d7512d95",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fa087f559d57d505",
+   "child": "b37d51e0c600eae9",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fab4c6301e0b2d9a",
+   "child": "5e040f316e9c67a4",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fbb0ab7b0d7197a6",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fc34c8abd0119718",
+   "child": "07575758ff205d93",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fc34c8abd0119718",
+   "child": "1b640e04a0c6dd01",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fc34c8abd0119718",
+   "child": "b4f476729d62a6b8",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fc34c8abd0119718",
+   "child": "f6c848704bc4a02b",
+   "type": "dependency-of"
+  },
+  {
+   "parent": "fd8b56bc9b91f24b",
+   "child": "a9495817d08df97f",
+   "type": "dependency-of"
+  }
+ ],
+ "source": {
+  "type": "image",
+  "name": "rockylinux/rockylinux",
+  "version": "9.3-minimal",
+  "metadata": {
+   "userInput": "rockylinux/rockylinux:9.3-minimal@sha256:7d42cfddb46b27db6ad8bc225d8bb8d2d4e6778a898f53a7142825d0b1601a46",
+   "imageID": "sha256:e9fa47f3452bab9b3d0db00bbe9ac3e17647d738d2c6e820f7ddd33469512da7",
+   "manifestDigest": "sha256:7d42cfddb46b27db6ad8bc225d8bb8d2d4e6778a898f53a7142825d0b1601a46",
+   "repoDigests": [
+    "index.docker.io/rockylinux/rockylinux@sha256:7d42cfddb46b27db6ad8bc225d8bb8d2d4e6778a898f53a7142825d0b1601a46"
+   ],
+   "tags": [],
+   "architecture": "amd64",
+   "os": "linux"
+  }
+ },
+ "distro": {
+  "prettyName": "Rocky Linux 9.3 (Blue Onyx)",
+  "name": "Rocky Linux",
+  "id": "rocky",
+  "idLike": [
+   "rhel",
+   "centos",
+   "fedora"
+  ],
+  "version": "9.3 (Blue Onyx)",
+  "versionID": "9.3",
+  "homeURL": "https://rockylinux.org/",
+  "bugReportURL": "https://bugs.rockylinux.org/",
+  "cpeName": "cpe:/o:rocky:rocky:9::baseos",
+  "supportEnd": "2032-05-31"
+ },
+ "descriptor": {
+  "name": "syft",
+  "version": "1.57.1"
+ }
+}

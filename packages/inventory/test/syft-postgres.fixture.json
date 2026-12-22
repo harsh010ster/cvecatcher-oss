@@ -1,0 +1,244 @@
+{
+ "artifactRelationships": [
+  {
+   "child": "c13a9da2e175805c",
+   "parent": "870fac616f88763a",
+   "type": "dependency-of"
+  },
+  {
+   "child": "c13a9da2e175805c",
+   "parent": "9b4cefe0241b0c55",
+   "type": "dependency-of"
+  },
+  {
+   "child": "c13a9da2e175805c",
+   "parent": "c1232f6b987c5705",
+   "type": "dependency-of"
+  }
+ ],
+ "artifacts": [
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:opencontainers:runc:v1.1.0:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "go-module-binary-cataloger",
+   "id": "9b4cefe0241b0c55",
+   "language": "go",
+   "locations": [
+    {
+     "accessPath": "/usr/local/bin/gosu",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:f3ff3c33550d22195e0c3ce99f4e11a0cb2bad3e387f4aba84b268b46a216ef3",
+     "path": "/usr/local/bin/gosu"
+    }
+   ],
+   "metadata": {
+    "architecture": "amd64",
+    "goCompiledVersion": "go1.18.2",
+    "h1Digest": "h1:O9+X96OcDjkmmZyfaG996kV7yq8HsoU2h1XRRQcefG8=",
+    "mainModule": "github.com/tianon/gosu"
+   },
+   "metadataType": "go-module-buildinfo-entry",
+   "name": "github.com/opencontainers/runc",
+   "purl": "pkg:golang/github.com/opencontainers/runc@v1.1.0",
+   "type": "go-module",
+   "version": "v1.1.0"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:tianon:gosu:*:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "go-module-binary-cataloger",
+   "id": "c13a9da2e175805c",
+   "language": "go",
+   "locations": [
+    {
+     "accessPath": "/usr/local/bin/gosu",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:f3ff3c33550d22195e0c3ce99f4e11a0cb2bad3e387f4aba84b268b46a216ef3",
+     "path": "/usr/local/bin/gosu"
+    }
+   ],
+   "metadata": {
+    "architecture": "amd64",
+    "goBuildSettings": [
+     {
+      "key": "-compiler",
+      "value": "gc"
+     },
+     {
+      "key": "-ldflags",
+      "value": "-d -w"
+     },
+     {
+      "key": "CGO_ENABLED",
+      "value": "0"
+     },
+     {
+      "key": "GOARCH",
+      "value": "amd64"
+     },
+     {
+      "key": "GOOS",
+      "value": "linux"
+     },
+     {
+      "key": "GOAMD64",
+      "value": "v1"
+     }
+    ],
+    "goCompiledVersion": "go1.18.2",
+    "mainModule": "github.com/tianon/gosu"
+   },
+   "metadataType": "go-module-buildinfo-entry",
+   "name": "github.com/tianon/gosu",
+   "purl": "pkg:golang/github.com/tianon/gosu",
+   "type": "go-module",
+   "version": "UNKNOWN"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:golang:x\\/sys:v0.0.0-20220907062415-87db552b00fd:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "go-module-binary-cataloger",
+   "id": "870fac616f88763a",
+   "language": "go",
+   "locations": [
+    {
+     "accessPath": "/usr/local/bin/gosu",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:f3ff3c33550d22195e0c3ce99f4e11a0cb2bad3e387f4aba84b268b46a216ef3",
+     "path": "/usr/local/bin/gosu"
+    }
+   ],
+   "metadata": {
+    "architecture": "amd64",
+    "goCompiledVersion": "go1.18.2",
+    "h1Digest": "h1:AZeIEzg+8RCELJYq8w+ODLVxFgLMMigSwO/ffKPEd9U=",
+    "mainModule": "github.com/tianon/gosu"
+   },
+   "metadataType": "go-module-buildinfo-entry",
+   "name": "golang.org/x/sys",
+   "purl": "pkg:golang/golang.org/x/sys@v0.0.0-20220907062415-87db552b00fd",
+   "type": "go-module",
+   "version": "v0.0.0-20220907062415-87db552b00fd"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:libc6:libc6:2.36-9\\+deb12u3:*:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "dpkg-db-cataloger",
+   "id": "793c48d9a2e3010b",
+   "language": "",
+   "locations": [
+    {
+     "accessPath": "/var/lib/dpkg/status",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:6d0913155d6a6435742d3d33bd1f1f49810f9ad61970fb0cdf31c93526f57326",
+     "path": "/var/lib/dpkg/status"
+    }
+   ],
+   "metadata": {
+    "architecture": "amd64",
+    "depends": [
+     "libgcc-s1"
+    ],
+    "installedSize": 12986,
+    "maintainer": "GNU Libc Maintainers <debian-glibc@lists.debian.org>",
+    "package": "libc6",
+    "source": "glibc",
+    "sourceVersion": "",
+    "version": "2.36-9+deb12u3"
+   },
+   "metadataType": "dpkg-db-entry",
+   "name": "libc6",
+   "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u3?arch=amd64&distro=debian-12.2&upstream=glibc",
+   "type": "deb",
+   "version": "2.36-9+deb12u3"
+  },
+  {
+   "cpes": [
+    {
+     "cpe": "cpe:2.3:a:golang:go:1.18.2:-:*:*:*:*:*:*",
+     "source": "syft-generated"
+    }
+   ],
+   "foundBy": "go-module-binary-cataloger",
+   "id": "c1232f6b987c5705",
+   "language": "go",
+   "locations": [
+    {
+     "accessPath": "/usr/local/bin/gosu",
+     "annotations": {
+      "evidence": "primary"
+     },
+     "layerID": "sha256:f3ff3c33550d22195e0c3ce99f4e11a0cb2bad3e387f4aba84b268b46a216ef3",
+     "path": "/usr/local/bin/gosu"
+    }
+   ],
+   "metadata": {
+    "architecture": "",
+    "goCompiledVersion": "go1.18.2"
+   },
+   "metadataType": "go-module-buildinfo-entry",
+   "name": "stdlib",
+   "purl": "pkg:golang/stdlib@1.18.2",
+   "type": "go-module",
+   "version": "go1.18.2"
+  }
+ ],
+ "descriptor": {
+  "name": "syft",
+  "version": "1.57.1"
+ },
+ "distro": {
+  "id": "debian",
+  "name": "Debian GNU/Linux",
+  "prettyName": "Debian GNU/Linux 12 (bookworm)",
+  "version": "12 (bookworm)",
+  "versionCodename": "bookworm",
+  "versionID": "12.2"
+ },
+ "schema": {
+  "url": "https://raw.githubusercontent.com/anchore/syft/main/schema/json/schema-16.1.13.json",
+  "version": "16.1.13"
+ },
+ "source": {
+  "id": "ba0738bc770ac83287f24e0b4a49d6877f25b43e0bef770ec68ca88226eb6f9f",
+  "metadata": {
+   "architecture": "amd64",
+   "imageID": "sha256:68a92c148701fa09aca3c095afea52c78c75ab6dbd54f63b76343a65bcce7f76",
+   "manifestDigest": "sha256:ba0738bc770ac83287f24e0b4a49d6877f25b43e0bef770ec68ca88226eb6f9f",
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "os": "linux",
+   "repoDigests": [
+    "index.docker.io/library/postgres@sha256:ba0738bc770ac83287f24e0b4a49d6877f25b43e0bef770ec68ca88226eb6f9f"
+   ],
+   "tags": [],
+   "userInput": "docker.io/library/postgres@sha256:ba0738bc770ac83287f24e0b4a49d6877f25b43e0bef770ec68ca88226eb6f9f"
+  },
+  "name": "docker.io/library/postgres",
+  "type": "image",
+  "version": "sha256:ba0738bc770ac83287f24e0b4a49d6877f25b43e0bef770ec68ca88226eb6f9f"
+ }
+}

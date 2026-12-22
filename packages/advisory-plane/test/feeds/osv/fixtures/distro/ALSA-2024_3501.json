@@ -1,0 +1,103 @@
+{
+ "affected": [
+  {
+   "database_specific": {
+    "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "AlmaLinux:9",
+    "name": "libnghttp2",
+    "purl": "pkg:rpm/almalinux/libnghttp2"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "AlmaLinux:9",
+    "name": "libnghttp2-devel",
+    "purl": "pkg:rpm/almalinux/libnghttp2-devel"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  },
+  {
+   "database_specific": {
+    "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:3501.json"
+   },
+   "package": {
+    "ecosystem": "AlmaLinux:9",
+    "name": "nghttp2",
+    "purl": "pkg:rpm/almalinux/nghttp2"
+   },
+   "ranges": [
+    {
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.43.0-5.el9_4.3"
+      }
+     ],
+     "type": "ECOSYSTEM"
+    }
+   ]
+  }
+ ],
+ "details": "libnghttp2 is a library implementing the Hypertext Transfer Protocol version 2 (HTTP/2) protocol in C.\n\nSecurity Fix(es):\n\n* nghttp2: CONTINUATION frames DoS (CVE-2024-28182)\n\nFor more details about t",
+ "id": "ALSA-2024:3501",
+ "modified": "2026-10-29T11:31:45.942216230Z",
+ "published": "2024-05-30T00:00:00Z",
+ "references": [
+  {
+   "type": "ADVISORY",
+   "url": "https://access.redhat.com/errata/RHSA-2024:3501"
+  },
+  {
+   "type": "REPORT",
+   "url": "https://access.redhat.com/security/cve/CVE-2024-28182"
+  },
+  {
+   "type": "REPORT",
+   "url": "https://bugzilla.redhat.com/2268639"
+  },
+  {
+   "type": "ADVISORY",
+   "url": "https://errata.almalinux.org/9/ALSA-2024-3501.html"
+  }
+ ],
+ "related": [
+  "CVE-2024-28182"
+ ],
+ "schema_version": "1.9.2",
+ "summary": "Moderate: nghttp2 security update",
+ "upstream": [
+  "CVE-2024-28182"
+ ]
+}

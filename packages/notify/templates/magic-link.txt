@@ -1,0 +1,5 @@
+Sign in to {{product}}
+
+Open this link to sign in. It works once and expires in {{expires}}.
+
+{{url}}

@@ -1,0 +1,27 @@
+{
+  "name": "@cvecatcher/contracts",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "FROZEN shared contracts: domain types, factory interfaces, Temporal signatures, DB schema, fakes and conformance suites. Integrator-owned.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fakes": "./src/fakes/index.ts",
+    "./conformance": "./src/conformance/index.ts",
+    "./temporal": "./src/temporal.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@temporalio/workflow": "^1.11.0"
+  },
+  "peerDependencies": {
+    "vitest": "^2.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

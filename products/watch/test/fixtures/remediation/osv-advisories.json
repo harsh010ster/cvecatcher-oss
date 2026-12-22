@@ -1,0 +1,562 @@
+[
+ {
+  "id": "GHSA-4w7w-66w2-5vf9",
+  "aliases": [
+   "CVE-2026-39365"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+  "published": "2026-04-06T18:03:46Z",
+  "modified": "2026-09-10T03:50:42.779400319Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.0.0"
+       },
+       {
+        "fixed": "8.0.5"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-4w7w-66w2-5vf9"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "7.0.0"
+       },
+       {
+        "fixed": "7.3.2"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-4w7w-66w2-5vf9"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6.4.2"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-4w7w-66w2-5vf9"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-587h-7wmj-h5pm",
+  "aliases": [
+   "CVE-2026-112942"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+  "published": "2026-10-20T19:48:25Z",
+  "modified": "2026-10-20T20:00:04.608979840Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "launch-editor",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.14.2"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.3.0"
+       },
+       {
+        "fixed": "8.3.3"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.2.0"
+       },
+       {
+        "fixed": "8.2.4"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.0.0"
+       },
+       {
+        "fixed": "8.1.6"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "7.0.0"
+       },
+       {
+        "fixed": "7.3.7"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6.4.4"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite-plus",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.1.0"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-587h-7wmj-h5pm"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-fx2h-pf6j-xcff",
+  "aliases": [
+   "CVE-2026-53571"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "vite: `server.fs.deny` bypass on Windows alternate paths",
+  "published": "2026-06-15T17:17:45Z",
+  "modified": "2026-10-27T15:15:07.885624041Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "8.0.0"
+       },
+       {
+        "fixed": "8.0.16"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-fx2h-pf6j-xcff"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "7.0.0"
+       },
+       {
+        "fixed": "7.3.5"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-fx2h-pf6j-xcff"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6.4.3"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-fx2h-pf6j-xcff"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vite-plus",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.1.24"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-fx2h-pf6j-xcff"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-5gmw-xhrv-c9v3",
+  "aliases": [
+   "CVE-2026-104848"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+  "published": "2026-10-05T22:50:01Z",
+  "modified": "2026-10-05T23:00:04.259458991Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "tinypool",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.1.1"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-5gmw-xhrv-c9v3"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-85c8-ppgw-ccpr",
+  "aliases": [
+   "CVE-2026-104849"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+  "published": "2026-10-05T22:49:52Z",
+  "modified": "2026-10-05T23:00:05.324545780Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "tinypool",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "2.1.2"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-85c8-ppgw-ccpr"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-82fw-gwwq-j7x9",
+  "aliases": [
+   "CVE-2026-84373"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+  "published": "2026-09-08T20:46:45Z",
+  "modified": "2026-09-08T21:00:07.248611070Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "@vitest/mocker",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.1.0"
+       },
+       {
+        "fixed": "4.1.11"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-82fw-gwwq-j7x9"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vitest",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.1.0"
+       },
+       {
+        "fixed": "4.1.11"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-82fw-gwwq-j7x9"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vitest",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "5.0.0-beta.1"
+       },
+       {
+        "fixed": "5.0.0-rc.2"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-82fw-gwwq-j7x9"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "@vitest/mocker",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "5.0.0-beta.1"
+       },
+       {
+        "fixed": "5.0.0-rc.2"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-82fw-gwwq-j7x9"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-qxg6-89mg-rqv8",
+  "aliases": [
+   "CVE-2026-112949"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "Vitest: Code injection via unauthenticated manual mock registration",
+  "published": "2026-10-21T19:54:26Z",
+  "modified": "2026-10-21T20:01:39.911013327Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "@vitest/mocker",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "2.1.0-beta.7"
+       },
+       {
+        "fixed": "4.1.12"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-qxg6-89mg-rqv8"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "@vitest/mocker",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "5.0.0-beta.1"
+       },
+       {
+        "fixed": "5.0.3"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-qxg6-89mg-rqv8"
+   }
+  ]
+ },
+ {
+  "id": "GHSA-5xrq-8626-4rwp",
+  "aliases": [
+   "CVE-2026-47429"
+  ],
+  "sources": [
+   "osv"
+  ],
+  "summary": "When Vitest UI server is listening, arbitrary file can be read and executed",
+  "published": "2026-06-01T14:09:53Z",
+  "modified": "2026-09-10T03:50:48.501520322Z",
+  "cvss": [],
+  "references": [],
+  "affected": [
+   {
+    "ecosystem": "npm",
+    "packageName": "vitest",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.1.0"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-5xrq-8626-4rwp"
+   },
+   {
+    "ecosystem": "npm",
+    "packageName": "vitest",
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "3.2.6"
+       }
+      ]
+     }
+    ],
+    "origin": "GHSA-5xrq-8626-4rwp"
+   }
+  ]
+ }
+]

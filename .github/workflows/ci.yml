@@ -1,0 +1,82 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 0' # every test, without the cache
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+  TURBO_CACHE_DIR: .turbo/cache
+
+jobs:
+  verify:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'schedule' && 120 || 60 }}
+    env:
+      TEMPORAL_TEST_SERVER_DOWNLOAD_DIR: ${{ github.workspace }}/.temporal-test-server
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm }
+      - name: Support matrix is up to date (generated from the ecosystem table and golden cases)
+        run: node tools/support-matrix.mjs --check
+      - name: Test inputs are declared (every out-of-package path a test reads is a dependency or a turbo.json input)
+        run: node tools/check-test-inputs.mjs
+      - name: Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          # Turbo checks every entry against its own input hash (turbo.json "inputs"), so a task whose inputs changed
+          # always re-runs; the key only picks the newest snapshot to restore.
+          key: turbo-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('turbo.json', 'vitest.shared.ts', 'tsconfig.base.json', 'packages/**', 'products/**', 'apps/**', 'policy/**', 'deploy/**', 'tools/**') }}
+          restore-keys: |
+            turbo-${{ hashFiles('pnpm-lock.yaml') }}-
+            turbo-
+      - name: Temporal test server cache
+        uses: actions/cache@v4
+        with:
+          path: .temporal-test-server
+          key: temporal-test-server-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: temporal-test-server-${{ runner.os }}-
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - name: Temporal test server (download once, before suites start in parallel)
+        run: node .github/workflows/scripts/temporal-server.mjs
+      - name: Test
+        shell: bash
+        # The weekly run passes --force: it ignores the turbo cache and re-runs every test.
+        run: >-
+          set -o pipefail;
+          pnpm turbo run test --concurrency=4 --continue ${{ github.event_name == 'schedule' && '--force' || '' }}
+          2>&1 | tee test.log
+        env:
+          VC_TEMPORAL_DOWNLOAD: '1'
+          VC_GOLDEN_ALL: ${{ github.event_name == 'schedule' && '1' || '' }}
+          FUZZ_BUDGET_SCALE: '10'
+      - name: Deploy and tool checks (production and local stack config, Dockerfiles, tools/ self-tests)
+        run: >-
+          node deploy/docker/tests/check-dockerfiles.mjs && node deploy/docker/tests/check-prod.mjs &&
+          node --test deploy/docker/tests/*.test.mjs deploy/local/tests/*.test.mjs
+          tools/*.test.mjs tools/trust/*.test.mjs tools/security/*.test.mjs
+      - name: Test totals
+        if: always()
+        shell: bash
+        run: |
+          if [ -f test.log ]; then
+            node .github/workflows/scripts/vitest-totals.mjs collect verify test.log > totals.json
+            node .github/workflows/scripts/vitest-totals.mjs sum totals.json >> "$GITHUB_STEP_SUMMARY"
+          fi

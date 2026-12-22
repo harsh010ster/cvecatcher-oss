@@ -1,0 +1,5 @@
+A fix for {{advisoryId}} is out
+
+{{packageName}} {{fixVersion}} fixes {{advisoryId}}. {{targetRef}} still uses {{currentVersion}}.
+
+Plan the upgrade: {{url}}

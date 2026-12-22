@@ -1,0 +1,14 @@
+Subject: Deletion of your account is scheduled for 11 December 2026
+
+Deletion scheduled
+
+We will delete your account on 11 December 2026. Until then you can undo it in Settings.
+
+After that date the deletion cannot be undone, and you get a receipt by e-mail.
+
+Undo the deletion: https://app.cvecatcher.example/settings/data
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You asked cvecatcher to delete your account. We send this notice to every account that does, whatever its e-mail settings.
+Cvecatcher Ltd

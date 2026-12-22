@@ -1,0 +1,394 @@
+{
+ "GET https://api.deps.dev/v3/systems/maven/packages/commons-collections%3Acommons-collections/versions/3.2.1:requirements": {
+  "body": {
+   "maven": {
+    "parent": {
+     "system": "MAVEN",
+     "name": "org.apache.commons:commons-parent",
+     "version": "9"
+    },
+    "dependencies": [
+     {
+      "name": "junit:junit",
+      "version": "3.8.1",
+      "classifier": "",
+      "type": "",
+      "scope": "test",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.8.1",
+      "resolvedName": "junit:junit",
+      "origin": "",
+      "resolvedScope": "test",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "9",
+      "resolvedName": "org.apache.commons:commons-parent",
+      "origin": "parent",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [
+     {
+      "name": "maven.compile.source",
+      "value": "1.2"
+     },
+     {
+      "name": "maven.compile.target",
+      "value": "1.2"
+     },
+     {
+      "name": "commons.componentid",
+      "value": "collections"
+     },
+     {
+      "name": "commons.release.version",
+      "value": "3.2.1"
+     },
+     {
+      "name": "commons.binary.suffix",
+      "value": "-bin"
+     },
+     {
+      "name": "commons.jira.id",
+      "value": "COLLECTIONS"
+     },
+     {
+      "name": "commons.jira.pid",
+      "value": "12310465"
+     }
+    ],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/commons-lang%3Acommons-lang/versions/2.4:requirements": {
+  "body": {
+   "maven": {
+    "parent": {
+     "system": "MAVEN",
+     "name": "org.apache.commons:commons-parent",
+     "version": "9"
+    },
+    "dependencies": [
+     {
+      "name": "junit:junit",
+      "version": "3.8.1",
+      "classifier": "",
+      "type": "",
+      "scope": "test",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.8.1",
+      "resolvedName": "junit:junit",
+      "origin": "",
+      "resolvedScope": "test",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "9",
+      "resolvedName": "org.apache.commons:commons-parent",
+      "origin": "parent",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [
+     {
+      "name": "maven.compile.source",
+      "value": "1.3"
+     },
+     {
+      "name": "maven.compile.target",
+      "value": "1.2"
+     },
+     {
+      "name": "commons.componentid",
+      "value": "lang"
+     },
+     {
+      "name": "commons.release.version",
+      "value": "2.4"
+     },
+     {
+      "name": "commons.jira.id",
+      "value": "LANG"
+     },
+     {
+      "name": "commons.jira.pid",
+      "value": "12310481"
+     }
+    ],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://api.deps.dev/v3/systems/maven/packages/org.apache.velocity%3Avelocity/versions/1.7:requirements": {
+  "body": {
+   "maven": {
+    "parent": {
+     "system": "MAVEN",
+     "name": "org.apache:apache",
+     "version": "4"
+    },
+    "dependencies": [
+     {
+      "name": "commons-collections:commons-collections",
+      "version": "3.2.1",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.2.1",
+      "resolvedName": "commons-collections:commons-collections",
+      "origin": "",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "commons-lang:commons-lang",
+      "version": "2.4",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.4",
+      "resolvedName": "commons-lang:commons-lang",
+      "origin": "",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "oro:oro",
+      "version": "2.0.8",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "true",
+      "exclusions": [],
+      "resolvedVersion": "2.0.8",
+      "resolvedName": "oro:oro",
+      "origin": "",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "true"
+     },
+     {
+      "name": "jdom:jdom",
+      "version": "1.0",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.0",
+      "resolvedName": "jdom:jdom",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "commons-logging:commons-logging",
+      "version": "1.1",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [
+       "avalon-framework:avalon-framework",
+       "log4j:log4j",
+       "javax.servlet:servlet-api"
+      ],
+      "resolvedVersion": "1.1",
+      "resolvedName": "commons-logging:commons-logging",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "log4j:log4j",
+      "version": "1.2.12",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.2.12",
+      "resolvedName": "log4j:log4j",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "javax.servlet:servlet-api",
+      "version": "2.3",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.3",
+      "resolvedName": "javax.servlet:servlet-api",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "logkit:logkit",
+      "version": "2.0",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "2.0",
+      "resolvedName": "logkit:logkit",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "ant:ant",
+      "version": "1.6",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.6",
+      "resolvedName": "ant:ant",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "werken-xpath:werken-xpath",
+      "version": "0.9.4",
+      "classifier": "",
+      "type": "",
+      "scope": "provided",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "0.9.4",
+      "resolvedName": "werken-xpath:werken-xpath",
+      "origin": "",
+      "resolvedScope": "provided",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "junit:junit",
+      "version": "3.8.1",
+      "classifier": "",
+      "type": "",
+      "scope": "test",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "3.8.1",
+      "resolvedName": "junit:junit",
+      "origin": "",
+      "resolvedScope": "test",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "hsqldb:hsqldb",
+      "version": "1.7.1",
+      "classifier": "",
+      "type": "",
+      "scope": "test",
+      "optional": "false",
+      "exclusions": [],
+      "resolvedVersion": "1.7.1",
+      "resolvedName": "hsqldb:hsqldb",
+      "origin": "",
+      "resolvedScope": "test",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     },
+     {
+      "name": "",
+      "version": "",
+      "classifier": "",
+      "type": "",
+      "scope": "",
+      "optional": "",
+      "exclusions": [],
+      "resolvedVersion": "4",
+      "resolvedName": "org.apache:apache",
+      "origin": "parent",
+      "resolvedScope": "",
+      "resolvedType": "",
+      "resolvedClassifier": "",
+      "resolvedOptional": "false"
+     }
+    ],
+    "dependencyManagement": [],
+    "properties": [
+     {
+      "name": "jira.browse.url",
+      "value": "https://issues.apache.org/jira/browse"
+     }
+    ],
+    "repositories": [],
+    "profiles": []
+   }
+  }
+ },
+ "GET https://repo1.maven.org/maven2/commons-collections/commons-collections/maven-metadata.xml": {
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<metadata modelVersion=\"1.1.0\">\n  <groupId>commons-collections</groupId>\n  <artifactId>commons-collections</artifactId>\n  <versioning>\n    <latest>20040616</latest>\n    <release>20040616</release>\n    <versions>\n      <version>1.0</version>\n      <version>2.0</version>\n      <version>2.0.20020914.015953</version>\n      <version>2.0.20020914.020746</version>\n      <version>2.0.20020914.020858</version>\n      <version>2.1</version>\n      <version>2.1.1</version>\n      <version>3.0</version>\n      <version>3.0-dev2</version>\n      <version>3.1</version>\n      <version>3.2</version>\n      <version>3.2.1</version>\n      <version>3.2.2</version>\n      <version>20030418.083655</version>\n      <version>20031027.000000</version>\n      <version>20040102.233541</version>\n      <version>20040616</version>\n    </versions>\n    <lastUpdated>20151114100154</lastUpdated>\n  </versioning>\n</metadata>\n"
+ },
+ "GET https://repo1.maven.org/maven2/org/apache/velocity/velocity/maven-metadata.xml": {
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<metadata modelVersion=\"1.1.0\">\n  <groupId>org.apache.velocity</groupId>\n  <artifactId>velocity</artifactId>\n  <versioning>\n    <latest>1.7</latest>\n    <release>1.7</release>\n    <versions>\n      <version>1.5</version>\n      <version>1.6-beta1</version>\n      <version>1.6-beta2</version>\n      <version>1.6</version>\n      <version>1.6.1</version>\n      <version>1.6.2</version>\n      <version>1.6.3</version>\n      <version>1.6.4</version>\n      <version>1.7-beta1</version>\n      <version>1.7</version>\n    </versions>\n    <lastUpdated>20161028143553</lastUpdated>\n  </versioning>\n</metadata>\n"
+ }
+}

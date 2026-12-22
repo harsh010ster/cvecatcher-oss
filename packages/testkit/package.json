@@ -1,0 +1,17 @@
+{
+  "name": "@cvecatcher/testkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "files": ["src", "fixtures"],
+  "scripts": { "typecheck": "tsc --noEmit -p .", "test": "vitest run --passWithNoTests" },
+  "dependencies": {
+    "@temporalio/testing": "^1.11.0",
+    "@temporalio/worker": "^1.11.0",
+    "@temporalio/workflow": "^1.11.0",
+    "@cvecatcher/contracts": "workspace:*",
+    "@cvecatcher/platform-core": "workspace:*"
+  },
+  "devDependencies": { "typescript": "^5.7.0", "vitest": "^2.1.0" }
+}

@@ -1,0 +1,75 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3f1c9a52-6f0e-4c35-9d0e-2a7c1f0b6d11",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-20T09:14:03Z",
+    "tools": {
+      "components": [
+        { "group": "@cyclonedx", "name": "cdxgen", "version": "12.9.2", "purl": "pkg:npm/%40cyclonedx/cdxgen@12.9.2", "type": "application", "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.9.2", "author": "OWASP Foundation", "publisher": "OWASP Foundation" }
+      ]
+    },
+    "authors": [{ "name": "OWASP Foundation" }],
+    "lifecycles": [{ "phase": "build" }],
+    "component": {
+      "name": "payments",
+      "version": "1.0.0",
+      "type": "application",
+      "purl": "pkg:npm/payments@1.0.0",
+      "bom-ref": "pkg:npm/payments@1.0.0",
+      "components": [
+        { "name": "payments-api", "version": "0.3.0", "type": "application", "purl": "pkg:npm/payments-api@0.3.0", "bom-ref": "pkg:npm/payments-api@0.3.0" }
+      ]
+    },
+    "properties": [{ "name": "cdx:bom:componentTypes", "value": "npm\\npypi" }]
+  },
+  "components": [
+    {
+      "group": "", "name": "express", "version": "4.18.2", "scope": "required",
+      "hashes": [{ "alg": "SHA-512", "content": "5b8d4f9b..." }],
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "purl": "pkg:npm/express@4.18.2", "type": "library", "bom-ref": "pkg:npm/express@4.18.2",
+      "properties": [{ "name": "SrcFile", "value": "/work/checkouts/acme-payments/package-lock.json" }, { "name": "ResolvedUrl", "value": "https://registry.npmjs.org/express/-/express-4.18.2.tgz" }],
+      "evidence": { "identity": [{ "field": "purl", "confidence": 1, "methods": [{ "technique": "manifest-analysis", "confidence": 1, "value": "/work/checkouts/acme-payments/package-lock.json" }] }] }
+    },
+    {
+      "group": "", "name": "body-parser", "version": "1.20.1", "scope": "required",
+      "purl": "pkg:npm/body-parser@1.20.1", "type": "library", "bom-ref": "pkg:npm/body-parser@1.20.1",
+      "properties": [{ "name": "SrcFile", "value": "/work/checkouts/acme-payments/package-lock.json" }]
+    },
+    {
+      "group": "@babel", "name": "core", "version": "7.24.0", "scope": "optional",
+      "purl": "pkg:npm/%40babel/core@7.24.0", "type": "library", "bom-ref": "pkg:npm/@babel/core@7.24.0",
+      "properties": [{ "name": "SrcFile", "value": "/work/checkouts/acme-payments/package-lock.json" }]
+    },
+    {
+      "group": "", "name": "lodash", "version": "4.17.20", "scope": "required",
+      "purl": "pkg:npm/lodash@4.17.20", "type": "library", "bom-ref": "pkg:npm/lodash@4.17.20",
+      "properties": [{ "name": "SrcFile", "value": "/work/checkouts/acme-payments/services/api/package-lock.json" }]
+    },
+    {
+      "name": "requests", "version": "2.31.0", "scope": "required",
+      "purl": "pkg:pypi/requests@2.31.0", "type": "library", "bom-ref": "pkg:pypi/requests@2.31.0",
+      "properties": [{ "name": "SrcFile", "value": "/work/checkouts/acme-payments/tools/requirements.txt" }]
+    },
+    {
+      "name": "urllib3", "version": "2.0.7", "scope": "required",
+      "purl": "pkg:pypi/urllib3@2.0.7", "type": "library", "bom-ref": "pkg:pypi/urllib3@2.0.7",
+      "evidence": { "occurrences": [{ "location": "/work/checkouts/acme-payments/tools/requirements.txt" }] }
+    },
+    {
+      "name": "README.md", "type": "file", "bom-ref": "file:README.md"
+    }
+  ],
+  "dependencies": [
+    { "ref": "pkg:npm/payments@1.0.0", "dependsOn": ["pkg:npm/@babel/core@7.24.0", "pkg:npm/express@4.18.2", "pkg:npm/payments-api@0.3.0", "pkg:pypi/requests@2.31.0"] },
+    { "ref": "pkg:npm/payments-api@0.3.0", "dependsOn": ["pkg:npm/lodash@4.17.20"] },
+    { "ref": "pkg:npm/express@4.18.2", "dependsOn": ["pkg:npm/body-parser@1.20.1"] },
+    { "ref": "pkg:npm/body-parser@1.20.1", "dependsOn": [] },
+    { "ref": "pkg:npm/@babel/core@7.24.0", "dependsOn": [] },
+    { "ref": "pkg:npm/lodash@4.17.20", "dependsOn": [] },
+    { "ref": "pkg:pypi/requests@2.31.0", "dependsOn": ["pkg:pypi/urllib3@2.0.7"] },
+    { "ref": "pkg:pypi/urllib3@2.0.7", "dependsOn": [] }
+  ]
+}

@@ -1,0 +1,15 @@
+{{- if .Values.namespace.create }}
+# Pod Security Admission: enforce the "restricted" standard for everything in the namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.labels" . | nindent 4 }}
+    pod-security.kubernetes.io/enforce: {{ .Values.namespace.podSecurityLevel }}
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: {{ .Values.namespace.podSecurityLevel }}
+    pod-security.kubernetes.io/warn: {{ .Values.namespace.podSecurityLevel }}
+  annotations:
+    helm.sh/resource-policy: keep
+{{- end }}

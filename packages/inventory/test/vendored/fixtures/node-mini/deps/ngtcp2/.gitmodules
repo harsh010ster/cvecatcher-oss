@@ -1,0 +1,6 @@
+[submodule "munit"]
+	path = munit
+	url = https://github.com/ngtcp2/munit
+[submodule "libuv"]
+	path = vendor/libuv
+	url = https://github.com/libuv/libuv.git

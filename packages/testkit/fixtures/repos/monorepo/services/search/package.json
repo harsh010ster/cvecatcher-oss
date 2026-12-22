@@ -1,0 +1,11 @@
+{
+  "name": "@acme/search",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Product search API",
+  "main": "src/index.js",
+  "dependencies": {
+    "lodash": "4.17.20",
+    "ms": "^2.1.3"
+  }
+}

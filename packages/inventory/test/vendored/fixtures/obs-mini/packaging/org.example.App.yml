@@ -1,0 +1,5 @@
+app-id: org.example.App
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+modules:
+  - name: x

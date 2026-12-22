@@ -1,0 +1,11 @@
+{
+  "_note": "Recorded shapes from login.microsoftonline.com/common/oauth2/v2.0/token and graph.microsoft.com/oidc/userinfo (2026-11), personal fields replaced.",
+  "tokenUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+  "token": { "token_type": "Bearer", "scope": "openid profile email", "expires_in": 4479, "ext_expires_in": 4479, "access_token": "eyJ0eXAiOiJKV1QiLCJub25jZSI6IkZBS0UifQ.FAKE.ms", "id_token": "eyJ.fake.ms" },
+  "errorStatus": 400,
+  "error": { "error": "invalid_grant", "error_description": "AADSTS501481: The Code_Verifier does not match the code_challenge supplied in the authorization request.", "error_codes": [501481] },
+  "responses": {
+    "GET https://graph.microsoft.com/oidc/userinfo": { "sub": "OLu859SGc2Sr9ZsqbkG-QbeLgJlb41KcdiPoLYNpSFA", "name": "Mo Soft", "family_name": "Soft", "given_name": "Mo", "picture": "https://graph.microsoft.com/v1.0/me/photo/$value", "email": "mo@contoso.example" }
+  },
+  "expect": { "subject": "OLu859SGc2Sr9ZsqbkG-QbeLgJlb41KcdiPoLYNpSFA", "email": "mo@contoso.example", "emailVerified": false, "displayName": "Mo Soft" }
+}

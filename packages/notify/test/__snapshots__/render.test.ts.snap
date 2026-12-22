@@ -1,0 +1,246 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderSlackMessage > renders a critical KEV finding with AI label and on-call mention (snapshot) 1`] = `
+{
+  "blocks": [
+    {
+      "text": {
+        "emoji": true,
+        "text": "CVE-2021-44228 in org.apache.logging.log4j:log4j-core@2.14.1",
+        "type": "plain_text",
+      },
+      "type": "header",
+    },
+    {
+      "text": {
+        "text": "<!subteam^S0PAYONCALL> :red_circle: Critical finding for team *payments*",
+        "type": "mrkdwn",
+      },
+      "type": "section",
+    },
+    {
+      "fields": [
+        {
+          "text": "*Advisory*
+<https://osv.dev/vulnerability/CVE-2021-44228|CVE-2021-44228> (GHSA-jfh8-c2jp-5v3q)",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Package*
+\`org.apache.logging.log4j:log4j-core@2.14.1\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Target*
+\`acme/payments\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Priority*
+:red_circle: Critical (98/100)",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*State*
+Needs human review",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Team*
+payments",
+          "type": "mrkdwn",
+        },
+      ],
+      "type": "section",
+    },
+    {
+      "elements": [
+        {
+          "text": "Needs a human verdict · finding \`finding:t-acme|CVE-2021-44228|9ba57550ca60c663d4695fe9f5de9086be34c95fa6d62490379722240ff3558c|payments\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": ":robot_face: *AI-assisted*: parts of this assessment were produced by AI. Verify before acting.",
+          "type": "mrkdwn",
+        },
+      ],
+      "type": "context",
+    },
+    {
+      "block_id": "vc_actions",
+      "elements": [
+        {
+          "action_id": "vc_not_affected",
+          "text": {
+            "emoji": true,
+            "text": "Not affected",
+            "type": "plain_text",
+          },
+          "type": "button",
+          "value": "finding:t-acme|CVE-2021-44228|9ba57550ca60c663d4695fe9f5de9086be34c95fa6d62490379722240ff3558c|payments",
+        },
+        {
+          "action_id": "vc_take_it",
+          "style": "primary",
+          "text": {
+            "emoji": true,
+            "text": "Take it",
+            "type": "plain_text",
+          },
+          "type": "button",
+          "value": "finding:t-acme|CVE-2021-44228|9ba57550ca60c663d4695fe9f5de9086be34c95fa6d62490379722240ff3558c|payments",
+        },
+      ],
+      "type": "actions",
+    },
+  ],
+  "text": "<!subteam^S0PAYONCALL> [CRITICAL] CVE-2021-44228 in org.apache.logging.log4j:log4j-core@2.14.1 (acme/payments): Needs human review (AI-assisted)",
+}
+`;
+
+exports[`renderSlackMessage > renders a fixed update without buttons (snapshot) 1`] = `
+{
+  "blocks": [
+    {
+      "text": {
+        "emoji": true,
+        "text": "CVE-2021-23337 in lodash@4.17.20",
+        "type": "plain_text",
+      },
+      "type": "header",
+    },
+    {
+      "fields": [
+        {
+          "text": "*Advisory*
+<https://osv.dev/vulnerability/CVE-2021-23337|CVE-2021-23337> (GHSA-35jh-r3h4-6jhm)",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Package*
+\`lodash@4.17.20\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Target*
+\`acme/payments\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Priority*
+:large_orange_circle: High (60/100)",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*State*
+Fixed",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Team*
+payments",
+          "type": "mrkdwn",
+        },
+      ],
+      "type": "section",
+    },
+    {
+      "elements": [
+        {
+          "text": "Fixed · finding \`finding:t-acme|CVE-2021-23337|05096cb079780fdaa9f16ca6c3f88cc99f57e1c4bfedc9d5638a6e334e676a87|payments\`",
+          "type": "mrkdwn",
+        },
+      ],
+      "type": "context",
+    },
+  ],
+  "text": "[HIGH] CVE-2021-23337 in lodash@4.17.20 (acme/payments): Fixed",
+}
+`;
+
+exports[`renderSlackMessage > renders an affected finding (snapshot) 1`] = `
+{
+  "blocks": [
+    {
+      "text": {
+        "emoji": true,
+        "text": "CVE-2021-23337 in lodash@4.17.20",
+        "type": "plain_text",
+      },
+      "type": "header",
+    },
+    {
+      "fields": [
+        {
+          "text": "*Advisory*
+<https://osv.dev/vulnerability/CVE-2021-23337|CVE-2021-23337> (GHSA-35jh-r3h4-6jhm)",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Package*
+\`lodash@4.17.20\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Target*
+\`acme/payments\`",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Priority*
+:large_orange_circle: High (60/100)",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*State*
+Affected",
+          "type": "mrkdwn",
+        },
+        {
+          "text": "*Team*
+payments",
+          "type": "mrkdwn",
+        },
+      ],
+      "type": "section",
+    },
+    {
+      "elements": [
+        {
+          "text": "Affected finding · finding \`finding:t-acme|CVE-2021-23337|05096cb079780fdaa9f16ca6c3f88cc99f57e1c4bfedc9d5638a6e334e676a87|payments\`",
+          "type": "mrkdwn",
+        },
+      ],
+      "type": "context",
+    },
+    {
+      "block_id": "vc_actions",
+      "elements": [
+        {
+          "action_id": "vc_not_affected",
+          "text": {
+            "emoji": true,
+            "text": "Not affected",
+            "type": "plain_text",
+          },
+          "type": "button",
+          "value": "finding:t-acme|CVE-2021-23337|05096cb079780fdaa9f16ca6c3f88cc99f57e1c4bfedc9d5638a6e334e676a87|payments",
+        },
+        {
+          "action_id": "vc_take_it",
+          "style": "primary",
+          "text": {
+            "emoji": true,
+            "text": "Take it",
+            "type": "plain_text",
+          },
+          "type": "button",
+          "value": "finding:t-acme|CVE-2021-23337|05096cb079780fdaa9f16ca6c3f88cc99f57e1c4bfedc9d5638a6e334e676a87|payments",
+        },
+      ],
+      "type": "actions",
+    },
+  ],
+  "text": "[HIGH] CVE-2021-23337 in lodash@4.17.20 (acme/payments): Affected",
+}
+`;

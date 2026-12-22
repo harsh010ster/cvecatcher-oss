@@ -1,0 +1,5 @@
+{{headline}}
+
+{{more}}
+
+Open the report: {{url}}

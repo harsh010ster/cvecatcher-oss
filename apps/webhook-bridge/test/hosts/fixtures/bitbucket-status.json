@@ -1,0 +1,2 @@
+{"repository":{"full_name":"acme-ws/api","workspace":{"slug":"acme-ws"}},
+ "commit_status":{"name":"pipeline","state":"SUCCESSFUL","key":"build","refname":"cvecatcher/lodash-4.17.21","url":"https://bitbucket.org/acme-ws/api/pipelines/1","commit":{"hash":"2222222222222222222222222222222222222222"}}}

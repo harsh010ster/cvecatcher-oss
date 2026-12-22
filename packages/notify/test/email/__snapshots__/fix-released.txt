@@ -1,0 +1,13 @@
+Subject: Fix released: tar 6.1.9 fixes GHSA-jjjj-kkkk-llll
+
+A fix for GHSA-jjjj-kkkk-llll is out
+
+tar 6.1.9 fixes GHSA-jjjj-kkkk-llll. acme/payments still uses 6.1.0.
+
+Plan the upgrade: https://app.cvecatcher.example/findings/f-5
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You are a member of the Payments team, which owns acme/payments.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd

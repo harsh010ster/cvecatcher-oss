@@ -1,0 +1,4 @@
+{"name":"renovate","hostname":"worker-7f9c","pid":44,"level":30,"logContext":"Zq8rT0aa2","repository":"acme/payments","msg":"Repository started","time":"2026-11-28T11:00:01.000Z","v":0,"renovateVersion":"44.239.1"}
+{"name":"renovate","hostname":"worker-7f9c","pid":44,"level":20,"logContext":"Zq8rT0aa2","repository":"acme/payments","branch":"cvecatcher/lodash-4.17.21","msg":"Found existing PR","time":"2026-11-28T11:00:05.000Z","v":0}
+{"name":"renovate","hostname":"worker-7f9c","pid":44,"level":30,"logContext":"Zq8rT0aa2","repository":"acme/payments","branch":"cvecatcher/lodash-4.17.21","msg":"PR updated","time":"2026-11-28T11:00:06.000Z","v":0,"pr":412,"prTitle":"Update dependency lodash to v4.17.21"}
+{"name":"renovate","hostname":"worker-7f9c","pid":44,"level":30,"logContext":"Zq8rT0aa2","repository":"acme/payments","msg":"Repository finished","time":"2026-11-28T11:00:07.000Z","v":0,"result":"done","status":"activated"}

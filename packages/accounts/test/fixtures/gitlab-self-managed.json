@@ -1,0 +1,11 @@
+{
+  "_note": "Recorded shapes from a self-managed GitLab 17.x instance, personal fields replaced.",
+  "tokenUrl": "https://gitlab.acme.example/oauth/token",
+  "token": { "access_token": "glat-FAKEselfmanaged000", "token_type": "Bearer", "expires_in": 7200, "scope": "openid profile email", "created_at": 1795000000 },
+  "errorStatus": 400,
+  "error": { "error": "invalid_grant" },
+  "responses": {
+    "GET https://gitlab.acme.example/oauth/userinfo": { "sub": "42", "name": "Lin Ops", "nickname": "lin", "email": "lin@acme.example", "email_verified": true, "groups": ["platform"] }
+  },
+  "expect": { "subject": "42", "email": "lin@acme.example", "emailVerified": true, "displayName": "Lin Ops", "host": "https://gitlab.acme.example" }
+}

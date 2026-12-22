@@ -1,0 +1,4319 @@
+{
+"count":2,
+"items":[
+{
+"@id":"https://api.nuget.org/v3/registration5-gz-semver2/newtonsoft.json/index.json#page/3.5.8/12.0.1-beta2",
+"lower":"3.5.8",
+"upper":"12.0.1-beta2",
+"items":[
+{
+"catalogEntry":{
+"version":"3.5.8",
+"listed":true,
+"published":"2011-01-08T22:12:57.713+00:00",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.1",
+"listed":true,
+"published":"2011-04-22T01:18:06.287+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.2",
+"listed":true,
+"published":"2011-04-23T04:49:46.677+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.3",
+"listed":true,
+"published":"2011-10-02T02:29:53.283+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.4",
+"listed":true,
+"published":"2011-11-19T09:38:20.143+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.5",
+"listed":true,
+"published":"2011-12-10T21:17:16.263+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.6",
+"listed":true,
+"published":"2012-01-23T07:56:04.69+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.7",
+"listed":true,
+"published":"2012-01-24T09:35:40.127+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.0.8",
+"listed":true,
+"published":"2012-02-12T01:55:12.167+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.1",
+"listed":true,
+"published":"2012-03-20T09:12:47.38+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.2",
+"listed":true,
+"published":"2012-04-11T11:18:28.687+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.3",
+"listed":true,
+"published":"2012-04-13T14:02:58.777+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.4",
+"listed":true,
+"published":"2012-04-24T22:16:19.857+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.5",
+"listed":true,
+"published":"2012-05-08T09:08:45.257+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.6",
+"listed":true,
+"published":"2012-05-30T08:23:30.193+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.7",
+"listed":true,
+"published":"2012-06-09T07:42:21.547+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.8",
+"listed":true,
+"published":"2012-08-04T02:50:14.437+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.9",
+"listed":true,
+"published":"2012-09-08T10:48:50.67+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.10",
+"listed":true,
+"published":"2012-10-07T20:20:44.033+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"4.5.11",
+"listed":true,
+"published":"2012-11-20T10:02:18.983+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.1",
+"listed":true,
+"published":"2013-04-07T07:19:15.433+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.2",
+"listed":true,
+"published":"2013-04-08T11:51:51.753+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.3",
+"listed":true,
+"published":"2013-04-14T01:30:54.227+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.4",
+"listed":true,
+"published":"2013-04-25T04:48:23.967+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.5",
+"listed":true,
+"published":"2013-05-08T09:22:03.657+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.6",
+"listed":true,
+"published":"2013-06-06T03:11:18.287+00:00",
+"projectUrl":"http://james.newtonking.com/projects/json-net.aspx",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.7",
+"listed":true,
+"published":"2013-10-14T10:30:44.237+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"5.0.8",
+"listed":true,
+"published":"2013-10-17T00:18:13.58+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.1",
+"listed":true,
+"published":"2014-02-01T11:01:37.443+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.2",
+"listed":true,
+"published":"2014-03-30T05:55:21.737+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.3",
+"listed":true,
+"published":"2014-04-27T05:41:11.613+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.4",
+"listed":true,
+"published":"2014-08-03T09:19:01.703+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.5",
+"listed":true,
+"published":"2014-09-06T23:18:33.987+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.6",
+"listed":true,
+"published":"2014-10-24T10:57:02.883+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.7",
+"listed":true,
+"published":"2014-12-23T00:09:09.887+00:00",
+"projectUrl":"http://james.newtonking.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"6.0.8",
+"listed":true,
+"published":"2015-01-11T07:30:45.85+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"7.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"7.0.1-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"7.0.1-beta3",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"7.0.1",
+"listed":true,
+"published":"2015-06-22T12:00:36.44+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.1-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.1-beta3",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.1-beta4",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.1",
+"listed":true,
+"published":"2015-12-29T01:03:30.737+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.2",
+"listed":true,
+"published":"2016-01-09T01:06:39.39+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.3",
+"listed":true,
+"published":"2016-03-14T09:03:38.617+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[]
+}
+},
+{
+"catalogEntry":{
+"version":"8.0.4-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1-rc2-24027, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12-rc2-24027, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1-rc2-24027, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1-rc2-24027, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1-rc2-24027, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.0.12-rc2-24027, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11-rc2-24027, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"9.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1-rc2-24027, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12-rc2-24027, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1-rc2-24027, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1-rc2-24027, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0-rc2-24027, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1-rc2-24027, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.0.12-rc2-24027, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11-rc2-24027, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11-rc2-24027, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"9.0.1",
+"listed":true,
+"published":"2016-06-22T08:11:45.49+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"9.0.2-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.1",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Numerics",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"9.0.2-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.1",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Numerics",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"10.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.1",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Numerics",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.IO",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.0.12, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.0.1, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.1.1, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.1.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.0.11, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.0.11, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"10.0.1",
+"listed":true,
+"published":"2017-03-20T07:18:50.84+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.IO",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Numerics",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Collections",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Diagnostics.Debug",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Dynamic.Runtime",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Globalization",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.IO",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Linq",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Linq.Expressions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ObjectModel",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Reflection",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Reflection.Extensions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Resources.ResourceManager",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Extensions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Text.Encoding",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Text.Encoding.Extensions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Text.RegularExpressions",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Threading",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Threading.Tasks",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.ReaderWriter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XDocument",
+"range":"[4.3.0, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"10.0.2",
+"listed":true,
+"published":"2017-04-02T06:37:50.91+00:00",
+"projectUrl":"http://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.5-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable4.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"10.0.3",
+"listed":true,
+"published":"2017-06-18T02:10:29.603+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"11.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"NETStandard.Library",
+"range":"[2.0.0, )"
+},
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"NETStandard.Library",
+"range":"[2.0.0, )"
+},
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"11.0.1-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"11.0.1-beta3",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"11.0.1",
+"listed":true,
+"published":"2018-02-17T20:59:20.773+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"11.0.2",
+"listed":true,
+"published":"2018-03-24T20:18:14.76+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.1-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+}
+]
+},
+{
+"@id":"https://api.nuget.org/v3/registration5-gz-semver2/newtonsoft.json/index.json#page/12.0.1/14.0.1-beta2",
+"lower":"12.0.1",
+"upper":"14.0.1-beta2",
+"items":[
+{
+"catalogEntry":{
+"version":"12.0.1",
+"listed":true,
+"published":"2018-11-27T18:11:37.08+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.2-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.2-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.2-beta3",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.2",
+"listed":true,
+"published":"2019-04-22T01:21:49.9+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.3-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.3-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"12.0.3",
+"listed":true,
+"published":"2019-11-09T01:27:30.723+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile259",
+"dependencies":[]
+},
+{
+"targetFramework":".NETPortable0.0-Profile328",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.1-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.1-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.1",
+"listed":true,
+"published":"2021-03-22T20:10:49.407+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.2-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.2-beta2",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.2-beta3",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.2",
+"listed":true,
+"published":"2022-11-24T03:02:39.5+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.3-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.3",
+"listed":true,
+"published":"2023-03-08T07:42:54.647+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.4-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.4",
+"listed":true,
+"published":"2025-09-16T08:13:09.313+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"13.0.5-beta1",
+"listed":false,
+"published":"1900-01-01T00:00:00+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard1.0",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":".NETStandard1.3",
+"dependencies":[
+{
+"id":"Microsoft.CSharp",
+"range":"[4.3.0, )"
+},
+{
+"id":"NETStandard.Library",
+"range":"[1.6.1, )"
+},
+{
+"id":"System.ComponentModel.TypeConverter",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Formatters",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Runtime.Serialization.Primitives",
+"range":"[4.3.0, )"
+},
+{
+"id":"System.Xml.XmlDocument",
+"range":"[4.3.0, )"
+}
+]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"14.0.1-beta1",
+"listed":true,
+"published":"2026-09-21T06:44:49.787+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":"net10.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":"net8.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+},
+{
+"catalogEntry":{
+"version":"14.0.1-beta2",
+"listed":true,
+"published":"2026-09-21T10:12:19.923+00:00",
+"projectUrl":"https://www.newtonsoft.com/json",
+"dependencyGroups":[
+{
+"targetFramework":"net10.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework2.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework3.5",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETFramework4.5",
+"dependencies":[]
+},
+{
+"targetFramework":"net6.0",
+"dependencies":[]
+},
+{
+"targetFramework":"net8.0",
+"dependencies":[]
+},
+{
+"targetFramework":".NETStandard2.0",
+"dependencies":[]
+}
+]
+}
+}
+]
+}
+]
+}

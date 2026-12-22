@@ -1,0 +1,16 @@
+{
+  "_note": "Recorded shapes from bitbucket.org/site/oauth2/access_token and api.bitbucket.org/2.0 (2026-11), personal fields replaced.",
+  "tokenUrl": "https://bitbucket.org/site/oauth2/access_token",
+  "basicAuth": true,
+  "token": { "access_token": "FAKEbitbucketACCESS==", "scopes": "account email", "token_type": "bearer", "expires_in": 7200, "state": "authorization_code", "refresh_token": "FAKErefresh" },
+  "errorStatus": 400,
+  "error": { "error": "invalid_grant", "error_description": "The specified code is not valid." },
+  "responses": {
+    "GET https://api.bitbucket.org/2.0/user": { "display_name": "Bea Bucket", "type": "user", "uuid": "{d301aafa-d676-4ee0-88be-962be7417567}", "account_id": "557058:fa6f1ebc-3c4c-4a6c-9c1e-e3c4d4d4d4d4", "nickname": "bea", "account_status": "active" },
+    "GET https://api.bitbucket.org/2.0/user/emails": { "pagelen": 10, "page": 1, "size": 2, "values": [
+      { "is_primary": false, "is_confirmed": false, "type": "email", "email": "bea.old@example.net" },
+      { "is_primary": true, "is_confirmed": true, "type": "email", "email": "bea@example.net" }
+    ] }
+  },
+  "expect": { "subject": "557058:fa6f1ebc-3c4c-4a6c-9c1e-e3c4d4d4d4d4", "email": "bea@example.net", "emailVerified": true, "displayName": "Bea Bucket" }
+}

@@ -1,0 +1,14 @@
+Subject: Data from github will be deleted on 31 December 2026
+
+Your github data will be deleted
+
+The github connection of your workspace was removed. The data we kept for 3 repositories from it will be deleted on 31 December 2026.
+
+Reconnect github before then if you want to keep it. If you do nothing, it is deleted.
+
+Reconnect github: https://app.cvecatcher.example/settings/connections
+
+--
+Suggest a feature or report a problem: https://cvecatcher.example/contact
+You own a cvecatcher workspace whose github connection was removed. We send this notice about your data whatever the e-mail settings are.
+Cvecatcher Ltd

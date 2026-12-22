@@ -1,0 +1,5 @@
+[
+  { "tag_name": "@acme/widgets@1.1.0", "name": null, "draft": false, "body": "Widgets: new button." },
+  { "tag_name": "@acme/gadgets@1.1.0", "name": null, "draft": false, "body": "Gadgets only." },
+  { "tag_name": "@acme/widgets@1.0.0", "name": null, "draft": false, "body": "Initial." }
+]

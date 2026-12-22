@@ -1,0 +1,35 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/cli/src/**",
+        "$TURBO_ROOT$/apps/cli/test/**",
+        "$TURBO_ROOT$/apps/worker/src/**",
+        "$TURBO_ROOT$/apps/worker/test/**",
+        "$TURBO_ROOT$/packages/accounts/migrations/**",
+        "$TURBO_ROOT$/packages/accounts/src/**",
+        "$TURBO_ROOT$/packages/advisory-plane/migrations/**",
+        "$TURBO_ROOT$/packages/advisory-plane/src/**",
+        "$TURBO_ROOT$/packages/limits/src/**",
+        "$TURBO_ROOT$/packages/ecosystems/src/**",
+        "$TURBO_ROOT$/packages/inventory/migrations/**",
+        "$TURBO_ROOT$/packages/inventory/src/**",
+        "$TURBO_ROOT$/packages/notify/migrations/**",
+        "$TURBO_ROOT$/packages/notify/src/**",
+        "$TURBO_ROOT$/packages/notify/templates/**",
+        "$TURBO_ROOT$/packages/ownership/migrations/**",
+        "$TURBO_ROOT$/packages/ownership/src/**",
+        "$TURBO_ROOT$/packages/telemetry/migrations/**",
+        "$TURBO_ROOT$/packages/telemetry/src/**",
+        "$TURBO_ROOT$/products/fix/src/**",
+        "$TURBO_ROOT$/products/watch/src/**",
+        "$TURBO_ROOT$/pnpm-lock.yaml"
+      ]
+    }
+  }
+}

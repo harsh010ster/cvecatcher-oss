@@ -1,0 +1,11 @@
+{
+  "_note": "Recorded shapes from oauth2.googleapis.com/token and openidconnect.googleapis.com/v1/userinfo (2026-11), personal fields replaced.",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "token": { "access_token": "ya29.FAKEgoogle", "expires_in": 3599, "scope": "openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile", "token_type": "Bearer", "id_token": "eyJ.fake.google" },
+  "errorStatus": 400,
+  "error": { "error": "invalid_grant", "error_description": "Bad Request" },
+  "responses": {
+    "GET https://openidconnect.googleapis.com/v1/userinfo": { "sub": "110169484474386276334", "name": "Gia Gle", "given_name": "Gia", "family_name": "Gle", "picture": "https://lh3.googleusercontent.com/a/FAKE", "email": "gia@example.com", "email_verified": true }
+  },
+  "expect": { "subject": "110169484474386276334", "email": "gia@example.com", "emailVerified": true, "displayName": "Gia Gle" }
+}

@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "requests",
+    "version": "2.32.1",
+    "home_page": "https://requests.readthedocs.io",
+    "project_urls": {
+      "Documentation": "https://requests.readthedocs.io",
+      "Homepage": "https://requests.readthedocs.io",
+      "Source": "https://github.com/psf/requests"
+    }
+  },
+  "releases": {
+    "2.29.0": [
+      { "filename": "requests-2.29.0-py3-none-any.whl", "upload_time": "2023-04-26T15:00:00", "upload_time_iso_8601": "2023-04-26T15:00:00.000000Z", "yanked": false },
+      { "filename": "requests-2.29.0.tar.gz", "upload_time": "2023-04-26T15:00:05", "upload_time_iso_8601": "2023-04-26T15:00:05.000000Z", "yanked": false }
+    ],
+    "2.30.0": [
+      { "filename": "requests-2.30.0-py3-none-any.whl", "upload_time": "2023-05-03T15:00:00", "upload_time_iso_8601": "2023-05-03T15:00:00.000000Z", "yanked": false }
+    ],
+    "2.31.0": [
+      { "filename": "requests-2.31.0.tar.gz", "upload_time": "2023-05-22T15:12:44", "upload_time_iso_8601": "2023-05-22T15:12:44.000000Z", "yanked": false },
+      { "filename": "requests-2.31.0-py3-none-any.whl", "upload_time": "2023-05-22T15:12:42", "upload_time_iso_8601": "2023-05-22T15:12:42.000000Z", "yanked": false }
+    ],
+    "2.32.0rc1": [
+      { "filename": "requests-2.32.0rc1.tar.gz", "upload_time": "2024-05-10T00:00:00", "upload_time_iso_8601": "2024-05-10T00:00:00.000000Z", "yanked": false }
+    ],
+    "2.32.0": [
+      { "filename": "requests-2.32.0-py3-none-any.whl", "upload_time": "2024-05-20T00:00:00", "upload_time_iso_8601": "2024-05-20T00:00:00.000000Z", "yanked": true, "yanked_reason": "Yanked due to conflicts with CVE-2024-35195 mitigation" },
+      { "filename": "requests-2.32.0.tar.gz", "upload_time": "2024-05-20T00:00:01", "upload_time_iso_8601": "2024-05-20T00:00:01.000000Z", "yanked": true, "yanked_reason": "Yanked due to conflicts with CVE-2024-35195 mitigation" }
+    ],
+    "2.32.1": [
+      { "filename": "requests-2.32.1.tar.gz", "upload_time": "2024-05-20T18:00:00", "upload_time_iso_8601": "2024-05-20T18:00:00.000000Z", "yanked": false }
+    ],
+    "0.0.1": []
+  }
+}

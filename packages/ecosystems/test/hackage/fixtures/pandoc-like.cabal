@@ -1,0 +1,92 @@
+cabal-version:   2.4
+name:            pandoc-like
+version:         3.14
+build-type:      Simple
+synopsis:        A pandoc-shaped package used as a parser fixture
+description:     Shaped like jgm/pandoc's pandoc.cabal (dogfood 2026-11-28):
+                 common stanzas, an internal library, conditionals.
+                 .
+                 build-depends: this-is-description-text >= 1
+-- a comment: build-depends: not-a-dep
+
+flag http
+  Description:   Enable HTTP support
+  Default:       True
+
+source-repository head
+  type:          git
+  location:      https://example.invalid/pandoc-like.git
+
+common common-options
+  default-language: Haskell2010
+  build-depends:    base         >= 4.18 && < 5
+  ghc-options:      -Wall
+                    -fhide-source-paths
+  if os(windows)
+    cpp-options:      -D_WINDOWS
+
+common common-executable
+  import:           common-options
+  build-depends:    pandoc-like
+
+common unused-common
+  build-depends:    never-imported >= 1
+
+library xml-light
+  import:        common-options
+  build-depends: conduit               >= 1.3      && < 1.4,
+                 text                  >= 1.1.1.0  && < 2.2,
+                 xml-conduit           >= 1.9.1.1  && < 1.11
+  hs-source-dirs: xml-light
+
+library
+  import:        common-options
+  build-depends: xml-light,
+                 JuicyPixels           >= 3.1.6.1  && < 3.4,
+                 aeson                 >= 2.0.1.0  && < 2.3,
+                 scientific            >= 0.3      && < 0.4,
+                 text                  >= 1.1.1.0  && < 2.2,
+                 texmath               >= 0.13.3.5 && < 0.14,
+                 commonmark            >= 0.2.6.1  && < 0.3,
+                 typst                 ^>= 0.12.1,
+                 crypton               >= 0.30     && < 1.1 || ^>= 1.1,
+                 process               >= 1.2.3    && < 1.7
+  if !os(windows)
+    build-depends:  unix >= 2.4 && < 2.9
+  if flag(http)
+     cpp-options:    -DPANDOC_HTTP_SUPPORT
+     build-depends:
+                     http-client           >= 0.4.30   && < 0.8,
+                     http-client-tls       >= 0.2.4    && < 0.4,
+                     network-uri:network-uri >= 2.6 && < 2.8
+  else
+    build-depends:   http-types >= 0.8 && < 0.13
+  hs-source-dirs:  src
+
+executable pandoc-like
+  import:          common-executable
+  main-is:         pandoc.hs
+  build-depends:   warp >= 3.3 && < 3.5, http2,
+                   text
+  build-tool-depends: alex:alex >= 3.2
+
+test-suite test-pandoc-like
+  import:         common-executable
+  type:           exitcode-stdio-1.0
+  main-is:        test-pandoc.hs
+  build-depends:  pandoc-like:xml-light,
+                  tasty                 >= 0.11     && < 1.6,
+                  QuickCheck            >= 2.4      && < 2.17,
+                  text                  >= 1.1.1.0  && < 2.2,
+                  JuicyPixels           == 3.3.*
+  build-tool-depends: hspec-discover:hspec-discover
+
+benchmark benchmark-pandoc-like
+  import:          common-executable
+  type:            exitcode-stdio-1.0
+  main-is:         benchmark-pandoc.hs
+  build-depends:   tasty-bench >= 0.2 && <= 0.5,
+                   process
+
+custom-setup
+  setup-depends:   base, Cabal >= 3.0 && < 3.18

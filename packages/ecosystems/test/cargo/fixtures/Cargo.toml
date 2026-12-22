@@ -1,0 +1,10 @@
+[workspace]
+members = ["app", "app_terminal"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1.0.163", features = ["derive"] }
+libc = "0.2"

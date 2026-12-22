@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "payments-api"
+version = "0.1.0"
+authors = []
+
+[tool.poetry.dependencies]
+python = "^3.11"
+requests = "^2.30"
+Django = { version = ">=4.2,<5.0", extras = ["argon2"] }
+internal-lib = { git = "https://github.com/acme/internal-lib.git", tag = "v1.0" }
+numpy = [
+  { version = "<1.25", python = "<3.9" },
+  { version = "^1.26", python = ">=3.9" },
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+
+[tool.poetry.dev-dependencies]
+black = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

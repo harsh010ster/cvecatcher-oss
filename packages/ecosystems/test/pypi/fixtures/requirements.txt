@@ -1,0 +1,15 @@
+# Production requirements
+-r requirements-base.txt
+--index-url https://pypi.org/simple
+-e git+https://github.com/acme/tool.git#egg=tool
+requests==2.30.0 \
+    --hash=sha256:aaaa \
+    --hash=sha256:bbbb
+Django>=4.2,<5.0  # LTS
+flask [async] ~= 2.3
+urllib3 (>=1.26)
+pydantic_core>=2.0 ; python_version >= "3.8"
+mylib @ https://example.com/mylib-1.0.tar.gz
+./local-package
+https://example.com/pkg.whl
+numpy

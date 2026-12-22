@@ -1,0 +1,15 @@
+{
+  "_note": "Recorded shapes from api.github.com (2026-11), ids and personal fields replaced.",
+  "tokenUrl": "https://github.com/login/oauth/access_token",
+  "token": { "access_token": "gho_FAKEtokenGITHUB000000000000000000", "token_type": "bearer", "scope": "read:user,user:email" },
+  "errorStatus": 200,
+  "error": { "error": "bad_verification_code", "error_description": "The code passed is incorrect or expired.", "error_uri": "https://docs.github.com/apps/managing-oauth-apps/troubleshooting-oauth-app-access-token-request-errors/#bad-verification-code" },
+  "responses": {
+    "GET https://api.github.com/user": { "login": "octo-ada", "id": 583231, "node_id": "MDQ6VXNlcjU4MzIzMQ==", "type": "User", "site_admin": false, "name": "Ada Octo", "company": null, "email": null, "created_at": "2011-01-25T18:44:36Z" },
+    "GET https://api.github.com/user/emails": [
+      { "email": "583231+octo-ada@users.noreply.github.com", "primary": false, "verified": true, "visibility": null },
+      { "email": "Ada@Example.com", "primary": true, "verified": true, "visibility": "private" }
+    ]
+  },
+  "expect": { "subject": "583231", "email": "Ada@Example.com", "emailVerified": true, "displayName": "Ada Octo", "login": "octo-ada", "accountCreatedAt": "2011-01-25T18:44:36.000Z", "verifiedEmails": ["Ada@Example.com"] }
+}

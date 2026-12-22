@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.7.3",
+  "id": "PYSEC-2023-74",
+  "published": "2023-05-26T18:15:00Z",
+  "modified": "2026-11-10T03:50:01.756149727Z",
+  "aliases": [
+    "CVE-2023-32681",
+    "GHSA-j8r2-6x86-q33q"
+  ],
+  "details": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to forwarding to the destination server. However when sent over HTTPS, the `Proxy-Authorization` header must be sent in the CONNECT request as the proxy has no visibility into the tunneled request. This r...",
+  "affected": [
+    {
+      "package": {
+        "name": "requests",
+        "ecosystem": "PyPI",
+        "purl": "pkg:pypi/requests"
+      },
+      "ranges": [
+        {
+          "type": "GIT",
+          "repo": "https://github.com/psf/requests",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+            }
+          ]
+        },
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.3.0"
+            },
+            {
+              "fixed": "2.31.0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        "2.10.0",
+        "2.11.0",
+        "2.11.1",
+        "2.12.0",
+        "2.12.1",
+        "2.12.2"
+      ],
+      "database_specific": {
+        "source": "https://github.com/pypa/advisory-database/blob/main/vulns/requests/PYSEC-2023-74.yaml"
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/psf/requests/releases/tag/v2.31.0"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/psf/requests/commit/74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+    }
+  ]
+}

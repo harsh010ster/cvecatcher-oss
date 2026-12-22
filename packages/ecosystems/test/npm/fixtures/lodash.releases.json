@@ -1,0 +1,7 @@
+[
+  { "tag_name": "5.0.0", "name": "5.0.0", "draft": false, "body": "Out of range" },
+  { "tag_name": "4.17.21", "name": "4.17.21", "draft": false, "body": "Fixed command injection in `template`.\r\nFixed ReDoS in `toNumber`." },
+  { "tag_name": "v4.17.20-draft", "name": "draft", "draft": true, "body": "secret draft" },
+  { "tag_name": "4.17.20", "name": "Security patch", "draft": false, "body": "Fixed prototype pollution in `zipObjectDeep`." },
+  { "tag_name": "4.17.19", "name": "4.17.19", "draft": false, "body": "Older" }
+]

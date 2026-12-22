@@ -1,0 +1,7 @@
+Deletion completed
+
+We deleted {{what}}. The receipt lists what was deleted and when.
+
+Receipt number: {{receiptId}}
+
+Download the receipt: {{receiptUrl}}

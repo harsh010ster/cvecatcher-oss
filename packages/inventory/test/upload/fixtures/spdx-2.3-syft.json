@@ -1,0 +1,75 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "payments",
+  "documentNamespace": "https://anchore.com/syft/dir/payments-1234",
+  "creationInfo": {
+    "licenseListVersion": "3.25",
+    "creators": ["Organization: Anchore, Inc", "Tool: syft-1.18.1"],
+    "created": "2026-11-28T09:00:00Z"
+  },
+  "packages": [
+    {
+      "name": "payments",
+      "SPDXID": "SPDXRef-DocumentRoot-Directory-.",
+      "versionInfo": "NOASSERTION",
+      "primaryPackagePurpose": "FILE",
+      "downloadLocation": "NOASSERTION"
+    },
+    {
+      "name": "lodash",
+      "SPDXID": "SPDXRef-Package-npm-lodash-1",
+      "versionInfo": "4.17.20",
+      "downloadLocation": "NOASSERTION",
+      "sourceInfo": "acquired package info from installed node module manifest file: /home/runner/work/payments/payments/package-lock.json",
+      "externalRefs": [
+        { "referenceCategory": "SECURITY", "referenceType": "cpe23Type", "referenceLocator": "cpe:2.3:a:lodash:lodash:4.17.20:*:*:*:*:*:*:*" },
+        { "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:npm/lodash@4.17.20" }
+      ]
+    },
+    {
+      "name": "express",
+      "SPDXID": "SPDXRef-Package-npm-express-2",
+      "versionInfo": "4.18.2",
+      "downloadLocation": "NOASSERTION",
+      "sourceInfo": "acquired package info from installed node module manifest file: /home/runner/work/payments/payments/package-lock.json",
+      "externalRefs": [
+        { "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:npm/express@4.18.2" }
+      ]
+    },
+    {
+      "name": "jest",
+      "SPDXID": "SPDXRef-Package-npm-jest-3",
+      "versionInfo": "29.7.0",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        { "referenceCategory": "PACKAGE_MANAGER", "referenceType": "purl", "referenceLocator": "pkg:npm/jest@29.7.0" }
+      ]
+    },
+    {
+      "name": "requests",
+      "SPDXID": "SPDXRef-Package-python-requests-4",
+      "versionInfo": "2.25.0",
+      "downloadLocation": "NOASSERTION",
+      "sourceInfo": "acquired package info from installed python package manifest file: /etc/../../outside/requirements.txt",
+      "externalRefs": [
+        { "referenceCategory": "PACKAGE-MANAGER", "referenceType": "purl", "referenceLocator": "pkg:pypi/requests@2.25.0" }
+      ]
+    },
+    {
+      "name": "no-identifier",
+      "SPDXID": "SPDXRef-Package-unknown-5",
+      "versionInfo": "1.0.0",
+      "downloadLocation": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    { "spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": "SPDXRef-DocumentRoot-Directory-." },
+    { "spdxElementId": "SPDXRef-DocumentRoot-Directory-.", "relationshipType": "CONTAINS", "relatedSpdxElement": "SPDXRef-Package-npm-lodash-1" },
+    { "spdxElementId": "SPDXRef-DocumentRoot-Directory-.", "relationshipType": "DEPENDS_ON", "relatedSpdxElement": "SPDXRef-Package-npm-express-2" },
+    { "spdxElementId": "SPDXRef-DocumentRoot-Directory-.", "relationshipType": "DEPENDS_ON", "relatedSpdxElement": "SPDXRef-Package-python-requests-4" },
+    { "spdxElementId": "SPDXRef-Package-npm-lodash-1", "relationshipType": "DEPENDENCY_OF", "relatedSpdxElement": "SPDXRef-Package-npm-express-2" },
+    { "spdxElementId": "SPDXRef-Package-npm-jest-3", "relationshipType": "DEV_DEPENDENCY_OF", "relatedSpdxElement": "SPDXRef-DocumentRoot-Directory-." }
+  ]
+}

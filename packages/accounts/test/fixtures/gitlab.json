@@ -1,0 +1,11 @@
+{
+  "_note": "Recorded shapes from gitlab.com /oauth/token and /oauth/userinfo (2026-11), personal fields replaced.",
+  "tokenUrl": "https://gitlab.com/oauth/token",
+  "token": { "access_token": "glat-FAKEgitlab0000000000", "token_type": "Bearer", "expires_in": 7200, "refresh_token": "glrt-FAKE", "scope": "openid profile email", "created_at": 1795000000, "id_token": "eyJ.fake.idtoken" },
+  "errorStatus": 400,
+  "error": { "error": "invalid_grant", "error_description": "The provided authorization grant is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client." },
+  "responses": {
+    "GET https://gitlab.com/oauth/userinfo": { "sub": "1203344", "sub_legacy": "5f1c0e3d9b", "name": "Grace Lab", "nickname": "glab", "preferred_username": "glab", "email": "grace@example.org", "email_verified": true, "website": "", "profile": "https://gitlab.com/glab", "picture": "https://gitlab.com/uploads/-/system/user/avatar/1203344/avatar.png", "groups": [] }
+  },
+  "expect": { "subject": "1203344", "email": "grace@example.org", "emailVerified": true, "displayName": "Grace Lab" }
+}

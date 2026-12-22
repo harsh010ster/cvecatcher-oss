@@ -1,0 +1,129 @@
+{{- /*
+  Postgres.migrations.mode=job. A hook Job runs every package migration as the database owner, then the
+  least-privilege logins (files/roles.mjs, the same file as deploy/prod/migrate/roles.mjs), before the apps of an
+  install or upgrade roll. The worker image holds the migrations; the two scripts come from the ConfigMap below.
+*/}}
+{{- if eq .Values.postgres.migrations.mode "job" }}
+{{- $root := . -}}
+{{- $m := .Values.postgres.migrations -}}
+{{- $fullname := include "cvecatcher.fullname" . -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $fullname }}-migrate
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" "migrate") | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+    "helm.sh/hook-delete-policy": before-hook-creation
+data:
+  vc-migrate.mjs: |-
+    {{- .Files.Get "files/migrate.mjs" | nindent 4 }}
+  vc-roles.mjs: |-
+    {{- .Files.Get "files/roles.mjs" | nindent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $fullname }}-migrate
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" "migrate") | nindent 4 }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: {{ $m.backoffLimit }}
+  activeDeadlineSeconds: {{ $m.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" "migrate") | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "cvecatcher.serviceAccountName" $root }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with $root.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml $root.Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: migrate
+          image: {{ include "cvecatcher.image" (dict "root" $root "key" "worker" "component" "worker") | quote }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          args: ["vc-migrate.mjs"]
+          securityContext:
+            {{- toYaml $root.Values.containerSecurityContext | nindent 12 }}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $m.ownerSecret }}
+                  key: {{ $m.ownerSecretKey }}
+            {{- range $k := list "VC_DB_API_PASSWORD" "VC_DB_WORKER_PASSWORD" "VC_DB_BRIDGE_PASSWORD" }}
+            - name: {{ $k }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $m.rolePasswordsSecret }}
+                  key: {{ $k }}
+            {{- end }}
+            - name: LOG_LEVEL
+              value: {{ $root.Values.logLevel | quote }}
+          resources:
+            {{- toYaml $m.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: scripts
+              mountPath: /app/vc-migrate.mjs
+              subPath: vc-migrate.mjs
+              readOnly: true
+            - name: scripts
+              mountPath: /app/vc-roles.mjs
+              subPath: vc-roles.mjs
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: scripts
+          configMap:
+            name: {{ $fullname }}-migrate
+{{- if .Values.networkPolicy.enabled }}
+---
+# The Job pod is covered by the default-deny policy on upgrades: DNS and Postgres only.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $fullname }}-migrate
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cvecatcher.componentLabels" (dict "root" $root "component" "migrate") | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "cvecatcher.componentSelectorLabels" (dict "root" $root "component" "migrate") | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    {{- if .Values.networkPolicy.dns.enabled }}
+    - to:
+        {{- toYaml .Values.networkPolicy.dns.peers | nindent 8 }}
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    {{- end }}
+    - {{- with .Values.networkPolicy.postgresPeers }}
+      to:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      ports:
+        - { port: {{ .Values.postgres.port }}, protocol: TCP }
+{{- end }}
+{{- end }}

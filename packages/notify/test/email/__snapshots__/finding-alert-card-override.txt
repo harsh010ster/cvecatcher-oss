@@ -1,0 +1,35 @@
+Subject: [Critical] CVE-2022-42889 in org.apache.commons:commons-text 1.9 (acme/orders)
+
+CVE-2022-42889 in org.apache.commons:commons-text 1.9
+
+acme/orders uses org.apache.commons:commons-text 1.9 (maven), which is affected by CVE-2022-42889.
+
+Priority: Critical (92/100)
+Fix:      Upgrade to 1.10.0
+Team:     Payments
+
+WHAT TO DO
+
+Fix this week · fixes 1 vulnerability · acme/orders
+Pin org.apache.commons:commons-text to 1.10.0 (minor, indirect: no upgrade of a direct dependency is known to fix 1.9)
+  Where: pom.xml
+  Brought in by org.example:reporting 2.1.0
+  Add to pom.xml:
+    <dependencyManagement>
+      <dependencies>
+        <dependency>
+          <groupId>org.apache.commons</groupId>
+          <artifactId>commons-text</artifactId>
+          <version>1.10.0</version>
+        </dependency>
+      </dependencies>
+    </dependencyManagement>
+  Then commit pom.xml. We re-check on your next push.
+  Why: CVE-2022-42889
+
+Open the finding: https://app.cvecatcher.example/findings/f-o
+
+--
+You are a member of the Payments team, which owns acme/orders.
+Unsubscribe: https://app.cvecatcher.example/email/unsubscribe?token=TOKEN
+Cvecatcher Ltd, 1 Example Street, 10115 Berlin, Germany

@@ -1,0 +1,4 @@
+{"name":"renovate","hostname":"worker-7f9c","pid":31,"level":30,"logContext":"Kp2mJ8sQ1","msg":"Renovate started","time":"2026-11-28T17:00:00.010Z","v":0,"renovateVersion":"45.3.2"}
+{"name":"renovate","hostname":"worker-7f9c","pid":31,"level":50,"logContext":"Kp2mJ8sQ1","msg":"Unsupported node environment detected. Please update your node version.","time":"2026-11-28T17:00:00.020Z","v":0}
+{"name":"renovate","hostname":"worker-7f9c","pid":31,"level":30,"logContext":"Kp2mJ8sQ1","repository":"acme/cvecatcher","msg":"Repository started","time":"2026-11-28T17:00:01.120Z","v":0,"renovateVersion":"45.3.2"}
+{"name":"renovate","hostname":"worker-7f9c","pid":31,"level":30,"logContext":"Kp2mJ8sQ1","repository":"acme/cvecatcher","msg":"Repository finished","time":"2026-11-28T17:00:12.000Z","v":0,"cloned":true,"durationMs":11000,"result":"error","status":"activated","enabled":true,"onboarded":true,"exitCode":0}

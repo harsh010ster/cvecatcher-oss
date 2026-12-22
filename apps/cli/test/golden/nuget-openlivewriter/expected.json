@@ -1,0 +1,46 @@
+{
+  "components": 59,
+  "componentsByEcosystem": {
+    "nuget": 59
+  },
+  "coverage": {
+    "checked": 59,
+    "total": 59,
+    "byEcosystem": [
+      {
+        "key": "nuget",
+        "checked": 59,
+        "total": 59
+      }
+    ]
+  },
+  "coverageGaps": [
+    "src/managed/BlogRunnerReporter/BlogRunnerReporter.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/Canvas/TestCanvas.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/LocUtil/LocUtil.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/MarketXmlGenerator/MarketXmlGenerator.csproj: Import \"..\\..\\..\\writer.build.settings\" could not be evaluated statically; NuGet references it adds are not seen",
+    "src/managed/OpenLiveWriter.Api/OpenLiveWriter.Api.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.ApplicationFramework/OpenLiveWriter.ApplicationFramework.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.BrowserControl/OpenLiveWriter.BrowserControl.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.Controls/OpenLiveWriter.Controls.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.CoreServices/OpenLiveWriter.CoreServices.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.Extensibility/OpenLiveWriter.Extensibility.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.FileDestinations/OpenLiveWriter.FileDestinations.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.HtmlEditor/OpenLiveWriter.HtmlEditor.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.HtmlParser/OpenLiveWriter.HtmlParser.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.InternalWriterPlugin/OpenLiveWriter.InternalWriterPlugin.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.Interop.Mshtml/OpenLiveWriter.Interop.Mshtml.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.Interop/OpenLiveWriter.Interop.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.Localization/OpenLiveWriter.Localization.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/OpenLiveWriter.Mshtml/OpenLiveWriter.Mshtml.csproj: 2 Imports could not be evaluated statically (\"..\\..\\..\\writer.build.settings\", \"$(RepoRoot)\\writer.build.targets\"); NuGet references they add are not seen",
+    "src/managed/PostBuild.CreateInstaller/PostBuild.CreateInstaller.csproj: Import \"..\\..\\..\\writer.build.settings\" could not be evaluated statically; NuGet references it adds are not seen",
+    "utilities/EmoticonGenerator/EmoticonGenerator.csproj: 2 Imports could not be evaluated statically (\"$(INETROOT)\\client\\writer\\writer.build.settings\", \"$(NTMAKEENV)\\Microsoft.Build.CSharp.targets\"); NuGet references they add are not seen"
+  ],
+  "findings": 1,
+  "rows": [
+    "src/managed/OpenLiveWriter.PostEditor/packages.config | nuget | Newtonsoft.Json@10.0.2 | CVE-2024-21907 | medium"
+  ],
+  "fixes": [
+    "src/managed/OpenLiveWriter.PostEditor/packages.config | Newtonsoft.Json@10.0.2 | CVE-2024-21907 -> 13.0.1 (major)"
+  ]
+}

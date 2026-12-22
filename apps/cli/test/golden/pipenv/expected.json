@@ -1,0 +1,58 @@
+{
+  "components": 185,
+  "componentsByEcosystem": {
+    "pypi": 185
+  },
+  "coverage": {
+    "checked": 185,
+    "total": 185,
+    "byEcosystem": [
+      {
+        "key": "pypi",
+        "checked": 185,
+        "total": 185
+      }
+    ]
+  },
+  "coverageGaps": [
+    "Skipped 11 dependency files in test fixtures (__fixtures__, __snapshots__, fixtures, golden, snapshots, test-data, test_data, testdata directories); findings from other projects' lockfiles kept as test data are noise. Turn on \"include test fixtures\" for this repository (in the CLI, --include-fixtures) to scan them",
+    "docs/requirements.txt: 1 local or editable projects are not PyPI packages and were not checked; their own dependencies (pyproject.toml, setup.py, setup.cfg) are inventoried only where a lockfile pins them (-e .)",
+    "docs/requirements.txt: 15 PyPI requirements are not pinned (version ranges), so the installed versions are unknown and were not checked (certifi, idna, imagesize, jinja2, markupsafe, myst-parser, pytz, requests, snowballstemmer, sphinx, +5 more)"
+  ],
+  "findings": 33,
+  "rows": [
+    "examples/pylock.toml | pypi | certifi@2022.9.24 | CVE-2022-23491 | medium",
+    "examples/pylock.toml | pypi | certifi@2022.9.24 | CVE-2023-37920 | medium",
+    "examples/pylock.toml | pypi | certifi@2022.9.24 | CVE-2024-39689 | medium",
+    "examples/pylock.toml | pypi | certifi@2022.9.24 | GHSA-6q48-6c7w-9gw2 | medium",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2023-38325 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2023-49083 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2023-50782 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2024-0727 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2024-26130 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2026-26007 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2026-34073 | low transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2026-69248 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | CVE-2026-69249 | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | GHSA-537c-gmf6-5ccf | medium transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | GHSA-5cpq-8wj7-hf2v | low transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | GHSA-h4gh-qq45-vh27 | low transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | GHSA-jm77-qphf-c4w8 | low transitive",
+    "examples/pylock.toml | pypi | cryptography@40.0.0 | GHSA-v8gr-m533-ghj9 | low transitive",
+    "examples/pylock.toml | pypi | pytest@7.2.0 | CVE-2025-71176 | medium dev",
+    "examples/pylock.toml | pypi | requests@2.28.1 | CVE-2023-32681 | medium",
+    "examples/pylock.toml | pypi | requests@2.28.1 | CVE-2024-35195 | medium",
+    "examples/pylock.toml | pypi | requests@2.28.1 | CVE-2024-47081 | medium",
+    "examples/pylock.toml | pypi | requests@2.28.1 | CVE-2026-25645 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2023-43804 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2023-45803 | low",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2024-37891 | low",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2025-50181 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2025-66418 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2025-66471 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2026-21441 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2026-44431 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2026-97687 | medium",
+    "examples/pylock.toml | pypi | urllib3@1.26.12 | CVE-2026-97689 | medium"
+  ]
+}

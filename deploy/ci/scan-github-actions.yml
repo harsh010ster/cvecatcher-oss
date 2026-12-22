@@ -1,0 +1,43 @@
+# cvecatcher scan: copy to .github/workflows/cvecatcher.yml.
+# Scans the repository's dependencies in the job itself. Nothing is uploaded except the report, to the job's own artifacts.
+#
+# IMAGE: the CLI image, pinned by digest. Build it from deploy/docker/cli.Dockerfile, or use the one the project publishes.
+name: cvecatcher
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * 1' # new advisories appear without a push
+permissions:
+  contents: read
+env:
+  IMAGE: ghcr.io/harsh010ster/cvecatcher:latest
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4 # the advisory data, so only the first run downloads it
+        with:
+          path: .cvecatcher-cache
+          key: cvecatcher-${{ github.run_id }}
+          restore-keys: cvecatcher-
+      # Remove --fail-on to report only. Levels: critical, high, medium, low, or kev (actively exploited).
+      - name: Scan
+        run: |
+          mkdir -p .cvecatcher-cache
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/src" -v "$PWD/.cvecatcher-cache:/cache" \
+            "$IMAGE" scan /src --exclude '.cvecatcher-cache/**' --fail-on critical
+      - name: Show the report
+        if: always()
+        run: if [ -f cvecatcher-report.md ]; then head -c 900000 cvecatcher-report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cvecatcher-report
+          path: cvecatcher-report.*

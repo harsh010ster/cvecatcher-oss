@@ -1,0 +1,17 @@
+ingress:
+  enabled: true
+  className: nginx
+  tls:
+    - secretName: cvecatcher-tls
+      hosts: [cvecatcher.example.com, hooks.cvecatcher.example.com]
+image:
+  digests:
+    worker: sha256:0000000000000000000000000000000000000000000000000000000000000001
+    webhookBridge: sha256:0000000000000000000000000000000000000000000000000000000000000002
+temporal:
+  tls:
+    enabled: true
+    secretName: temporal-client-tls
+    serverName: temporal.example.com
+namespace:
+  create: true

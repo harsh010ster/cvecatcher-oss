@@ -1,0 +1,393 @@
+[
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [
+      "malicious"
+     ],
+     "cvss": null,
+     "informational": null,
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0266.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "internment",
+     "purl": "pkg:cargo/internment"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.8.7-0"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2026-0266",
+  "modified": "2026-08-21T06:30:03.165270201Z",
+  "published": "2026-08-20T12:00:00Z",
+  "summary": "`internment` 0.8.7 was removed from crates.io due to a malicious dependency"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [
+      "memory-exposure"
+     ],
+     "cvss": null,
+     "informational": null,
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0403.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [
+       "zstd_safe::DCtx::decompress_stream"
+      ],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "zstd-safe",
+     "purl": "pkg:cargo/zstd-safe"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "7.4.0"
+       },
+       {
+        "introduced": "8.0.0-0"
+       },
+       {
+        "fixed": "8.2.0"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2026-0403",
+  "modified": "2026-11-02T09:30:04.136442771Z",
+  "published": "2026-10-16T12:00:00Z",
+  "summary": "Uninitialized memory exposed when streaming decompression of a legacy frame fails"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [],
+     "cvss": null,
+     "informational": "unsound",
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0486.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [
+       "rustix::fs::fgetxattr",
+       "rustix::fs::flistxattr",
+       "rustix::fs::getxattr",
+       "rustix::fs::lgetxattr",
+       "rustix::fs::listxattr",
+       "rustix::fs::llistxattr"
+      ],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "rustix",
+     "purl": "pkg:cargo/rustix"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.0.0"
+       },
+       {
+        "fixed": "1.1.6"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "aliases": [
+   "GHSA-jh2m-fhpj-3vr7"
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2026-0486",
+  "modified": "2026-11-11T08:45:02.466292839Z",
+  "published": "2026-10-27T12:00:00Z",
+  "summary": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [],
+     "cvss": null,
+     "informational": "unsound",
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0186.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [
+       "memmap2::Mmap::advise_range",
+       "memmap2::Mmap::unchecked_advise_range",
+       "memmap2::MmapMut::advise_range",
+       "memmap2::MmapMut::flush_async_range",
+       "memmap2::MmapMut::flush_range",
+       "memmap2::MmapMut::unchecked_advise_range"
+      ],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "memmap2",
+     "purl": "pkg:cargo/memmap2"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.0.0-0"
+       },
+       {
+        "fixed": "0.9.11"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2026-0186",
+  "modified": "2026-06-22T18:15:03.600280397Z",
+  "published": "2026-06-20T12:00:00Z",
+  "summary": "Unchecked pointer offset in crate `memmap2`"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [],
+     "cvss": null,
+     "informational": "unmaintained",
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2024-0449.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "unsafe-libyaml",
+     "purl": "pkg:cargo/unsafe-libyaml"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.0.0-0"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2024-0449",
+  "modified": "2026-10-12T11:45:02.518189315Z",
+  "published": "2024-03-25T12:00:00Z",
+  "summary": "unsafe-libyaml is unmaintained"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [
+      "memory-corruption"
+     ],
+     "cvss": null,
+     "informational": null,
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0007.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "bytes",
+     "purl": "pkg:cargo/bytes"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "1.2.1"
+       },
+       {
+        "fixed": "1.11.1"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "aliases": [
+   "CVE-2026-25541",
+   "GHSA-434x-w66g-qw3r"
+  ],
+  "database_specific": {
+   "license": "CC-BY-4.0"
+  },
+  "id": "RUSTSEC-2026-0007",
+  "modified": "2026-10-12T18:00:09.239418978Z",
+  "published": "2026-02-03T12:00:00Z",
+  "summary": "Integer overflow in `BytesMut::reserve`"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [
+      "denial-of-service"
+     ],
+     "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+     "informational": null,
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2026-0194.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "quick-xml",
+     "purl": "pkg:cargo/quick-xml"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.0.0-0"
+       },
+       {
+        "fixed": "0.41.0"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2026-0194",
+  "modified": "2026-07-02T08:00:03.849273679Z",
+  "published": "2026-06-29T12:00:00Z",
+  "summary": "Quadratic run time when checking a start tag for duplicate attribute names"
+ },
+ {
+  "affected": [
+   {
+    "database_specific": {
+     "categories": [],
+     "cvss": null,
+     "informational": "notice",
+     "source": "https://github.com/rustsec/advisory-db/blob/osv/crates/RUSTSEC-2020-0011.json"
+    },
+    "ecosystem_specific": {
+     "affected_functions": null,
+     "affects": {
+      "arch": [],
+      "functions": [],
+      "os": []
+     }
+    },
+    "package": {
+     "ecosystem": "crates.io",
+     "name": "plutonium",
+     "purl": "pkg:cargo/plutonium"
+    },
+    "ranges": [
+     {
+      "events": [
+       {
+        "introduced": "0.0.0-0"
+       }
+      ],
+      "type": "SEMVER"
+     }
+    ]
+   }
+  ],
+  "aliases": [
+   "GHSA-gfg9-x6px-r7gr"
+  ],
+  "database_specific": {
+   "license": "CC0-1.0"
+  },
+  "id": "RUSTSEC-2020-0011",
+  "modified": "2023-11-08T04:19:28.981532Z",
+  "published": "2020-04-23T12:00:00Z",
+  "summary": "Library exclusively intended to obfuscate code."
+ }
+]

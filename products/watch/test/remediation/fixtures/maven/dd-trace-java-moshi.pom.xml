@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test scan of dd-trace-java: 22 runtime modules of
+  DataDog/dd-trace-java (a9f4fee9) get com.squareup.okio:okio 1.17.5 (CVE-2023-3635) only through moshi 1.11.0.
+  The Gradle build is reduced to the one declaration that matters, as a POM.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.datadoghq</groupId>
+  <artifactId>communication</artifactId>
+  <version>0-SNAPSHOT</version>
+  <dependencies>
+    <dependency>
+      <groupId>com.squareup.moshi</groupId>
+      <artifactId>moshi</artifactId>
+      <version>1.11.0</version>
+    </dependency>
+  </dependencies>
+</project>

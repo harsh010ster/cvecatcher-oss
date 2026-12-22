@@ -1,0 +1,2 @@
+{"name":"renovate","hostname":"worker-7f9c","pid":60,"level":30,"logContext":"Ff00Gg11H","msg":"Renovate started","time":"2026-11-28T13:00:00.000Z","v":0,"renovateVersion":"44.239.1"}
+{"name":"renovate","hostname":"worker-7f9c","pid":60,"level":60,"logContext":"Ff00Gg11H","msg":"Authentication failure","time":"2026-11-28T13:00:01.000Z","v":0,"token":"ghs_SECRETTOKEN123"}

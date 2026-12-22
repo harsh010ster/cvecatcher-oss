@@ -1,0 +1,3 @@
+{"object_kind":"merge_request","event_type":"merge_request","user":{"username":"jdoe"},
+ "project":{"id":15,"web_url":"https://gitlab.com/acme-group/backend/api","path_with_namespace":"acme-group/backend/api","default_branch":"main"},
+ "object_attributes":{"iid":7,"action":"merge","state":"merged","source_branch":"cvecatcher/lodash-4.17.21","target_branch":"main","description":"__BODY__"}}

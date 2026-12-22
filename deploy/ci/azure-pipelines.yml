@@ -1,0 +1,43 @@
+# cvecatcher CI upload: add as a job / stage to azure-pipelines.yml.
+# Sends ONLY dependency files (manifests, lockfiles, build files) of the default branch; never source code.
+#
+# Pipeline variables (or a variable group):
+#   CVECATCHER_TOKEN      secret (secret variables must be mapped into `env:` explicitly, as below)
+#   CVECATCHER_API        e.g. https://cvecatcher.example.com
+#   CVECATCHER_TARGET     the target id of this repository in cvecatcher
+#   CVECATCHER_CLI_IMAGE  the cvecatcher CLI image, pinned by digest
+trigger:
+  branches:
+    include:
+      - main # your default branch
+pr: none
+
+jobs:
+  - job: cvecatcher_upload
+    displayName: Upload dependency files to cvecatcher
+    pool:
+      vmImage: ubuntu-latest
+    timeoutInMinutes: 10
+    steps:
+      - checkout: self
+        fetchDepth: 1
+        persistCredentials: false
+      # Add --dry-run to see what would be sent. The token is passed by name (-e CVECATCHER_TOKEN), never as an argument.
+      - script: |
+          docker run --rm -e CVECATCHER_TOKEN \
+            -v "$(Build.SourcesDirectory):/work:ro" -w /work \
+            "$(CVECATCHER_CLI_IMAGE)" \
+            upload --target "$(CVECATCHER_TARGET)" --api "$(CVECATCHER_API)" --source-revision "$(Build.SourceVersion)" .
+        displayName: cvecatcher upload
+        condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'BatchedCI', 'Manual'))
+        env:
+          CVECATCHER_TOKEN: $(CVECATCHER_TOKEN)
+
+# Alternative: upload an SBOM you already build (CycloneDX 1.4-1.6 JSON or SPDX 2.3 JSON):
+#      - script: |
+#          curl --fail-with-body -sS -X POST \
+#            -H "Authorization: Bearer $CVECATCHER_TOKEN" -H "Content-Type: application/vnd.cyclonedx+json" \
+#            --data-binary @bom.cdx.json \
+#            "$(CVECATCHER_API)/v1/targets/$(CVECATCHER_TARGET)/uploads?sourceRevision=$(Build.SourceVersion)&basePath=$(Build.SourcesDirectory)"
+#        env:
+#          CVECATCHER_TOKEN: $(CVECATCHER_TOKEN)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Build-time only: lets the Dockerfile pre-fetch maven-dependency-plugin (and what it needs) into /opt/cvc/m2. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>dev.cvecatcher</groupId>
+  <artifactId>resolver-prefetch</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+</project>
