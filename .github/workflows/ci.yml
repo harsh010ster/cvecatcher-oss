@@ -31,6 +31,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: pnpm }
+      - name: Install
+        run: pnpm install --frozen-lockfile
       - name: Support matrix is up to date (generated from the ecosystem table and golden cases)
         run: node tools/support-matrix.mjs --check
       - name: Test inputs are declared (every out-of-package path a test reads is a dependency or a turbo.json input)
@@ -51,8 +53,6 @@ jobs:
           path: .temporal-test-server
           key: temporal-test-server-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: temporal-test-server-${{ runner.os }}-
-      - name: Install
-        run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - name: Temporal test server (download once, before suites start in parallel)
         run: node .github/workflows/scripts/temporal-server.mjs
